@@ -79,3 +79,18 @@ Medido con `tools/audit-v231.mjs` (resultados crudos en `tools/audit-v231.json`)
 | Bonus | "Leé también": etiqueta en una línea y títulos más cortos | **cumple** | Columna de 348 px (la nota pasa de 866 a 812 px de ancho); las 4 etiquetas ocupan 1 línea; títulos de 4, 3, 3 y 4 líneas (antes 6 a 8), completos. | `h-leetambien-d1280.png`, `h-nota-d1280.png` |
 
 Pendiente de probar en un teléfono real: el deslizamiento del rodante 300×300 (ya figuraba así). LCP y CLS medidos de nuevo con `tools/perf.mjs` (mobile 390 px, CPU ×4, 1,6 Mbps / 150 ms): index 2,08 a 2,39 s, seccion 1,78 s, nota 2,08 s, diputados 1,90 s, senadores 1,89 s, legislador 1,83 s; CLS 0,0000 en todas salvo legislador (0,0002). Detalle en el README.
+
+## v2.3.2 y v2.3.3 · rodante en el 1.º Formato 1 y publicidad de las páginas interiores
+Medido en 1280 y 390 px con Playwright (`tools/audit-v233-lateral.mjs`, `audit-v233-final.mjs`, `audit-v233-slots.mjs`; el comprobador del home se corrió suelto). Las comprobaciones de laterales de `audit-v231.mjs` (`.adbox`) quedaron obsoletas: las reemplazan las de v233.
+
+| # | Pedido | Resultado | Motivo / medición | Captura |
+|---|---|---|---|---|
+| H | Rodante horizontal en el medio del 1.º Formato 1, sin duplicado | **cumple** | Home 1280: 1 rodante horizontal visible, dentro de `.f1--ad`, de 1208 px (ancho de la grilla) entre las dos filas; 25 px sobre él y 24 px bajo él, con filete arriba y abajo y sin hueco doble; filas de notas en 1539 px y 2226 px. Ya no está después de los cuadrados. Mobile: 0 horizontales visibles en el flujo (la publicidad sigue al final). | `i-home-completo-d1280.png`, `i-f1-con-rodante-d1280.png` |
+| H | `ritmo=b` y `c` | **cumple** | `b`: el 2.º Formato 1 se reemplaza por el trío y el rodante sigue en el 1.º. `c`: orden Formato 1, bloque de texto, Formato 1. | `i-home-ritmo-b-d1280.png`, `i-home-ritmo-c-d1280.png` |
+| 1 | Lateral = rodante de cuadrados, 300×250, sticky, puntos y flechas, sin rótulos | **cumple** | En nota, seccion, perfil, diputados y senadores: 1 lateral visible de 300×250, 16 slides, 16 puntos y 2 flechas, `object-fit: contain`, 0 caracteres de texto, sticky; la flecha avanza de la slide 0 a la 1 y la activa tiene imagen cargada. 0 restos de la versión vieja (`.adbox`). Diputados y senadores mantienen 4 columnas. | `j-nota-d1280.png`, `j-seccion-d1280.png`, `j-perfil-d1280.png`, `j-diputados-d1280.png` |
+| 2 | Rectangular al final, debajo de todo y antes del pie | **cumple** | Las 5 páginas a 1280: rodante de 7 slides, 1180 × 90 px (el ancho completo del contenido es 1208), antes del pie y sin texto. | `j-nota-d1280.png` |
+| 3 | Mobile: cuadrados 300×300 y rectangular juntos al final, en ese orden | **cumple** | 390 px en las 5 páginas: cuadrado de 300×300, rectangular de 358×64 debajo, orden cuadrado → rectangular, antes del pie, sin texto y sin scroll horizontal. | `j-nota-m390.png`, `j-seccion-m390.png`, `j-perfil-m390.png` |
+| 4 | `seccion.html` mobile: slots cada 10 notas = rodante de cuadrados | **cumple** | 1 slot a las 10 notas, rodante de 300×300; tras 4 cargas de scroll infinito hay 5, todos rodantes inicializados y ninguno suelto; el último rota con la flecha y carga su imagen. En desktop no se ven. | `j-seccion-m390.png` |
+| 5 | Afuera: home y "Anunciantes" del home | **cumple** | No se tocaron (rodante de cuadrados del home sin cambios). | — |
+
+Mediciones de LCP y CLS después de estos cambios (390 px, CPU ×4, 1,6 Mbps / 150 ms): index 2,01 s (corridas sueltas 2,02 y 1,99), seccion 1,84, nota 1,87, diputados 1,72, senadores 1,88, legislador 1,48; CLS 0,0000 en todas.
