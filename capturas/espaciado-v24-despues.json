@@ -70,7 +70,12 @@
    {
     "de": "card.med.",
     "a": "card.med.",
-    "gap": 25
+    "gap": 2
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 2
    },
    {
     "de": "card.med.",
@@ -80,17 +85,7 @@
    {
     "de": "card.med.",
     "a": "card.med.",
-    "gap": 25
-   },
-   {
-    "de": "card.med.",
-    "a": "card.med.",
-    "gap": 25
-   },
-   {
-    "de": "card.med.",
-    "a": "card.med.",
-    "gap": 125
+    "gap": 102
    },
    {
     "de": "card.med.",
@@ -140,7 +135,7 @@
    {
     "de": "card.lead.tapa__lead.sec-t",
     "a": "srow",
-    "gap": 62
+    "gap": 41
    },
    {
     "de": "srow",
@@ -260,12 +255,7 @@
    {
     "de": "card.med.",
     "a": "card.med.",
-    "gap": 25
-   },
-   {
-    "de": "card.med.",
-    "a": "card.med.",
-    "gap": 25
+    "gap": 2
    },
    {
     "de": "card.med.",
@@ -330,7 +320,7 @@
    {
     "de": "card.lead.tapa__lead.sec-t",
     "a": "srow",
-    "gap": 62
+    "gap": 41
    },
    {
     "de": "srow",
@@ -465,11 +455,6 @@
    {
     "de": "card.med.",
     "a": "card.med.",
-    "gap": 25
-   },
-   {
-    "de": "card.med.",
-    "a": "card.med.",
     "gap": 125
    },
    {
@@ -520,7 +505,7 @@
    {
     "de": "card.lead.tapa__lead.sec-t",
     "a": "srow",
-    "gap": 62
+    "gap": 41
    },
    {
     "de": "srow",
