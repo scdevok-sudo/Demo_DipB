@@ -10,7 +10,7 @@ Medido sobre el DOM renderizado con `tools/audit-v24.mjs` (resultados crudos en 
 | Espaciado vertical (≤ ~24 px entre tarjetas con filete, sin dobles márgenes) | **cumple** en tarjetas; quedan 3 excepciones anotadas |
 | Formato 2 mobile y `tapa2=chica` | **cumple** la foto; **no cumple** el tope de líneas en un título (caso Nanni) |
 | Etiquetas bajo el título y sobre la foto, `etiqueta=caja` | **cumple** |
-| Header `header=actual\|marca\|marca2` | **cumple** (con una salvedad sobre el origen del color) |
+| Header `header=prod\|actual` (v2.4.1) | **cumple**; ver la sección 9 |
 | Sin scroll horizontal | **cumple** (6 páginas × 5 anchos) |
 | CLS < 0,1 y LCP re-medidos | **cumple** |
 | Panel `?demo=1`, "Copiar link" y README | **cumple** |
@@ -100,21 +100,19 @@ Capturas: `l-espaciado-index-m390.png`, `l-espaciado-index-d1280.png`.
 |---|---|---|---|
 | Bajo el título: texto gris chico, sin caja | **cumple** | 11,5 px, peso 600, mayúsculas, letra espaciada 0,04em, color `#6b6b6b` (`--seccion-texto`), fondo transparente, padding 0. Aplica en Formato 2, listados, secciones, tarjetas sin foto y lateral. | `n-etiqueta-f2-texto.png`, `n-etiqueta-seccion-texto.png` |
 | Sobre la foto, un escalón más chica | **cumple** (decisión mía, avisada en el brief) | 11 px → 10 px, padding 3×8 → 2×6. | `n-etiqueta-f1-d1280.png` |
-| `etiqueta=caja` restaura la versión anterior | **cumple** | Con `?etiqueta=caja`: 11 px, peso 700, fondo `rgb(11,34,54)`, padding 3×8, como en v2.3. | `n-etiqueta-f2-caja.png` |
+| `etiqueta=caja` restaura la versión anterior | **cumple** | Con `?etiqueta=caja`: 11 px, peso 700, padding 3×8 y la caja de v2.3, ahora en `--brand-blue` (v2.4.1) en vez del navy. | `n-etiqueta-f2-caja.png` |
 | Aplica en mobile y desktop | **cumple** | — | `n-etiqueta-f1-d1280.png` |
 
 Decisiones mías: (1) la caja de la cabecera de la nota individual (fecha · sección · minutos de lectura) se dejó como estaba, el brief no la nombra; (2) en la superdestacada de texto, que tiene fondo oscuro, la etiqueta es blanca semitransparente en vez de gris.
 
 ## 5. Header
 
+**Actualizado en v2.4.1 (paleta oficial, ver la sección 9).** La etapa E de v2.4 había dejado `header=actual|marca|marca2` con dos azules candidatos tomados de la maqueta, porque el logo es blanco y no había un color para muestrear. Con la paleta oficial del sitio en producción, `marca` y `marca2` se eliminaron (los links viejos con `?header=marca` o `marca2` se redirigen a `prod`) y el default pasó a ser `header=prod`.
+
 | Criterio | Resultado | Medición | Captura |
 |---|---|---|---|
-| `--header-bg` en `:root` y `header=actual\|marca` | **cumple** | `--header-bg` apunta a `--navy`. Se agregaron `marca` (`#1673ad`) y `marca2` (`#0f5f94`). Default `actual`, sin cambios. | — |
-| 2 candidatas con captura, mobile y desktop | **cumple** | Las 6 capturas se abrieron una por una (montaje). | `o-header-actual-m390.png`, `o-header-marca-m390.png`, `o-header-marca2-m390.png`, `o-header-actual-d1280.png`, `o-header-marca-d1280.png`, `o-header-marca2-d1280.png`, `o-header-montaje.png` |
-| Logo legible (contraste AA) | **cumple** | Logo blanco sobre `#0b2236`: 16,2:1; sobre `#1673ad`: 5,13:1; sobre `#0f5f94`: 6,81:1 (AA texto normal ≥ 4,5:1). En las 6 capturas el logo y el ícono de búsqueda se leen bien. | `o-header-montaje.png` |
-| Se aplica también a buscador y barra del menú mobile | **cumple** | `.search` y `.nav__bar` usan `--header-bg`. El pie de página sigue con `--navy`. | — |
-
-**Salvedad sobre el color:** el logo de la maqueta (`logo-dark.png`) es blanco sobre transparente, así que no hay un azul para muestrear. Las dos candidatas salen del azul de marca que ya usa la maqueta (el de los cintillos, `--accent-text`) y una variante más oscura. Si llega el color real del sitio en producción, se suma como `header=prod` cambiando una línea (`html[data-header="prod"]{--header-bg:…}`) y agregando `'prod'` en `build.mjs` y el panel.
+| `--header-bg` en `:root` y parámetro de header | **cumple** | `--header-bg` = `--brand-sky` (#3daef4). Opciones: `prod` (default) y `actual` (el azul oscuro anterior, solo para comparar). | `t-paleta-home-d1280.png`, `t-paleta-home-navy-d1280.png` |
+| Se aplica a buscador y barra del menú mobile | **cumple** | `.search` y `.nav__bar` usan `--header-bg`. | `t-paleta-home-m390.png` |
 
 ## 6. Rendimiento
 
@@ -140,6 +138,59 @@ Método: `tools/perf.mjs` (Playwright con Chromium, 390×844 factor 2, CPU 4× m
 ## 8. Panel, "Copiar link" y README
 
 El panel `?demo=1` tiene filas nuevas para `etiqueta` y `header`, y `peso` incluye 600. "Copiar link de esta variante" arma la URL con los `data-*` de `<html>`, así que incluye `peso`, `etiqueta` y `header`. El README documenta `peso` (600, 700 default, 800, 900), `etiqueta` y `header`.
+
+## 9. v2.4.1 · paleta oficial
+
+Cambio pedido a partir de una captura del sitio en producción. Commit propio: "v2.4.1 paleta oficial".
+
+**Tokens en `:root`:** `--brand-sky: #3daef4`, `--brand-blue: #1b75bb`, `--ink: #222`. `--accent` = `--brand-sky` y `--accent-text` (cintillos y acentos, antes #1673ad) = `--brand-blue`. Las etiquetas de sección, `--header-bg`, la barra de menú, el pie de página, los botones, el placeholder de las fotos y el avatar de las iniciales salen de ahí. El navy (#0b2236, `--navy`) se eliminó: el hex solo sobrevive dentro de `html[data-header="actual"]`, para comparar. También se cambiaron `theme-color` y el favicon.
+
+| Elemento | Antes | Ahora |
+|---|---|---|
+| Barra superior (desktop y mobile) | navy | `--brand-sky`, logo y lupa blancos |
+| Barra de menú desktop | blanca con subrayado | `--brand-blue`, texto blanco, ítem activo en `--brand-sky` con texto `--ink` |
+| Barra del menú mobile (panel) y buscador | navy | `--brand-sky` |
+| Botón Buscar del panel | celeste | `--ink` |
+| Etiquetas de sección (sobre la foto y `etiqueta=caja`) | navy | `--brand-blue`, texto blanco |
+| Pie de página | navy | `--brand-blue`, texto blanco |
+| Cintillos, enlaces, botones | #1673ad | `--brand-blue` |
+| Placeholder de foto | degradado celeste-azul con texto blanco | `--brand-sky` sólido con texto `--ink` |
+| Avatar con iniciales | degradado celeste-azul | `--brand-blue` con texto blanco |
+| Texto del cuerpo | #111 | `--ink` (#222) |
+
+**Dos ajustes de contraste:**
+1. En las superficies grises (módulo de legisladores #eee y fondo suave del Formato 2 #f2f2f2) el `--brand-blue` solo da 4,2 y 4,35:1 con texto chico. Ahí el texto azul (cintillos y "Ver todos") usa `--brand-blue-dk`, el mismo azul al 94% de luminosidad (#196eb0): 4,6 a 4,8:1.
+2. El placeholder de la foto pasó a texto `--ink` sobre `--brand-sky` (6,5:1); con texto blanco daba 2,4:1.
+
+**Pares de color usados.** Barrido automático de todos los textos visibles con `tools/audit-contraste.mjs` (index, index-anterior, seccion, nota, perfil y diputados, a 390 y 1280 px; datos en `capturas/contraste-v241.json`). Mínimo AA: 4,5:1 texto normal y 3:1 texto grande (≥ 24 px, o ≥ 18,66 px en negrita):
+
+| Texto | Fondo | Contraste | Mínimo | Resultado | Dónde |
+|---|---|---|---|---|---|
+| `#6b6b6b` | `#eeeeee` | 4,59:1 | 4,5:1 | cumple | small. · div.lcar__count |
+| `#196eb0` | `#eeeeee` | 4,64:1 | 4,5:1 | cumple | a. |
+| `#6b6b6b` | `#f2f2f2` | 4,76:1 | 4,5:1 | cumple | span.sectag |
+| `#196eb0` | `#f2f2f2` | 4,81:1 | 4,5:1 | cumple | span.cintillo |
+| `#ffffff` | `#1b75bb` | 4,87:1 | 4,5:1 | cumple | span.sectag · p. · h2. · a. |
+| `#1b75bb` | `#ffffff` | 4,87:1 | 4,5:1 | cumple | span.cintillo · a.strip__more · span. · a. |
+| `#ffffff` | `#1b75bb` | 4,87:1 (texto grande) | 3:1 | cumple | span.avatar__ini |
+| `#1b75bb` | `#ffffff` | 4,87:1 (texto grande) | 3:1 | cumple | a. · strong. |
+| `#6b6b6b` | `#ffffff` | 5,33:1 | 4,5:1 | cumple | p.crumbs · span.sectag · time. · span. |
+| `#222222` | `#3daef4` | 6,48:1 | 4,5:1 | cumple | a. |
+| `#6b4e00` | `#fff3c4` | 6,95:1 | 4,5:1 | cumple | span.on-ej |
+| `#5b4500` | `#fff8dc` | 8,59:1 | 4,5:1 | cumple | b. · div.notice |
+| `#444444` | `#f2f2f2` | 8,7:1 | 4,5:1 | cumple | p.dek |
+| `#444444` | `#f3f3f3` | 8,78:1 | 4,5:1 | cumple | span. |
+| `#444444` | `#ffffff` | 9,74:1 | 4,5:1 | cumple | span. · p. · p.art__lead · a.chip |
+| `#222222` | `#eeeeee` | 13,71:1 | 4,5:1 | cumple | span. · b. |
+| `#222222` | `#f2f2f2` | 14,21:1 (texto grande) | 3:1 | cumple | a. |
+| `#222222` | `#ffffff` | 15,91:1 | 4,5:1 | cumple | a.skip · a. · span.cap__credit · p. |
+| `#222222` | `#ffffff` | 15,91:1 (texto grande) | 3:1 | cumple | a. · span. · h1. · strong. |
+
+Todos los textos cumplen. Quedan fuera del barrido el texto que está directamente sobre una foto o un degradado; las etiquetas sobre la foto sí se midieron porque tienen su propia caja (blanco sobre `--brand-blue`, 4,87:1).
+
+**Pendiente de decisión (se hizo lo pedido, pero conviene mirarlo):** el logo blanco y la lupa blanca sobre `--brand-sky` dan 2,45:1. No son texto de la página (el logo es una imagen y la lupa un ícono), pero un ícono de interfaz pide 3:1. Si se quiere más contraste hay dos salidas: usar el logo en `--ink` (habría que conseguir el archivo) u oscurecer apenas la barra (`--brand-sky` al 88%, ~3:1).
+
+**Capturas** (`capturas/t-paleta-*`): home, sección, nota y perfil a 390 y 1280 px (`t-paleta-home-m390.png`, `t-paleta-home-d1280.png`, `t-paleta-seccion-*`, `t-paleta-nota-*`, `t-paleta-perfil-*`), el pie (`t-paleta-pie-*`) y el home con el navy anterior para comparar (`t-paleta-home-navy-*`).
 
 ## Qué se cambió y dónde
 

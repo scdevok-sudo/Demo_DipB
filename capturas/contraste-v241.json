@@ -1,0 +1,192 @@
+[
+ {
+  "texto": "#6b6b6b",
+  "fondo": "#eeeeee",
+  "ratio": 4.59,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 196,
+  "ejemplos": "small. · div.lcar__count"
+ },
+ {
+  "texto": "#196eb0",
+  "fondo": "#eeeeee",
+  "ratio": 4.64,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 8,
+  "ejemplos": "a."
+ },
+ {
+  "texto": "#6b6b6b",
+  "fondo": "#f2f2f2",
+  "ratio": 4.76,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 16,
+  "ejemplos": "span.sectag"
+ },
+ {
+  "texto": "#196eb0",
+  "fondo": "#f2f2f2",
+  "ratio": 4.81,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 32,
+  "ejemplos": "span.cintillo"
+ },
+ {
+  "texto": "#ffffff",
+  "fondo": "#1b75bb",
+  "ratio": 4.87,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 322,
+  "ejemplos": "span.sectag · p. · h2. · a."
+ },
+ {
+  "texto": "#1b75bb",
+  "fondo": "#ffffff",
+  "ratio": 4.87,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 177,
+  "ejemplos": "span.cintillo · a.strip__more · span. · a."
+ },
+ {
+  "texto": "#ffffff",
+  "fondo": "#1b75bb",
+  "ratio": 4.87,
+  "grande": true,
+  "minimo": 3,
+  "ok": true,
+  "usos": 226,
+  "ejemplos": "span.avatar__ini"
+ },
+ {
+  "texto": "#1b75bb",
+  "fondo": "#ffffff",
+  "ratio": 4.87,
+  "grande": true,
+  "minimo": 3,
+  "ok": true,
+  "usos": 4,
+  "ejemplos": "a. · strong."
+ },
+ {
+  "texto": "#6b6b6b",
+  "fondo": "#ffffff",
+  "ratio": 5.33,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 83,
+  "ejemplos": "p.crumbs · span.sectag · time. · span."
+ },
+ {
+  "texto": "#222222",
+  "fondo": "#3daef4",
+  "ratio": 6.48,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 6,
+  "ejemplos": "a."
+ },
+ {
+  "texto": "#6b4e00",
+  "fondo": "#fff3c4",
+  "ratio": 6.95,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 12,
+  "ejemplos": "span.on-ej"
+ },
+ {
+  "texto": "#5b4500",
+  "fondo": "#fff8dc",
+  "ratio": 8.59,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 4,
+  "ejemplos": "b. · div.notice"
+ },
+ {
+  "texto": "#444444",
+  "fondo": "#f2f2f2",
+  "ratio": 8.7,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 16,
+  "ejemplos": "p.dek"
+ },
+ {
+  "texto": "#444444",
+  "fondo": "#f3f3f3",
+  "ratio": 8.78,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 12,
+  "ejemplos": "span."
+ },
+ {
+  "texto": "#444444",
+  "fondo": "#ffffff",
+  "ratio": 9.74,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 77,
+  "ejemplos": "span. · p. · p.art__lead · a.chip"
+ },
+ {
+  "texto": "#222222",
+  "fondo": "#eeeeee",
+  "ratio": 13.71,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 200,
+  "ejemplos": "span. · b."
+ },
+ {
+  "texto": "#222222",
+  "fondo": "#f2f2f2",
+  "ratio": 14.21,
+  "grande": true,
+  "minimo": 3,
+  "ok": true,
+  "usos": 32,
+  "ejemplos": "a."
+ },
+ {
+  "texto": "#222222",
+  "fondo": "#ffffff",
+  "ratio": 15.91,
+  "grande": false,
+  "minimo": 4.5,
+  "ok": true,
+  "usos": 87,
+  "ejemplos": "a.skip · a. · span.cap__credit · p."
+ },
+ {
+  "texto": "#222222",
+  "fondo": "#ffffff",
+  "ratio": 15.91,
+  "grande": true,
+  "minimo": 3,
+  "ok": true,
+  "usos": 194,
+  "ejemplos": "a. · span. · h1. · strong."
+ }
+]
