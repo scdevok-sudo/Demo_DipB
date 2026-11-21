@@ -1,6 +1,6 @@
 {
  "index@1280": {
-  "header_a_primera": 21,
+  "header_a_primera": 48,
   "gaps": [
    {
     "de": "card.lead.tapa__lead",
@@ -10,7 +10,7 @@
    {
     "de": "card.med.card--tf.",
     "a": "card.med.card--tf.",
-    "gap": 88
+    "gap": 72
    },
    {
     "de": "card.med.card--tf.",
@@ -45,12 +45,12 @@
   ]
  },
  "seccion@1280": {
-  "header_a_primera": 198,
+  "header_a_primera": 212,
   "gaps": [
    {
     "de": "card.lead.tapa__lead.sec-t",
     "a": "srow",
-    "gap": 118
+    "gap": 102
    },
    {
     "de": "srow",
@@ -60,7 +60,7 @@
    {
     "de": "srow",
     "a": "srow",
-    "gap": 49
+    "gap": 50
    },
    {
     "de": "srow",
@@ -100,7 +100,7 @@
   ]
  },
  "index@1440": {
-  "header_a_primera": 21,
+  "header_a_primera": 48,
   "gaps": [
    {
     "de": "card.lead.tapa__lead",
@@ -110,7 +110,7 @@
    {
     "de": "card.med.card--tf.",
     "a": "card.med.card--tf.",
-    "gap": 88
+    "gap": 72
    },
    {
     "de": "card.med.card--tf.",
@@ -145,12 +145,12 @@
   ]
  },
  "seccion@1440": {
-  "header_a_primera": 198,
+  "header_a_primera": 212,
   "gaps": [
    {
     "de": "card.lead.tapa__lead.sec-t",
     "a": "srow",
-    "gap": 118
+    "gap": 102
    },
    {
     "de": "srow",
@@ -160,7 +160,7 @@
    {
     "de": "srow",
     "a": "srow",
-    "gap": 49
+    "gap": 50
    },
    {
     "de": "srow",

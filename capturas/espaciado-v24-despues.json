@@ -70,12 +70,7 @@
    {
     "de": "card.med.",
     "a": "card.med.",
-    "gap": 2
-   },
-   {
-    "de": "card.med.",
-    "a": "card.med.",
-    "gap": 2
+    "gap": 25
    },
    {
     "de": "card.med.",
@@ -85,7 +80,17 @@
    {
     "de": "card.med.",
     "a": "card.med.",
-    "gap": 102
+    "gap": 25
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 25
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 126
    },
    {
     "de": "card.med.",
@@ -255,7 +260,12 @@
    {
     "de": "card.med.",
     "a": "card.med.",
-    "gap": 2
+    "gap": 25
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 25
    },
    {
     "de": "card.med.",
@@ -421,6 +431,11 @@
     "de": "card.med.card--tf.",
     "a": "card.med.",
     "gap": 67
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 25
    },
    {
     "de": "card.med.",
