@@ -1,0 +1,202 @@
+{
+ "index@1280": {
+  "header_a_primera": 21,
+  "gaps": [
+   {
+    "de": "card.lead.tapa__lead",
+    "a": "card.med.card--tapa2",
+    "gap": 49
+   },
+   {
+    "de": "card.med.card--tf.",
+    "a": "card.med.card--tf.",
+    "gap": 88
+   },
+   {
+    "de": "card.med.card--tf.",
+    "a": "card.med.card--tf.",
+    "gap": 49
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 49
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 49
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 76
+   },
+   {
+    "de": "card.med.",
+    "a": "card.txt.",
+    "gap": 30
+   },
+   {
+    "de": "card.txt.",
+    "a": "card.txt.",
+    "gap": 0
+   }
+  ]
+ },
+ "seccion@1280": {
+  "header_a_primera": 198,
+  "gaps": [
+   {
+    "de": "card.lead.tapa__lead.sec-t",
+    "a": "srow",
+    "gap": 118
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   }
+  ]
+ },
+ "index@1440": {
+  "header_a_primera": 21,
+  "gaps": [
+   {
+    "de": "card.lead.tapa__lead",
+    "a": "card.med.card--tapa2",
+    "gap": 49
+   },
+   {
+    "de": "card.med.card--tf.",
+    "a": "card.med.card--tf.",
+    "gap": 88
+   },
+   {
+    "de": "card.med.card--tf.",
+    "a": "card.med.card--tf.",
+    "gap": 49
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 49
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 49
+   },
+   {
+    "de": "card.med.",
+    "a": "card.med.",
+    "gap": 76
+   },
+   {
+    "de": "card.med.",
+    "a": "card.txt.",
+    "gap": 30
+   },
+   {
+    "de": "card.txt.",
+    "a": "card.txt.",
+    "gap": 0
+   }
+  ]
+ },
+ "seccion@1440": {
+  "header_a_primera": 198,
+  "gaps": [
+   {
+    "de": "card.lead.tapa__lead.sec-t",
+    "a": "srow",
+    "gap": 118
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   },
+   {
+    "de": "srow",
+    "a": "srow",
+    "gap": 49
+   }
+  ]
+ }
+}
