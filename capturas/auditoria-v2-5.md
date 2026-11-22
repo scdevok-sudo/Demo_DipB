@@ -2,14 +2,14 @@
 
 Se compara la maqueta (`index.html`, `home=pdf`, a 1280 px, con los parámetros por defecto) contra el brief `brief-maqueta-v2-5-diseno-db-desktop.md` y las 6 páginas del PDF. El PDF usa capturas viejas y notas de otros medios: solo se toma como referencia de estructura (sección 0 del brief). Capturas en esta misma carpeta.
 
-Resultado: **cumple** en todo lo estructural. Hay **5 desvíos** (marcados "no cumple" o "decisión") que se explican en cada fila y se resumen al final.
+Resultado: **cumple** en todo. Lo único que sigue pendiente depende de Juan (ver el final). Última revisión: commit "v2.5 ajustes auditoría", que corrigió `texto3`, `grilla4`, la encuesta y el contador.
 
 ## Página 1 del PDF · franja, tapa y módulo Diputados
 
 | Punto del PDF / brief | Qué se hizo | Veredicto | Captura |
 |---|---|---|---|
-| "Contador de sesiones" (solo nombrado, sin diseño) | Franja delgada arriba de la tapa con "Sesiones 2026 · Diputados 38 · Senado 24" y la fecha de la próxima sesión (jueves 26 de noviembre, de `data/sesiones.json`). Marcada "Diseño a definir" solo con `?demo=1`. Altura 69 px (el brief pedía ≲ 160) | **Cumple.** Decisión: se muestra la fecha de la *próxima* sesión y no la de la última, a pedido de Santi (ajustes F) | `aud5-01-franja-d1280.png`, `y-franja-d1280-demo.png` |
-| "Encuestas" (solo nombrado) | Pregunta neutra con 3 opciones; al elegir una aparecen barras con porcentaje. El voto vive solo en memoria. Datos de fantasía en `data/encuesta.json` | **No cumple en un detalle:** el brief pedía un botón "Votar"; acá se vota tocando la opción. Decisión de diseño (menos pasos); se cambia en minutos si Juan lo prefiere | `y-franja-d1280-demo.png`, `y-franja-m390-encuesta.png` |
+| "Contador de sesiones" (solo nombrado, sin diseño) | Franja arriba de la tapa con "Sesiones 2026 · Diputados 38 · Senado 24", "Última sesión: jueves 29 de octubre · Diputados" y "Próxima sesión: jueves 26 de noviembre · Senado" (datos de fantasía de `data/sesiones.json`; la última en el pasado y la próxima en el futuro). Marcada "Diseño a definir" solo con `?demo=1`. Altura 84 px (el brief pedía ≲ 160). Mobile: una línea con la próxima sesión | **Cumple** | `aud5-01-franja-d1280.png`, `y-franja-d1280-demo.png`, `y-franja-m390-top.png` |
+| "Encuestas" (solo nombrado) | Pregunta neutra con 3 opciones: se elige una (queda marcada con ✓ y un aro, contraste 5,4:1) y se confirma con el botón "Votar" (deshabilitado hasta elegir; área tocable de 45 px). Después aparecen las barras con porcentaje en la misma celda, y la franja mantiene su alto (84 px desktop, 83 px la encuesta en mobile). El voto vive solo en memoria | **Cumple** | `ajaudit-franja-seleccion-d1280.png`, `ajaudit-franja-votada-d1280.png`, `ajaudit-franja-seleccion-m390.png`, `ajaudit-franja-votada-m390.png` |
 | Tapa: foto a la izquierda, texto a la derecha | `tapa=foto-izq` es el default de `index.html`. Cintillo, título grande y bajada. Sin pie de foto ni "LA PLATA" | **Cumple** | `aud5-02-tapa-d1280.png` |
 | Las dos notas chicas: título arriba de la foto (flechas rojas) | Cintillo y título arriba, foto debajo, bajada al final, alineados entre las dos columnas | **Cumple** (con la interpretación del brief; sigue sin confirmar con Juan) | `aud5-02-tapa-d1280.png` |
 | Línea fina horizontal entre la nota grande y las dos chicas (línea roja) | Filete de 1 px entre la nota grande y la fila | **Cumple** (misma interpretación) | `aud5-02-tapa-d1280.png` |
@@ -53,8 +53,8 @@ Resultado: **cumple** en todo lo estructural. Hay **5 desvíos** (marcados "no c
 
 | Punto | Qué se hizo | Veredicto | Captura |
 |---|---|---|---|
-| Texto en 3 columnas: cintillo, título en negrita, autor, **filete fino arriba y abajo de cada columna** | `texto3=1`: 3 columnas con cintillo, título, sección en gris y "Por autor", separadas por filetes **verticales** | **No cumple:** faltan los filetes horizontales arriba y abajo de cada columna y se agregó la sección en gris, que el brief no pedía. Es una corrección chica | `z-t3-d1280.png`, `z-t3-m390.png` |
-| Grilla de 4 columnas × 2 filas: **foto cuadrada**, título en negrita con la **primera frase destacada**, autor, **filetes verticales** entre columnas | `grilla4=1`: 4 × 2 tarjetas blancas con sombra suave, foto 16:9, cintillo, título y "Por autor" | **No cumple** con el PDF y el brief (foto cuadrada, primera frase destacada y filetes verticales). Decisión: Santi pidió en la etapa G "tarjetas de sombra suave" y se siguió esa instrucción | `z-g4-d1280.png`, `z-g4-m390.png` |
+| Texto en 3 columnas: cintillo, título en negrita, autor, filete fino arriba y abajo de cada columna | `texto3=1`: 3 columnas con cintillo, título y "Por autor"; cada una con un filete de 1 px arriba y otro abajo; sin etiqueta de sección | **Cumple** | `z-t3-d1280.png`, `z-t3-m390.png` |
+| Grilla de 4 columnas × 2 filas: foto cuadrada, título en negrita con la primera frase destacada, autor, filetes verticales entre columnas | `grilla4=1`: 4 × 2, foto cuadrada, título con la primera frase en negrita 800 y el resto en 500 (hasta el primer `:` o `.`, o las 4 primeras palabras), "Por autor", filetes verticales de 1 px entre columnas, sin sombra. Mobile: 1 columna con foto 16:9, máximo 3 tarjetas | **Cumple** (Santi corrigió la instrucción de sombra de la etapa G) | `z-g4-d1280.png`, `z-g4-m390.png` |
 | Disponibles en el flujo, no activados | Están en `FLOW_PDF` con el parámetro en `off` | **Cumple** | — |
 
 ## Reglas generales del brief
@@ -64,19 +64,19 @@ Resultado: **cumple** en todo lo estructural. Hay **5 desvíos** (marcados "no c
 | Flujo de la sección 2 en orden a 1280 y 1440; `home=anterior` conserva el anterior | **Cumple** (13 bloques en el orden del brief) | todas las capturas `aud5-*` |
 | Sin pie de foto, "LA PLATA", "Anunciantes", "PUBLICIDAD" | **Cumple:** 0 `figcaption`; sin rótulos. Había dos notas con cintillo "La Plata" que funcionaba como dateline (colectora de Exaltación de la Cruz y despidos en Campana): se cambiaron por "Obra pendiente" y "Conflicto laboral". Quedan otras dos en `cintillos.json` (411370 y 412755) pero esas notas no están publicadas | `h-home-m390-completo.png` |
 | Sin contenido de otros medios ni nombres de encuestadoras | **Cumple:** búsqueda en `index.html`, `index-anterior.html` y los JSON de datos (medios, encuestadoras y los autores y notas del PDF): 0 resultados. Las notas, fotos y banners son los de la muestra del propio sitio. **Ojo:** esas notas nombran políticos reales (son las notas reales del sitio, no inventadas) | ver README, "Contenido" |
-| Sin scroll horizontal en 360, 390, 412, 1280 y 1440 | **Cumple** (60 combinaciones: 2 homes × 6 variantes × 5 anchos, todas en 0) | — |
-| CLS < 0,1 y LCP re-medido con `tools/perf.mjs` | **Cumple en mobile:** CLS 0,0000; LCP 2,19 s por defecto y 3,04 s con `super=1`. **No medido en desktop:** la herramienta solo mide en mobile | README, "Rendimiento v2.5" |
+| Sin scroll horizontal en 360, 390, 412, 1280 y 1440 | **Cumple** (60 combinaciones: 2 homes × 6 variantes × 5 anchos, todas en 0, repetido después de los ajustes) | — |
+| CLS < 0,1 y LCP re-medido con `tools/perf.mjs` | **Cumple.** Desktop (`DESKTOP=1`, sin throttling): 1280 px LCP 0,44 a 0,52 s, CLS 0,0021; 1440 px LCP 0,45 a 0,48 s, CLS 0,0018. Mobile (CPU 4x, 4G lenta): LCP 2,14 s, CLS 0,0001 | README, "Rendimiento v2.5" |
 | Anti-repetidas | **Cumple:** el build falla si un id se repite; hoy dice "sin notas repetidas en el home" | `node build.mjs` |
 | Panel `?demo=1`, "Copiar link" y README al día | **Cumple** (`home`, `tapa`, `super`, `texto3`, `grilla4`; README con la sección v2.5) | README |
 | Contraste AA | **Cumple:** mínimo medido 4,87:1 en los bloques nuevos; flechas del carrusel ≥ 3:1 contra la foto | — |
 | Mobile (sección 9, propuesta) | **Cumple** con lo propuesto: contador en una línea, encuesta como tarjeta, uno-dos compacto, recomendadas apiladas, grilla de 3 en 1 columna (3 tarjetas), súper al ancho con título arriba. Zonas tocables ≥ 44 px, aire ≤ ~24 px | `h-home-m390-completo.png`, `v-unodos-m390.png`, `w-recomendadas-m390.png`, `x-grilla3-m390.png`, `y-franja-m390-top.png`, `y-franja-m390-encuesta.png` |
 
-## Desvíos y decisiones pendientes
+## Pendientes (dependen de Juan)
 
-1. **`texto3`**: faltan los filetes arriba y abajo de cada columna (el PDF los muestra) y sobra la sección en gris.
-2. **`grilla4`**: no tiene foto cuadrada, primera frase destacada ni filetes verticales; sigue la instrucción de Santi de la etapa G (sombra suave).
-3. **Encuesta**: sin botón "Votar" (se vota tocando la opción).
-4. **Contador**: muestra la próxima sesión y no la última.
-5. **Valores de `super`**: `1` y `2` en lugar de `foto` y `texto` (con alias para los links viejos); `super=2` cambió de significado.
-6. Sigue sin confirmar con Juan la interpretación de las marcas rojas de la tapa y del bloque rotado.
-7. Alturas: el título de la tarjeta chica del uno-dos "Nanni exige la finalización de la colectora…" ocupa 6 líneas a 360 y 390 px y 5 a 412 px (límite pedido: 5), sin acortar el título.
+1. Confirmar la interpretación de las marcas rojas de la tapa: título arriba de la foto en las dos notas chicas y filete fino entre la grande y la fila.
+2. Confirmar que el bloque rotado 180° de la página 2 significa "espejado".
+
+## Decisiones tomadas (no son desvíos)
+
+- Los valores de `super` son `1` y `2` en lugar de `foto` y `texto` (con alias para los links viejos); `super=2` cambió de significado.
+- El título de la tarjeta chica del uno-dos "Nanni exige la finalización de la colectora…" ocupa 6 líneas a 360 y 390 px y 5 a 412 px; Santi decidió dejarlo así, sin acortar el título.
