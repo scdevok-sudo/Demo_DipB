@@ -1,0 +1,82 @@
+# Auditoría v2.5 · inicio según "DISEÑO DB.pdf" de Juan
+
+Se compara la maqueta (`index.html`, `home=pdf`, a 1280 px, con los parámetros por defecto) contra el brief `brief-maqueta-v2-5-diseno-db-desktop.md` y las 6 páginas del PDF. El PDF usa capturas viejas y notas de otros medios: solo se toma como referencia de estructura (sección 0 del brief). Capturas en esta misma carpeta.
+
+Resultado: **cumple** en todo lo estructural. Hay **5 desvíos** (marcados "no cumple" o "decisión") que se explican en cada fila y se resumen al final.
+
+## Página 1 del PDF · franja, tapa y módulo Diputados
+
+| Punto del PDF / brief | Qué se hizo | Veredicto | Captura |
+|---|---|---|---|
+| "Contador de sesiones" (solo nombrado, sin diseño) | Franja delgada arriba de la tapa con "Sesiones 2026 · Diputados 38 · Senado 24" y la fecha de la próxima sesión (jueves 26 de noviembre, de `data/sesiones.json`). Marcada "Diseño a definir" solo con `?demo=1`. Altura 69 px (el brief pedía ≲ 160) | **Cumple.** Decisión: se muestra la fecha de la *próxima* sesión y no la de la última, a pedido de Santi (ajustes F) | `aud5-01-franja-d1280.png`, `y-franja-d1280-demo.png` |
+| "Encuestas" (solo nombrado) | Pregunta neutra con 3 opciones; al elegir una aparecen barras con porcentaje. El voto vive solo en memoria. Datos de fantasía en `data/encuesta.json` | **No cumple en un detalle:** el brief pedía un botón "Votar"; acá se vota tocando la opción. Decisión de diseño (menos pasos); se cambia en minutos si Juan lo prefiere | `y-franja-d1280-demo.png`, `y-franja-m390-encuesta.png` |
+| Tapa: foto a la izquierda, texto a la derecha | `tapa=foto-izq` es el default de `index.html`. Cintillo, título grande y bajada. Sin pie de foto ni "LA PLATA" | **Cumple** | `aud5-02-tapa-d1280.png` |
+| Las dos notas chicas: título arriba de la foto (flechas rojas) | Cintillo y título arriba, foto debajo, bajada al final, alineados entre las dos columnas | **Cumple** (con la interpretación del brief; sigue sin confirmar con Juan) | `aud5-02-tapa-d1280.png` |
+| Línea fina horizontal entre la nota grande y las dos chicas (línea roja) | Filete de 1 px entre la nota grande y la fila | **Cumple** (misma interpretación) | `aud5-02-tapa-d1280.png` |
+| Módulo Diputados (gris y chico de v2.3, no el celeste del PDF) | Módulo gris con retratos de fantasía, sin la marca "FOTO DE EJEMPLO" del PDF | **Cumple** | `aud5-04-modulo-diputados-d1280.png` |
+
+## Página 2 · uno-dos, espejo y rodante
+
+| Punto | Qué se hizo | Veredicto | Captura |
+|---|---|---|---|
+| Una grande y dos chicas, dos columnas con filete vertical (≈ 55 / 45) | `uno-dos`: grande con foto 2:1, cintillo, título de 29 px y autor; dos chicas apiladas con texto a la izquierda y foto cuadrada a la derecha; filete fino entre ellas | **Cumple** | `aud5-03-unodos-d1280.png` |
+| Bloque rotado 180° | Se interpretó como "espejado": `uno-dos-espejo` con la grande a la derecha y las chicas a la izquierda con la foto a la izquierda | **Cumple** (con la interpretación del brief; sigue sin confirmar con Juan) | `aud5-05-unodos-espejo-d1280.png` |
+| Sin bajadas ni pie de foto | Ninguna de las dos variantes tiene bajada ni pie | **Cumple** | `aud5-03…`, `aud5-05…` |
+| Rodante horizontal "Construí tu futuro" con rótulo "PUBLICIDAD" | Rodante de banners horizontales de 90 px, sin rótulo, después del espejo | **Cumple** | `aud5-06-rodante-horizontal-d1280.png` |
+| Contenido de otros medios (La Nación, Infoplatense, Ámbito…) | No se copió: notas, fotos y autores de la maqueta (autores de fantasía) | **Cumple** | `aud5-03…` |
+
+## Página 3 · Formato 2, anunciantes, Senadores y recomendadas
+
+| Punto | Qué se hizo | Veredicto | Captura |
+|---|---|---|---|
+| Formato 2 con 4 notas de Diputados | 2 × 2 notas de Diputados, foto a la izquierda, fondo suave | **Cumple** | `aud5-07-formato2-diputados-d1280.png` |
+| Anunciantes cuadrados, rótulos "Anunciantes" y "PUBLICIDAD" | Rodante de 4 banners cuadrados sin ningún rótulo | **Cumple** (el brief ordena sacar los rótulos) | `aud5-08-anunciantes-d1280.png` |
+| Módulo Senadores y segundo Formato 2 con notas del Senado | Módulo gris y 4 notas del Senado, en ese orden | **Cumple** | `aud5-09-modulo-senadores-d1280.png`, `aud5-10-formato2-senadores-d1280.png` |
+| Recomendadas: exactamente 3 notas, título de bloque con filete, "Por autor", foto debajo | 3 notas fijas desde `data/recomendadas.json`, fondo crema `--recomendadas-bg`, filete de acento, autor y foto 16:10. El título dice "de la semana" (el PDF dice "del sábado"; manda el brief) | **Cumple** | `aud5-11-recomendadas-d1280.png`, `w-recomendadas-d1280.png` |
+
+## Página 4 · noticias comunes y franja de secciones
+
+| Punto | Qué se hizo | Veredicto | Captura |
+|---|---|---|---|
+| Grilla de 3 columnas × 2 filas, tarjeta con sombra suave, foto 16:9, título, "Por autor" | Igual; cintillo arriba del título y sin la mini-etiqueta en mayúsculas del PDF ni etiqueta de sección sobre la foto (pedido de Santi) | **Cumple** | `aud5-12-grilla3-d1280.png`, `x-grilla3-d1280.png` |
+| Franja final Congreso / Nación / Provincia / Municipios, una nota menos por columna | 4 columnas con 1 nota con foto + 2 de texto y "Ver más" | **Cumple** | `aud5-13-franja-secciones-d1280.png` |
+
+## Página 5 · súper destacadas (opcionales)
+
+| Punto | Qué se hizo | Veredicto | Captura |
+|---|---|---|---|
+| Súper destacada 1: título ARRIBA de la foto, foto muy apaisada, flechas y puntos, 2 a 3 notas | `super=1`: carrusel de 3 notas, cintillo y título arriba, "Por autor", foto de 430 px de alto (≈ 2,8:1 a 1280), flechas oscuras con borde blanco, puntos, teclado ←/→, altura fija. Bloque de ~605 px | **Cumple.** Decisión: el valor del parámetro es `1` y no `foto` (alias `foto` → `1`) | `z-s1-d1280.png`, `z-s1-m390.png` |
+| Súper destacada 2: solo texto, título centrado y grande, autor chico, filete arriba y abajo | `super=2`: cintillo, título de hasta 58 px centrado, "Por autor", entre dos filetes | **Cumple.** Decisión: `2` pasó a significar solo esto (antes apilaba las dos); documentado en el README | `z-s2-d1280.png`, `z-s2-m390.png` |
+| Apagadas por defecto | `super=off` por defecto; no alteran el reparto de notas del home | **Cumple** | — |
+
+## Página 6 · otros recursos posibles (opcionales)
+
+| Punto | Qué se hizo | Veredicto | Captura |
+|---|---|---|---|
+| Texto en 3 columnas: cintillo, título en negrita, autor, **filete fino arriba y abajo de cada columna** | `texto3=1`: 3 columnas con cintillo, título, sección en gris y "Por autor", separadas por filetes **verticales** | **No cumple:** faltan los filetes horizontales arriba y abajo de cada columna y se agregó la sección en gris, que el brief no pedía. Es una corrección chica | `z-t3-d1280.png`, `z-t3-m390.png` |
+| Grilla de 4 columnas × 2 filas: **foto cuadrada**, título en negrita con la **primera frase destacada**, autor, **filetes verticales** entre columnas | `grilla4=1`: 4 × 2 tarjetas blancas con sombra suave, foto 16:9, cintillo, título y "Por autor" | **No cumple** con el PDF y el brief (foto cuadrada, primera frase destacada y filetes verticales). Decisión: Santi pidió en la etapa G "tarjetas de sombra suave" y se siguió esa instrucción | `z-g4-d1280.png`, `z-g4-m390.png` |
+| Disponibles en el flujo, no activados | Están en `FLOW_PDF` con el parámetro en `off` | **Cumple** | — |
+
+## Reglas generales del brief
+
+| Criterio | Resultado | Evidencia |
+|---|---|---|
+| Flujo de la sección 2 en orden a 1280 y 1440; `home=anterior` conserva el anterior | **Cumple** (13 bloques en el orden del brief) | todas las capturas `aud5-*` |
+| Sin pie de foto, "LA PLATA", "Anunciantes", "PUBLICIDAD" | **Cumple:** 0 `figcaption`; sin rótulos. Había dos notas con cintillo "La Plata" que funcionaba como dateline (colectora de Exaltación de la Cruz y despidos en Campana): se cambiaron por "Obra pendiente" y "Conflicto laboral". Quedan otras dos en `cintillos.json` (411370 y 412755) pero esas notas no están publicadas | `h-home-m390-completo.png` |
+| Sin contenido de otros medios ni nombres de encuestadoras | **Cumple:** búsqueda en `index.html`, `index-anterior.html` y los JSON de datos (medios, encuestadoras y los autores y notas del PDF): 0 resultados. Las notas, fotos y banners son los de la muestra del propio sitio. **Ojo:** esas notas nombran políticos reales (son las notas reales del sitio, no inventadas) | ver README, "Contenido" |
+| Sin scroll horizontal en 360, 390, 412, 1280 y 1440 | **Cumple** (60 combinaciones: 2 homes × 6 variantes × 5 anchos, todas en 0) | — |
+| CLS < 0,1 y LCP re-medido con `tools/perf.mjs` | **Cumple en mobile:** CLS 0,0000; LCP 2,19 s por defecto y 3,04 s con `super=1`. **No medido en desktop:** la herramienta solo mide en mobile | README, "Rendimiento v2.5" |
+| Anti-repetidas | **Cumple:** el build falla si un id se repite; hoy dice "sin notas repetidas en el home" | `node build.mjs` |
+| Panel `?demo=1`, "Copiar link" y README al día | **Cumple** (`home`, `tapa`, `super`, `texto3`, `grilla4`; README con la sección v2.5) | README |
+| Contraste AA | **Cumple:** mínimo medido 4,87:1 en los bloques nuevos; flechas del carrusel ≥ 3:1 contra la foto | — |
+| Mobile (sección 9, propuesta) | **Cumple** con lo propuesto: contador en una línea, encuesta como tarjeta, uno-dos compacto, recomendadas apiladas, grilla de 3 en 1 columna (3 tarjetas), súper al ancho con título arriba. Zonas tocables ≥ 44 px, aire ≤ ~24 px | `h-home-m390-completo.png`, `v-unodos-m390.png`, `w-recomendadas-m390.png`, `x-grilla3-m390.png`, `y-franja-m390-top.png`, `y-franja-m390-encuesta.png` |
+
+## Desvíos y decisiones pendientes
+
+1. **`texto3`**: faltan los filetes arriba y abajo de cada columna (el PDF los muestra) y sobra la sección en gris.
+2. **`grilla4`**: no tiene foto cuadrada, primera frase destacada ni filetes verticales; sigue la instrucción de Santi de la etapa G (sombra suave).
+3. **Encuesta**: sin botón "Votar" (se vota tocando la opción).
+4. **Contador**: muestra la próxima sesión y no la última.
+5. **Valores de `super`**: `1` y `2` en lugar de `foto` y `texto` (con alias para los links viejos); `super=2` cambió de significado.
+6. Sigue sin confirmar con Juan la interpretación de las marcas rojas de la tapa y del bloque rotado.
+7. Alturas: el título de la tarjeta chica del uno-dos "Nanni exige la finalización de la colectora…" ocupa 6 líneas a 360 y 390 px y 5 a 412 px (límite pedido: 5), sin acortar el título.
