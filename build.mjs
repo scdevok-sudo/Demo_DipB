@@ -285,9 +285,9 @@ ${dockHtml(dockActive)}`;
 
 const footer = () => `${ruleDouble('rule-double--ftr')}<footer class="ftr"><div class="wrap">
   <div class="ftr__grid">
-    <div><img class="ftr__logo" src="assets/img/logo-dark.png" alt="Diputados Bonaerenses" width="781" height="100" loading="lazy">
+    <div class="ftr__brand"><img class="ftr__logo ftr__logo--w" src="assets/img/logo-dark.png" alt="Diputados Bonaerenses" width="781" height="100" loading="lazy"><img class="ftr__logo ftr__logo--c" src="assets/img/logo-claro.png" alt="Diputados Bonaerenses" width="781" height="100" loading="lazy">
       <p>Todas las noticias de la Legislatura Bonaerense, Congreso Nacional, Nación, Provincia y Municipios.</p></div>
-    <div><h2>Secciones</h2><ul>${NAV.slice(1).map(([t, h]) => `<li><a ${h ? `href="${h}"` : 'href="#" data-stub="Sección no incluida en la maqueta."'}>${t}</a></li>`).join('')}</ul></div>
+    <div class="ftr__sec"><h2>Secciones</h2><ul>${NAV.slice(1).map(([t, h]) => `<li><a ${h ? `href="${h}"` : 'href="#" data-stub="Sección no incluida en la maqueta."'}>${t}</a></li>`).join('')}</ul></div>
     <div><h2>Institucional</h2><ul>
       <li><a href="#" data-stub="Dato institucional a completar con el cliente.">Quiénes somos</a></li>
       </ul></div>

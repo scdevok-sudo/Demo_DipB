@@ -558,6 +558,7 @@ html[data-diario="off"] .srow:first-child{border-top-color:var(--rule-hair)}
 .ftr li a{display:flex;align-items:center;gap:6px;min-height:44px}
 .ftr__logo{width:240px;margin-bottom:12px}
 .ftr p{margin:0}
+.ftr__logo--c{display:none}
 .ftr__legal{border-top:1px solid rgba(255,255,255,.3);margin-top:var(--s4);padding-top:var(--s2);font-size:13px;color:#fff}
 @media (min-width:768px){.ftr__grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
 
@@ -975,7 +976,7 @@ html:not([data-header="actual"]) .hdr__main .ibtn:hover{background:#000;color:#f
 .ud__side .fig>.sectag{display:none}
 
 /* ============ v2.5 etapa D · Las recomendadas de la semana (home=pdf, pag. 4 del PDF) ============ */
-.recomband{background:var(--recomendadas-bg);padding:22px 0 26px;--accent-text:var(--brand-blue-dk);--cintillo-color:var(--brand-blue-dk)}
+.recomband{background:none;padding:22px 0 26px;--accent-text:var(--brand-blue-dk);--cintillo-color:var(--brand-blue-dk)}
 .recom__title{margin:0 0 18px;font:800 18px/1.2 var(--font-ui);color:var(--ink)}
 .recom__title span{display:inline-block;padding-bottom:7px;border-bottom:3px solid var(--brand-sky)}
 .recom__grid{display:grid;gap:0}
@@ -1206,3 +1207,23 @@ html:not([data-franja="1"]) .fr{display:none}
 /* ============ v2.5.4 · sin autores en ninguna parte del sitio (pedido de Santi); ?autores=1 los vuelve a mostrar ============
    El markup queda en el HTML (display:none: no se ve ni lo leen los lectores de pantalla). Los datos siguen en data/autores.json. */
 html:not([data-autores="1"]) .autor{display:none}
+
+/* ============ v2.6 etapa B · fondos=blanco (default): sin fondos de color a todo el ancho, separados con filetes (Juan 14 y 15). fondos=color restaura los grises, celestes y el zocalo azul ============ */
+html[data-fondos="color"] .recomband{background:var(--recomendadas-bg)}
+html[data-fondos="blanco"] .legband{background:none;border-block:1px solid var(--filete);--accent-text:var(--brand-blue-dk)}
+/* zocalo blanco: filete arriba (la linea simple de arriba), texto oscuro, logo azul */
+html[data-fondos="blanco"] .ftr{background:var(--paper);color:var(--ink)}
+html[data-fondos="blanco"] .ftr a{color:var(--ink-2)}
+html[data-fondos="blanco"] .ftr a:hover{color:var(--brand-blue-dk)}
+html[data-fondos="blanco"] .ftr h2{color:var(--ink)}
+html[data-fondos="blanco"] .ftr__legal{color:var(--muted);border-top-color:var(--filete)}
+html[data-fondos="blanco"] .ftr__logo--w{display:none}
+html[data-fondos="blanco"] .ftr__logo--c{display:block}
+html[data-fondos="blanco"] .rule-double--ftr{margin-top:var(--s5)}
+/* desktop: distribucion horizontal (logo y descripcion a la izquierda, secciones en fila, Institucional y Contacto a la derecha); mobile queda vertical */
+@media (min-width:1024px){
+  html[data-fondos="blanco"] .ftr{padding-top:var(--s4)}
+  html[data-fondos="blanco"] .ftr__grid{grid-template-columns:minmax(0,1.25fr) minmax(0,2.1fr) minmax(0,.8fr) minmax(0,1fr);column-gap:var(--s5);align-items:start}
+  html[data-fondos="blanco"] .ftr__sec ul{display:flex;flex-wrap:wrap;gap:0 18px}
+  html[data-fondos="blanco"] .ftr__sec li a{min-height:36px}
+}
