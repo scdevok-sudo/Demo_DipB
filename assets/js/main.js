@@ -155,6 +155,7 @@
       ['tiempo', 'Hora en las tarjetas', [['off', 'No'], ['on', 'Sí']]],
       ['ad', 'Banner 1180×90', [['on', 'Sí'], ['off', 'No']]],
       ['fondos', 'Fondos (módulos a todo el ancho)', [['blanco', 'Blanco con filetes'], ['color', 'Grises y celestes']]],
+      ['grilla3', 'Grilla de 3 notas', [['plana', 'Plana (sin tarjeta, con filetes)'], ['tarjeta', 'Tarjeta con sombra']]],
       ['lineas', 'Líneas separadoras', [['simple', 'Simple y fina'], ['doble', 'Doble (anterior)']]],
       ['fotos', 'Fotos de legisladores', [['ejemplo', 'Ejemplo'], ['iniciales', 'Iniciales']]],
       ['font', 'Tipografía de títulos', [['actual', 'Actual (Source Serif 4)'], ['merriweather', 'Merriweather'], ['literata', 'Literata']]],

@@ -21,10 +21,10 @@ const SHOW_AUTOR = false;           // v2.5.4 (pedido de Santi): sin autores en 
 const SHOW_TAPA_RELACIONADAS = false; // desktop: false oculta las 2 notas relacionadas (con guión) bajo la bajada de la nota principal; el markup se conserva, true las vuelve a mostrar
 const HEADER_MENU_MOBILE = false;   // mobile: false = las tres barritas viven solo en el zócalo; true = también arriba a la derecha
 /* Valores por defecto de cada parámetro (se pisan con ?param=valor, que se recuerda en la sesión). Ver README. */
-const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf' };
+const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf' };
 const OPTIONS = {
   seccion: ['foto', 'abajo'], super: ['off', '1', '2'], texto3: ['off', '1'], grilla4: ['off', '1'], franja: ['off', '1'], autores: ['off', '1'], unodos: ['derecha', 'alterna'], tapa: ['texto-izq', 'foto-izq'], vermas: ['flecha', 'boton'], bajada: ['auto', 'on', 'off'],
-  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'],
+  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'],
 };
 
 /* Alias de valores viejos de parámetros (los links ya compartidos siguen funcionando) */
@@ -370,7 +370,7 @@ const BLOCKS = {
   /* Las recomendadas de la semana (pág. 4 del PDF): 3 notas fijas (data/recomendadas.json), foto 16:10, desktop: cintillo, título y "Por autor" arriba y la foto debajo; mobile: foto arriba; fondo crema; sin bajada ni pie de foto */
   recomendadas: () => band(`<div class="recom"><h2 class="recom__title"><span>${esc(recomendadas.titulo)}</span></h2><div class="recom__grid">${recom.map(n => card(n, { t: 'med', tf: true, sizes: SZ.s4, by: 'por', cls: 'card--recom' })).join('')}</div></div>`, 'recomband'),
   /* grilla3 (pág. 4 del PDF): noticias comunes en 3 columnas x 2 filas (6 notas), tarjeta blanca con sombra suave, foto 16:9, cintillo, título y "Por autor"; para más filas, repetir 'grilla3' en el FLOW (cada una reparte otras 6 notas desde grid3) */
-  grilla3: () => band(`<div class="g3">${grid3.map(n => card(n, { t: 'med', sizes: SZ.s4, by: 'por', cls: 'card--g3' })).join('')}</div>`, 'g3band'),
+  grilla3: () => band(`<div class="g3">${grid3.map(n => card(n, { t: 'med', tf: true, sizes: SZ.s4, by: 'por', cls: 'card--g3' })).join('')}</div>`, 'g3band'),
   /* texto3=1: bloque de notas solo texto en 3 columnas (cintillo, titulo, "Por autor"); apagado por defecto */
   texto3: () => band(`<div class="t3 vr cols-3">${text3.map(n => card(n, { t: 'txt', by: 'por', cls: 'card--t3' })).join('')}</div>`, 'optband t3band'),
   /* grilla4=1: grilla de 4 columnas con tarjetas de sombra suave (desktop: 2 filas de 4; mobile: 1 columna, maximo 3); apagada por defecto */

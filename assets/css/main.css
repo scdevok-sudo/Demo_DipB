@@ -991,7 +991,7 @@ html:not([data-header="actual"]) .hdr__main .ibtn:hover{background:#000;color:#f
   .recom__grid .card--recom{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid}
   .card--recom .card__txt{grid-row:1}
   .card--recom .fig{grid-row:2}
-  .recom__grid .card--recom+.card--recom::before{content:"";position:absolute;left:calc(var(--gap) * -1);top:0;bottom:0;border-left:1px solid rgba(0,0,0,.14)}
+  .recom__grid .card--recom+.card--recom::before{content:"";position:absolute;left:calc(var(--gap) * -1);top:0;bottom:0;border-left:1px solid var(--filete)}
   html[data-diario="off"] .recom__grid .card--recom::before{display:none}
 }
 @media (max-width:767px){
@@ -1248,4 +1248,32 @@ html[data-fondos="blanco"] .rule-double--ftr{margin-top:var(--s5)}
   .udband{border-bottom:1px solid var(--filete)}
   .udband+.legband{border-top:0}
   .ud__side .card--ud h3{text-wrap:pretty}
+}
+
+/* ============ v2.6 etapa F · recomendadas y grilla de 3 (Juan 10, 11, 12) ============
+   10: filete horizontal entre bloques (home=pdf, desktop) para que ningun cambio de bloque quede sin separacion.
+   11: el titulo de "Las recomendadas de la semana" usa la serif de los titulos de nota (700, 18 px) con el filete de acento debajo.
+   12: grilla3=plana (default): sin tarjeta ni sombra, cintillo y titulo arriba y foto 16:10 abajo, con filetes verticales entre columnas y horizontal entre filas, igual que las recomendadas. grilla3=tarjeta restaura la tarjeta de v2.5. */
+@media (min-width:1024px){
+  html[data-home="pdf"] .g3band,html[data-home="pdf"] .recomband,html[data-home="pdf"] .f2band{border-top:1px solid var(--filete)}
+}
+.recom__title{font:700 18px/1.2 var(--font-title)}
+html[data-grilla3="plana"] .card--g3{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;display:block}
+html[data-grilla3="plana"] .card--g3 .fig{order:0}
+html[data-grilla3="plana"] .card--g3 .card__txt{padding:0;margin:0 0 12px}
+html[data-grilla3="plana"] .card--g3 .thumb{aspect-ratio:16/10}
+html[data-grilla3="plana"] .card--g3 .fig>.sectag{display:block}   /* la etiqueta de seccion sobre la foto (o debajo, segun ?seccion) como en recomendadas */
+html[data-grilla3="plana"] .card--g3 h3{font-size:20px;line-height:1.17}
+@media (min-width:768px){
+  html[data-grilla3="plana"] .g3{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:calc(var(--gap) * 2);row-gap:0}
+  html[data-grilla3="plana"] .card--g3{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid}
+  html[data-grilla3="plana"] .card--g3 .card__txt{grid-row:1}
+  html[data-grilla3="plana"] .card--g3 .fig{grid-row:2}
+  html[data-grilla3="plana"] .card--g3:nth-child(-n+3){padding-bottom:20px}
+  html[data-grilla3="plana"] .card--g3:nth-child(n+4){padding-top:20px;border-top:1px solid var(--filete)}
+  html[data-grilla3="plana"] .card--g3:not(:nth-child(3n+1))::before{content:"";position:absolute;left:calc(var(--gap) * -1);top:0;bottom:0;border-left:1px solid var(--filete)}
+}
+@media (max-width:767px){
+  html[data-grilla3="plana"] .card--g3+.card--g3{border-top:1px solid var(--filete-suave);margin-top:12px;padding-top:12px}
+  html[data-grilla3="plana"] .card--g3 .card__txt{margin:12px 0 0}
 }
