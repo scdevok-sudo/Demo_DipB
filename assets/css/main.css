@@ -1309,3 +1309,25 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .card--lee3+.card--lee3{border-top:0;margin-top:0;padding-top:0}
   .card--lee3+.card--lee3::before{content:"";position:absolute;left:calc(var(--gap) * -1);top:0;bottom:0;border-left:1px solid var(--filete)}
 }
+
+/* ============ v2.6 etapa I · variantes de las dos notas de la tapa (desktop; duda de Juan: la tapa se ve repetitiva y cargada de fotos) ============
+   tapa2=fila (default): cintillo, titulo, bajada y foto 16:9, en dos columnas (la tapa corregida en C).
+   tapa2=chica: las dos en tarjeta compacta, texto a la izquierda y foto cuadrada a la derecha (la tarjeta de las chicas del uno-dos), en dos columnas debajo de la nota grande.
+   tapa2=texto: sin foto, solo cintillo, titulo y bajada, en dos columnas con filete vertical. Mobile no cambia con `texto` (conserva v2.4). */
+@media (min-width:768px){
+  html[data-tapa2="chica"] .tapa__two--tf{grid-template-rows:auto}
+  html[data-tapa2="chica"] .tapa__two--tf>.span-6{display:block;grid-row:auto}
+  html[data-tapa2="chica"] .tapa__two--tf .card--tf{display:grid;grid-row:auto;grid-template-rows:auto;grid-template-columns:minmax(0,1fr) 36%;column-gap:16px;align-items:start}
+  html[data-tapa2="chica"] .tapa__two--tf .card--tf .card__txt{grid-column:1;grid-row:1;margin:0}
+  html[data-tapa2="chica"] .tapa__two--tf .card--tf .fig{grid-column:2;grid-row:1}
+  html[data-tapa2="chica"] .tapa__two--tf .card--tf .thumb{aspect-ratio:1/1;height:auto;width:100%}
+  html[data-tapa2="chica"] .tapa__two--tf .fig>.sectag{display:none}
+  html[data-tapa2="chica"] .tapa__two--tf .card--tf h2{font-size:24px;line-height:1.2}
+  html[data-tapa2="chica"] .tapa__two--tf .dek{font-size:16px;-webkit-line-clamp:3}
+  html[data-tapa2="texto"] .tapa__two--tf{grid-template-rows:auto}
+  html[data-tapa2="texto"] .tapa__two--tf>.span-6{display:block;grid-row:auto}
+  html[data-tapa2="texto"] .tapa__two--tf .card--tf{display:block;grid-row:auto}
+  html[data-tapa2="texto"] .tapa__two--tf .card--tf .fig{display:none}
+  html[data-tapa2="texto"] .tapa__two--tf .card--tf h2{font-size:30px;line-height:1.15}
+  html[data-tapa2="texto"] .tapa__two--tf .dek{font-size:18px;-webkit-line-clamp:4}
+}

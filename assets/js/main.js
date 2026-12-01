@@ -147,7 +147,7 @@
       ['seccion', 'Etiqueta de sección', [['foto', 'Sobre la foto'], ['abajo', 'Debajo de la foto']]],
       ['etiqueta', 'Etiqueta de sección bajo el título', [['texto', 'Texto gris'], ['caja', 'Caja oscura']]],
       ['header', 'Barra superior y menú', [['prod', 'Oficial (celeste y azul)'], ['actual', 'Navy anterior']]],
-      ['tapa2', 'Tapa: notas 2 y 3', [['fila', 'En fila'], ['chica', 'Chicas con foto al costado']]],
+      ['tapa2', 'Tapa: notas 2 y 3', [['fila', 'En fila (foto 16:9)'], ['chica', 'Chicas con foto al costado'], ['texto', 'Solo texto (desktop)']]],
       ['tapa', 'Tapa (desktop)', [['texto-izq', 'Texto a la izquierda'], ['foto-izq', 'Foto a la izquierda']]],
       ['vermas', 'Ver más de X', [['flecha', 'Texto con flecha'], ['boton', 'Botón con borde']]],
       ['bajada', 'Bajada (mobile: sin por defecto)', [['auto', 'Auto'], ['on', 'Con'], ['off', 'Sin']]],
