@@ -346,8 +346,8 @@ const BLOCKS = {
     ${fig(hero, { sizes: SZ.lead, big: true, eager: true, alt: hero.titulo })}
     <div class="card__txt">${kick(hero)}<h2><a href="${noteHref(hero)}">${esc(hero.titulo)}</a></h2><p class="dek">${esc(hero.extracto)}</p>${vermas(hero)}<div class="meta">${rel(hero)}</div></div>
   </article>
-  <div class="row vr cols-2 tapa__two${curPage === 'pdf' ? ' tapa__two--tf' : ''}">${tapa2.map(n => `<div class="span-6">${card(n, curPage === 'pdf' ? { t: 'med', tf: true, dekAfter: true, dek: true, h: 2, big: true, sizes: SZ.s6, cls: 'card--tapa2' } : { t: 'med', dek: true, h: 2, big: true, sizes: SZ.s6, cls: 'card--tapa2' })}</div>`).join('')}</div>
-</div>`, 'band--tapa'),
+  <div class="row vr cols-2 tapa__two${curPage === 'pdf' ? ' tapa__two--tf' : ''}">${tapa2.map(n => `<div class="span-6">${card(n, curPage === 'pdf' ? { t: 'med', tf: true, dek: true, h: 2, big: true, sizes: SZ.s6, cls: 'card--tapa2' } : { t: 'med', dek: true, h: 2, big: true, sizes: SZ.s6, cls: 'card--tapa2' })}</div>`).join('')}</div>
+</div>`, 'band--tapa' + (curPage === 'pdf' ? ' band--tapa-pdf' : '')),
   'legis-diputados': () => legOne('Diputados', 'Diputados', 'diputados'),
   'legis-senadores': () => legOne('Senado', 'Senadores', 'senadores'),
   // Formato 1: 4 notas, 2×2, título arriba de la foto, fondo blanco
