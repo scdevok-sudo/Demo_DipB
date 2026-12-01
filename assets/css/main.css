@@ -83,6 +83,16 @@ html[data-diario="off"] .vr>*::before{display:none!important}
 @media (max-width:1263px){.rule-double--wrap{margin-inline:var(--gut)}}
 html[data-diario="off"] .rule-double{border-top:1px solid var(--rule-hair);margin-block:var(--s3)}
 html[data-diario="off"] .rule-double::after{display:none}
+/* v2.6 (Juan 1, 13, 15, 17, 19): lineas=simple (default) = un filete de 1 px gris en todo el sitio; sin linea bajo el menu (--hdr) ni bajo la bajada de la nota (art__rule). lineas=doble restaura la doble linea anterior. */
+:root{--filete:#d9d9d9}
+html[data-lineas="simple"] .rule-double{border-top:1px solid var(--filete)}
+@media (min-width:768px){html[data-lineas="simple"] .rule-double{margin-block:var(--s3)}}   /* mobile conserva los margenes de v2.4 */
+/* punto 13: la linea quedaba cortada (solo la mitad izquierda) porque `.rule-double{margin:24px 0}` de los breakpoints desktop anulaba el margin-inline:auto de --wrap; en simple va centrada y del ancho completo del contenedor */
+html[data-lineas="simple"] .rule-double--wrap{margin-inline:auto}
+@media (max-width:1263px){html[data-lineas="simple"] .rule-double--wrap{margin-inline:var(--gut)}}
+@media (max-width:767px){html[data-lineas="simple"] .rule-double--wrap{margin-inline:var(--gut)}}
+html[data-lineas="simple"] .rule-double::after{display:none}
+html[data-lineas="simple"] .rule-double--hdr,html[data-lineas="simple"] .art__rule{display:none}
 /* Título de sección con barra: nombre serif + filete fino a todo el ancho + segmento negro grueso (45%) a la izquierda */
 .sec-title{position:relative;font:700 22px/1.15 var(--font-title);padding:0 0 10px;margin:0;border-bottom:1px solid var(--rule-hair)}
 .sec-title::after{content:"";position:absolute;left:0;bottom:-1px;width:45%;height:3px;background:var(--ink)}
@@ -248,7 +258,7 @@ html[data-super="1"] .super[data-s="1"],html[data-super="2"] .super[data-s="2"]{
 .band{padding:var(--s3) 0}
 .band--tapa{padding-top:var(--s3)}
 .adband{padding:0 0 var(--s4)}
-html[data-fondos="on"] .band--alt{background:var(--fondo-f2)}
+html[data-fondos="color"] .band--alt{background:var(--fondo-f2)}
 .tapa{display:grid;gap:var(--s4)}
 .tapa__lead{display:grid;gap:var(--s2)}
 .card--lead h1,.card--lead h2{font-size:30px;line-height:1.08;font-weight:800}
