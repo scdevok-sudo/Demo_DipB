@@ -1238,3 +1238,14 @@ html[data-fondos="blanco"] .rule-double--ftr{margin-top:var(--s5)}
   .band--tapa-pdf{border-bottom:1px solid var(--filete)}
 }
 .tapa__two--tf h2,.tapa__two--tf h3,.card--tapa2 h2{text-wrap:pretty}
+
+/* ============ v2.6 etapa D · uno-dos y espejo (Juan 5, 7, 8) ============
+   5: unodos=alterna es ahora el default (arriba: grande a la izquierda y chicas a la derecha con la foto a la derecha; abajo, el espejo). unodos=derecha vuelve a "grande a la derecha en ambos".
+   7: el filete vertical cubre toda la altura del bloque (columnas estiradas; antes la columna de las chicas era mas baja que la grande y el filete moria a mitad).
+   8: filete horizontal simple debajo de cada bloque. En el 1.o bloque el filete de arriba de la barra de legisladores ya lo hace de separador (sin duplicar). */
+@media (min-width:1024px){
+  .ud{align-items:stretch}
+  .udband{border-bottom:1px solid var(--filete)}
+  .udband+.legband{border-top:0}
+  .ud__side .card--ud h3{text-wrap:pretty}
+}
