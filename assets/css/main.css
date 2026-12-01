@@ -1277,3 +1277,18 @@ html[data-grilla3="plana"] .card--g3 h3{font-size:20px;line-height:1.17}
   html[data-grilla3="plana"] .card--g3+.card--g3{border-top:1px solid var(--filete-suave);margin-top:12px;padding-top:12px}
   html[data-grilla3="plana"] .card--g3 .card__txt{margin:12px 0 0}
 }
+
+/* F (ajuste pedido por Santi): mas aire y un filete mas marcado antes de "Las recomendadas de la semana", para que no se lea como un solo bloque de 9 notas con la grilla de 3 */
+@media (min-width:1024px){
+  html[data-home="pdf"] .recomband{border-top:2px solid #b3b3b3;margin-top:28px;padding-top:36px}
+}
+
+/* ============ v2.6 etapa G · sin bajada en listados (Juan 16, 19, 20) ============
+   16: el Formato 2 de la home (Diputados y Senado) ya no lleva bajada (se quita del markup).
+   19: en las paginas de seccion las filas del listado no llevan bajada en desktop (la de la nota principal del encabezado se mantiene) y las lineas son simples.
+   20: "Notas vinculadas" del perfil de legislador usa ese mismo listado (fila con titulo a la izquierda y foto a la derecha) en una columna junto al banner lateral. Mobile conserva lo de v2.4. */
+@media (min-width:768px){.srow .dek{display:none}}
+/* la 1.a fila no lleva filete propio: ya la separan la linea simple (seccion) o el titulo subrayado (perfil); antes se apilaban 3 lineas */
+html[data-lineas="simple"] .srow:first-child{border-top:0}
+@media (min-width:768px){html[data-lineas="simple"] .sec-tapa.tapa__lead{border-bottom:0}}
+.nv-list{display:block}
