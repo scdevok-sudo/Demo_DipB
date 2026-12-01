@@ -1331,3 +1331,12 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-tapa2="texto"] .tapa__two--tf .card--tf h2{font-size:30px;line-height:1.15}
   html[data-tapa2="texto"] .tapa__two--tf .dek{font-size:18px;-webkit-line-clamp:4}
 }
+
+/* J (mobile): grilla3 plana y Leé también con la foto arriba y el texto debajo (igual que las recomendadas); antes el titulo quedaba pegado a la foto */
+@media (max-width:767px){
+  html[data-grilla3="plana"] .card--g3,.card--lee3{display:flex;flex-direction:column}
+  html[data-grilla3="plana"] .card--g3 .fig,.card--lee3 .fig{order:-1}
+  html[data-grilla3="plana"] .card--g3 .card__txt,.card--lee3 .card__txt{order:0;margin:12px 0 0}
+}
+/* B (completado en J): la franja de sesiones y encuesta (franja=1, apagada por defecto) tambien queda blanca con fondos=blanco en desktop */
+@media (min-width:768px){html[data-fondos="blanco"] .fr{background:none}}
