@@ -471,7 +471,7 @@ const leeTambien = n => {
   <div class="lee3__grid">${ns.map(x => card(x, { t: 'med', sizes: SZ.s4, cls: 'card--lee3' })).join('')}</div></section>`;
 };
 const asideBlock = n => `<aside class="aside span-3" aria-label="Columna lateral"><div class="aside__sticky">
-  <section aria-labelledby="t-lee-a">${secTitle('Leé también', 'seccion.html', 't-lee-a')}<div class="list">${legPool.filter(x => x.id !== n.id).slice(0, 4).map(x => card(x, { t: 'sm' })).join('')}</div></section>
+  <section aria-labelledby="t-lee-a">${secTitle('Últimas noticias', 'seccion.html', 't-lee-a')}<div class="list">${legPool.filter(x => x.id !== n.id).slice(0, 4).map(x => card(x, { t: 'sm' })).join('')}</div></section>
   ${adSide()}
 </div></aside>`;
 

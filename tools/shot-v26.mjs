@@ -6,6 +6,7 @@ const p = await ctx.newPage(); await p.goto((process.env.BASE || 'http://127.0.0
 await p.addStyleTag({ content: '*{content-visibility:visible!important}' });
 await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } scrollTo(0, 0); });
 await p.evaluate(async () => { document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; }); document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; }); await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
+await p.evaluate(async () => { await Promise.all([...document.querySelectorAll('.avatar__img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 3000); }))); });
 await p.waitForTimeout(800);
 await p.evaluate(() => { document.querySelectorAll('*').forEach(h => { const s = getComputedStyle(h).position; if (s === 'fixed' || s === 'sticky') h.style.position = 'static'; }); });
 const f = path.resolve(import.meta.dirname, '..', 'capturas', 'v2-6', out); fs.mkdirSync(path.dirname(f), { recursive: true });
