@@ -461,10 +461,14 @@ const artFigure = n => {
   const p = k => `assets/img/notas/${n.id}-${k}.webp`;
   return `<figure class="art__fig art__fig--bleed"><img src="${p(f ? 'full' : 'm')}" ${f && m ? `srcset="${p('m')} ${m[0]}w, ${p('full')} ${f[0]}w" sizes="(min-width:1024px) 900px, 100vw"` : ''} alt="${esc(n.titulo)}" width="${b[0]}" height="${b[1]}" fetchpriority="high" decoding="async">${caption(n)}</figure>`;
 };
+/* v2.6 punto 18: "Leé también" horizontal al final de la nota (despues de las etiquetas y antes del banner): 3 notas de la MISMA seccion que la abierta, foto arriba, cintillo y titulo, sin bajada. No repite la nota abierta ni las 4 del "Leé también" lateral (asideIds). */
+const asideIds = n => legPool.filter(x => x.id !== n.id).slice(0, 4).map(x => x.id);
 const leeTambien = n => {
-  const ns = legPool.filter(x => x.id !== n.id).slice(0, 4);
-  return `<section class="sec lee" aria-labelledby="t-lee">${secTitle('Leé también', 'seccion.html', 't-lee')}
-  <div class="row vr cols-2">${ns.map(x => `<div class="span-6">${card(x, { t: 'med' })}</div>`).join('')}</div></section>`;
+  const side = new Set(asideIds(n)), sec = sectionOf(n);
+  const ok = x => x.id !== n.id && !side.has(x.id) && hasImg(x);
+  const ns = [...pub.filter(x => ok(x) && sectionOf(x) === sec), ...legPool.filter(ok)].filter((x, i, a) => a.findIndex(y => y.id === x.id) === i).slice(0, 3);
+  return `<section class="sec lee3" aria-labelledby="t-lee"><h2 class="recom__title" id="t-lee"><span>Leé también</span></h2>
+  <div class="lee3__grid">${ns.map(x => card(x, { t: 'med', sizes: SZ.s4, cls: 'card--lee3' })).join('')}</div></section>`;
 };
 const asideBlock = n => `<aside class="aside span-3" aria-label="Columna lateral"><div class="aside__sticky">
   <section aria-labelledby="t-lee-a">${secTitle('Leé también', 'seccion.html', 't-lee-a')}<div class="list">${legPool.filter(x => x.id !== n.id).slice(0, 4).map(x => card(x, { t: 'sm' })).join('')}</div></section>
@@ -485,7 +489,7 @@ ${header('seccion.html')}
     ${ruleDouble('art__rule')}
    </header>
    ${artFigure(n)}
-   <div class="art__meta">${SHOW_FECHA_EN_NOTA ? `<time datetime="${n.fecha.slice(0, 10)}">${fechaLarga(n)}</time>` : ''}${secTag(n, 'sectag--t')}<span>${mins} min de lectura</span>
+   <div class="art__meta">${SHOW_FECHA_EN_NOTA ? `<time datetime="${n.fecha.slice(0, 10)}">${fechaLarga(n)}</time>` : ''}<span>${mins} min de lectura</span>
     <div class="mini-share"><a class="ibtn-sq ibtn-sq--wa" href="https://wa.me/?text=${shareText(n)}" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">${I.wa}</a><button class="ibtn-sq js-copy" type="button" data-url="${esc(n.url)}" aria-label="Copiar link">${I.link}</button></div></div>
    <div class="art__body">${bodyOf(n)}</div>
    ${shareBtns(n)}

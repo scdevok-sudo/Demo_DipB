@@ -483,7 +483,6 @@ html[data-diario="on"] .art__body>p:first-of-type::first-letter{float:left;font:
   .art{padding-right:var(--gap)}
   .aside{display:block;border-left:1px solid var(--rule-hair);padding-left:var(--gap)}
   html[data-diario="off"] .aside{border-left-color:transparent}
-  .lee{display:none}
   .art__head h1{font-size:48px}
   .art__lead{font-size:23px}
 }
@@ -1292,3 +1291,21 @@ html[data-grilla3="plana"] .card--g3 h3{font-size:20px;line-height:1.17}
 html[data-lineas="simple"] .srow:first-child{border-top:0}
 @media (min-width:768px){html[data-lineas="simple"] .sec-tapa.tapa__lead{border-bottom:0}}
 .nv-list{display:block}
+
+/* ============ v2.6 etapa H · interior de la nota (Juan 17, 18) ============
+   17: sin las dos lineas dobles (lineas=simple) ni la etiqueta de seccion bajo la foto (se quito del markup; quedan fecha y tiempo de lectura).
+   18: "Leé también" horizontal de 3 columnas al final de la nota: foto arriba, cintillo y titulo, sin bajada, filetes verticales finos y el titulo de estilo recomendadas. Mobile: una columna (propuesta). */
+.lee3{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--filete);--accent-text:var(--brand-blue-dk);--cintillo-color:var(--brand-blue-dk)}
+.lee3 .recom__title{margin-bottom:16px}
+.lee3__grid{display:grid;gap:0}
+.card--lee3 .thumb{aspect-ratio:16/10;height:auto;width:100%}
+.card--lee3 .card__txt{margin:12px 0 0}
+.card--lee3 h3{font-size:20px;line-height:1.17}
+.card--lee3 .meta{display:none}
+.card--lee3+.card--lee3{border-top:1px solid var(--filete-suave,#e2e2e2);margin-top:16px;padding-top:16px}
+@media (min-width:768px){
+  .lee3__grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--gap) * 2)}
+  .card--lee3{position:relative}
+  .card--lee3+.card--lee3{border-top:0;margin-top:0;padding-top:0}
+  .card--lee3+.card--lee3::before{content:"";position:absolute;left:calc(var(--gap) * -1);top:0;bottom:0;border-left:1px solid var(--filete)}
+}
