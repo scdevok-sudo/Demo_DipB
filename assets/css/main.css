@@ -1446,3 +1446,21 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .ftr__terminos{display:block;text-align:center;padding:12px 0 0;font:500 13px/1.3 var(--font-ui);color:var(--ink-2)}
   html[data-fondos="color"] .ftr__foro,html[data-fondos="color"] .ftr__redes a,html[data-fondos="color"] .ftr__terminos{color:#fff}
 }
+
+/* ===== v2.7 etapa G (solo mobile): interior de la nota (puntos 1 a 5 del docx) ===== */
+@media (max-width:767px){
+  /* 1 y 2: sin linea doble bajo la bajada (ya resuelto en v2.6 con lineas=simple; con lineas=doble se respeta) y sin badge de seccion; fecha y tiempo de lectura a la izquierda, compartir y copiar link a la derecha, en la misma fila */
+  html[data-lineas="simple"] .art__head{padding-bottom:14px}   /* sin la linea, la bajada no queda pegada a la foto */
+  .art__meta{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-items:center}
+  .art__meta>time{grid-column:1;grid-row:1}
+  .art__meta>span{grid-column:1;grid-row:2}
+  .art__meta .mini-share{grid-column:2;grid-row:1/span 2;margin-left:0}
+  /* 3: bloque Compartir con botones redondos solo icono, alineados en una fila (el nombre queda para lectores de pantalla) */
+  .share__list{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px}
+  .share__list li{flex:0 0 auto}
+  .share__b{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;background:#fff}
+  .share__b span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .share .share__lbl{margin-bottom:12px}
+  /* 4: etiquetas en el HTML (SEO y CMS) pero sin verse: visually-hidden, no display:none. etiquetas=visibles las muestra como antes */
+  html[data-etiquetas="ocultas"] .art__tags{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+}
