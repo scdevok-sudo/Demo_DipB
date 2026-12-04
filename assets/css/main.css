@@ -1476,3 +1476,14 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .prof__facts{flex-direction:column;align-items:center;gap:4px}
   .prof__facts li{text-align:center}
 }
+
+/* ===== v2.7 etapa I: embeds de redes y medios dentro del cuerpo de la nota (X, Instagram, YouTube, Facebook, video, fotos, tablas, URLs largas). Con !important porque los proveedores emiten anchos y min-width en linea. Solo recorta lo que no entra: lo que ya entraba no cambia ===== */
+.art__body iframe,.art__body video,.art__body embed,.art__body object,.art__body img{max-width:100%}
+.art__body img,.art__body video{height:auto}
+.art__body iframe[src*="youtube"],.art__body iframe[src*="youtu.be"],.art__body iframe[src*="vimeo"]{width:100%;height:auto;aspect-ratio:16/9}   /* codigo de insertar de siempre: 560 x 315 fijos */
+.art__body .twitter-tweet,.art__body .twitter-tweet-rendered,.art__body .twitter-tweet iframe{max-width:100%!important}
+.art__body .instagram-media{max-width:100%!important;min-width:0!important}
+.art__body .fb-post,.art__body .fb-post span,.art__body .fb-video,.art__body .fb-video span{max-width:100%!important}
+.art__body blockquote{overflow-wrap:anywhere}
+.art__body a,.art__body p{overflow-wrap:anywhere}
+.art__body table{display:block;max-width:100%;overflow-x:auto}
