@@ -296,6 +296,7 @@ const footer = () => `${ruleDouble('rule-double--ftr')}<footer class="ftr"><div 
       <li><a href="#" data-stub="Redes: a completar con el cliente.">Redes sociales <small>(a completar)</small></a></li></ul></div>
   </div>
   <div class="ftr__legal">© 2026 Diputados Bonaerenses. Todos los derechos reservados.</div>
+  <div class="ftr__short"><div class="ftr__short-top"><span class="ftr__foro" data-placeholder="logo-foro">Foro de Medios Digitales Bonaerenses</span><ul class="ftr__redes" aria-label="Redes">${[['Facebook', I.fb], ['Instagram', I.ig], ['X', I.x], ['YouTube', '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg>']].map(([t, ic]) => `<li><a href="#" data-stub="Redes: a completar con el cliente." aria-label="${t}">${ic}</a></li>`).join('')}</ul></div><a class="ftr__terminos" href="#" data-stub="Términos, condiciones y políticas de privacidad: a completar con el cliente.">Términos, condiciones y políticas de privacidad</a></div>
 </div></footer><div class="toast" role="status" aria-live="polite"></div>
 <button class="totop" type="button" aria-label="Volver arriba">${I.up}</button>
 <script src="assets/js/main.js" defer></script>

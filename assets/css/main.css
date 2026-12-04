@@ -1431,3 +1431,18 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   /* punto 12: banner cuadrado al 75% del ancho, centrado (banner_m=grande restaura el ancho de antes) */
   html[data-banner_m="chico"] main.home>.adz:not(.adz--h) .adz__slots{grid-template-columns:minmax(0,75%)}
 }
+
+/* ===== v2.7 etapa F: zocalo corto en mobile (punto 14; zocalo_m=largo restaura el anterior). El zocalo de desktop no cambia ===== */
+.ftr__short{display:none}
+@media (max-width:767px){
+  html[data-zocalo_m="corto"] .ftr__grid,html[data-zocalo_m="corto"] .ftr__legal{display:none}
+  html[data-zocalo_m="corto"] .ftr__short{display:block}
+  html[data-zocalo_m="corto"] .ftr{padding:16px 0 12px}
+  .ftr__short-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--filete)}
+  .ftr__foro{font:700 15px/1.2 var(--font-ui);color:var(--brand-blue-dk);max-width:11em}   /* placeholder de texto: se cambia por el logo del Foro de Medios Digitales Bonaerenses cuando llegue el archivo */
+  .ftr .ftr__redes{display:flex;gap:2px;flex:0 0 auto}
+  html .ftr .ftr__redes a{display:grid;place-items:center;width:44px;height:44px;min-height:44px;color:var(--brand-blue-dk)}
+  .ftr .ftr__redes svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ftr__terminos{display:block;text-align:center;padding:12px 0 0;font:500 13px/1.3 var(--font-ui);color:var(--ink-2)}
+  html[data-fondos="color"] .ftr__foro,html[data-fondos="color"] .ftr__redes a,html[data-fondos="color"] .ftr__terminos{color:#fff}
+}
