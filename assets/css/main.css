@@ -1340,3 +1340,19 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 }
 /* B (completado en J): la franja de sesiones y encuesta (franja=1, apagada por defecto) tambien queda blanca con fondos=blanco en desktop */
 @media (min-width:768px){html[data-fondos="blanco"] .fr{background:none}}
+
+
+/* ===== v2.7 etapa B (solo mobile): lupa, bajada de la tapa y modulo de legisladores ===== */
+@media (max-width:767px){
+  /* punto 1: lupa blanca sin circulo, como el icono del menu (lupa=oscura restaura el circulo) */
+  html[data-lupa="blanca"] .hdr__main .ibtn{background:transparent;color:#fff}
+  html[data-lupa="blanca"] .hdr__main .ibtn:hover{background:rgba(255,255,255,.12)}
+  /* punto 2: la nota de tapa vuelve a tener bajada (entre el titulo y la foto); el resto de las tarjetas sigue sin bajada */
+  html .tapa .card--lead .dek{display:block!important;font-size:17px;line-height:1.35;margin-top:10px;color:var(--ink-2)}
+  /* puntos 3, 4 y 5: modulo Legisladores en gris neutro, con filete fino arriba y abajo y sin contador */
+  html[data-legis="gris"] .legband{background:#f3f3f3;border-block:1px solid var(--filete);--accent-text:var(--brand-blue-dk)}
+  html[data-legis="gris"] .lcar__count{display:none}
+  /* legis=celeste: el modulo anterior (fondo celeste y contador "6 de 16") */
+  html[data-legis="celeste"] .legband{background:var(--tint-blue);border-block:0}
+  html[data-legis="celeste"] .lcar__count{display:block}
+}
