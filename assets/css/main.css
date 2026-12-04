@@ -1464,3 +1464,15 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   /* 4: etiquetas en el HTML (SEO y CMS) pero sin verse: visually-hidden, no display:none. etiquetas=visibles las muestra como antes */
   html[data-etiquetas="ocultas"] .art__tags{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 }
+
+/* ===== v2.7 etapa H (solo mobile): paginas de legisladores ===== */
+.legs__intro{display:none}
+@media (max-width:767px){
+  /* 1: sin pestañas Diputados/Senadores (la barra inferior ya las tiene) */
+  .tabs{display:none}
+  /* 2 a 4: texto de contexto bajo el titulo (texto a validar con Juan: la Camara se renueva por mitades cada dos años) */
+  .legs__intro{display:block;margin:12px 0 0;font:400 15px/1.45 var(--font-ui);color:var(--ink-2)}
+  /* 5: en el perfil, bloque, mandato, seccion electoral y ciudad centrados, uno debajo del otro */
+  .prof__facts{flex-direction:column;align-items:center;gap:4px}
+  .prof__facts li{text-align:center}
+}

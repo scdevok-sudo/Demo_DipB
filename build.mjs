@@ -554,6 +554,7 @@ ${header(file)}
  <p class="crumbs"><a href="index.html">Home</a> › ${tit}</p>
  ${legTabs(cam)}
  <div class="sec-hero"><h1 class="sec-title sec-title--lg"><span>${tit}</span></h1>${tagEj}</div>
+ <p class="legs__intro">${cam === 'Senado' ? 'El Senado bonaerense está integrado por 46 legisladores. Cada legislador dura cuatro años en el cargo y el Senado se renueva por mitades cada dos años.' : 'La Cámara de Diputados bonaerense está integrada por 92 legisladores. Cada legislador dura cuatro años en el cargo y la Cámara se renueva por mitades cada dos años.'}</p>
  <div class="sec-layout" style="margin-top:16px"><div class="sec-main">
   <form class="filters" role="search" onsubmit="return false"><label>Buscar por nombre<input id="f-nombre" type="search" placeholder="Nombre o apellido" autocomplete="off"></label>
    <label>Bloque<select id="f-bloque"><option value="">Todos</option>${BLOQUES.map(b => `<option>${b}</option>`).join('')}</select></label>
