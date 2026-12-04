@@ -1406,14 +1406,28 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 /* ===== v2.7 etapa D (solo mobile, home_m=juan): modulos de seccion y filetes (puntos 10 y 11) ===== */
 @media (max-width:767px){
   /* orden Municipios, Provincia, Congreso, Nacion (en el HTML van Congreso, Nacion, Provincia, Municipios) */
-  html[data-home_m="juan"] .strip__col:nth-child(4){order:1}
-  html[data-home_m="juan"] .strip__col:nth-child(3){order:2}
-  html[data-home_m="juan"] .strip__col:nth-child(1){order:3}
-  html[data-home_m="juan"] .strip__col:nth-child(2){order:4}
+  html[data-home_m="juan"] .strip__col[data-sec="Municipios"]{order:1}
+  html[data-home_m="juan"] .strip__col[data-sec="Provincia"]{order:2}
+  html[data-home_m="juan"] .strip__col[data-sec="Congreso"]{order:4}
+  html[data-home_m="juan"] .strip__col[data-sec="Nación"]{order:5}
   /* sin las dobles lineas pesadas: un filete simple y la mitad del aire entre modulos (16 px a cada lado) */
   html[data-home_m="juan"] .strip__col::before,html[data-home_m="juan"] .strip__col+.strip__col::before{display:none!important}
-  html[data-home_m="juan"] .strip__col:not(:nth-child(4)){border-top:1px solid var(--filete);margin-top:16px;padding-top:16px}
+  html[data-home_m="juan"] .strip__col:not([data-sec="Municipios"]){border-top:1px solid var(--filete);margin-top:16px;padding-top:16px}
   html[data-home_m="juan"] .strip__col .sec-head{margin-bottom:12px}
   /* punto 11: filete entre la ultima nota y lo que viene (banners) */
   html[data-home_m="juan"] .stripband{border-bottom:1px solid var(--filete);padding-bottom:16px}
+}
+
+/* ===== v2.7 etapa E (solo mobile): banners (puntos 12 y 13) ===== */
+.strip__ad{display:none}
+@media (max-width:767px){
+  /* punto 13: el rodante horizontal (los 7 banners de desktop, ~5 s, con pausa al tocar) sube entre Provincia y Congreso; el banner suelto del final se oculta */
+  html[data-home_m="juan"] .strip__ad{display:block;order:3;border-top:1px solid var(--filete);margin-top:16px;padding-top:12px}
+  html[data-home_m="juan"] .strip__ad .adz.adz--end{display:block;margin:0;padding:0}
+  html[data-home_m="juan"] .strip__ad .wrap{padding:0;max-width:none;margin:0}
+  html[data-home_m="juan"] .strip__ad .adz__slots{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+  html[data-home_m="juan"] .strip__ad .adr__view{width:100%;max-width:none;aspect-ratio:auto;height:64px;background:none}
+  html[data-home_m="juan"] main.home>.adband{display:none}
+  /* punto 12: banner cuadrado al 75% del ancho, centrado (banner_m=grande restaura el ancho de antes) */
+  html[data-banner_m="chico"] main.home>.adz:not(.adz--h) .adz__slots{grid-template-columns:minmax(0,75%)}
 }
