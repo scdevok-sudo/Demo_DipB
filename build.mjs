@@ -335,6 +335,8 @@ const FLOW_ANTERIOR = ['tapa', 'legis-diputados', 'f1', 'textos', 'f1', 'trio', 
 const FLOW_MOBILE_ANTERIOR = ['tapa', 'legis-diputados', 'legis-senadores', 'f1', 'textos', 'f1', 'trio', 'linea', 'f2', 'linea', 'secciones', 'anunciantes', 'banner'];   // toda la publicidad al final, después de la franja de secciones
 /* home=pdf (default): el diseño de Juan (PDF "DISEÑO DB"). Se arma por etapas; por ahora igual al anterior. */
 const FLOW_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'uno-dos-espejo', 'legis-senadores', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];   // v2.6 (Juan 9 y orden por tamano): las dos barras de legisladores seguidas (Senadores ocupa el lugar del banner y el rodante pasa abajo), de mas notas por fila a menos: tapa, uno-dos, grilla de 3, recomendadas, Formato 2 (Diputados), rodante de cuadrados, Formato 2 (Senado), franja final   // v2.5.2: el rodante de cuadrados ('anunciantes') va antes de la franja de secciones, despues de la grilla3 (mobile no cambia: FLOW_MOBILE_PDF)   // se completa por etapas: franja, recomendadas y grilla3
+/* v2.7 (home_m=juan): orden mobile de Juan: tapa, chicas, legisladores, 2 chicas, 4 grandes (f2d), recomendadas, vuelta a chicas (grilla3 y f2s) y secciones; el CSS lo aplica con --oj solo en mobile y con home_m=juan */
+const FLOW_MOBILE_JUAN = ['tapa', 'uno-dos', 'legis-diputados', 'legis-senadores', 'uno-dos-espejo', 'f2d', 'recomendadas', 'grilla3', 'f2s', 'texto3', 'grilla4', 'linea', 'secciones', 'anunciantes', 'banner'];
 const FLOW_MOBILE_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'legis-senadores', 'uno-dos-espejo', 'f2d', 'f2s', 'recomendadas', 'grilla3', 'texto3', 'grilla4', 'linea', 'secciones', 'anunciantes', 'banner'];   // 'rodante-h' es solo desktop
 const mobilePosOf = (FL, FM) => { const seen = {}; return FL.map(k => { const nth = seen[k] = (seen[k] ?? -1) + 1; let c = -1; return FM.findIndex(m => m === k && ++c === nth) + 1; }); };
 const F1_POOL = () => [f1a, f1b];
@@ -399,11 +401,11 @@ const franja = poOrden => {
   </div></div></section>`;
 };
 /* Arma una versión del inicio: file = archivo, FL/FM = bloques desktop/mobile, page = 'pdf' | 'anterior' (para el redireccionamiento por ?home=) */
-const renderHome = (file, FL, FM, page) => {
+const renderHome = (file, FL, FM, page, FJ) => {
   used.clear(); curPage = page; allocate(page); f1i = 0;
-  const mob = mobilePosOf(FL, FM);
+  const mob = mobilePosOf(FL, FM), mobJ = FJ ? mobilePosOf(FL, FJ) : null;
   const superHtml = [superFoto(), superSoloTexto()];
-  const blocksHtml = FL.map((k, i) => BLOCKS[k]().replace(/^<(\w+)/, `<$1 style="--o:${mob[i]}"`));
+  const blocksHtml = FL.map((k, i) => BLOCKS[k]().replace(/^<(\w+)/, `<$1 style="--o:${mob[i]}${mobJ ? ';--oj:' + mobJ[i] : ''}"`));
   /* index.html (home=pdf): el build FALLA si un mismo id de nota aparece mas de una vez en cualquier bloque (tarjetas con titulo y superdestacadas) */
   if (page === 'pdf') {
     const donde = new Map();
@@ -424,7 +426,7 @@ ${blocksHtml.join('\n')}
 ${footer()}`);
 };
 renderHome('index-anterior.html', FLOW_ANTERIOR, FLOW_MOBILE_ANTERIOR, 'anterior');
-renderHome('index.html', FLOW_PDF, FLOW_MOBILE_PDF, 'pdf');
+renderHome('index.html', FLOW_PDF, FLOW_MOBILE_PDF, 'pdf', FLOW_MOBILE_JUAN);
 
 /* ================================================================ páginas de nota */
 const shareText = n => encodeURIComponent(`${n.titulo} ${n.url}`);

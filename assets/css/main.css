@@ -1356,3 +1356,49 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-legis="celeste"] .legband{background:var(--tint-blue);border-block:0}
   html[data-legis="celeste"] .lcar__count{display:block}
 }
+
+/* ===== v2.7 etapa C (solo mobile, home_m=juan): nuevo ritmo de la lista (puntos 6 a 9) ===== */
+@media (max-width:767px){
+  html[data-home_m="juan"] main.home>*{order:var(--oj,var(--o,0))}
+  html[data-home_m="juan"] main.home>.sr{order:-1}
+  /* chicas hasta el modulo: el uno-dos pasa a 3 tarjetas chicas (texto a la izquierda, foto cuadrada a la derecha) */
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig,
+  html[data-home_m="juan"] .g3 .card--g3,
+  html[data-home_m="juan"] .f2band~.f2band .card--med{display:grid;grid-template-columns:minmax(0,1fr) var(--chica-foto);column-gap:10px;align-items:start}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .fig,
+  html[data-home_m="juan"] .g3 .card--g3 .fig{grid-column:2;grid-row:1;width:100%;order:0}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .card__txt,
+  html[data-home_m="juan"] .g3 .card--g3 .card__txt{grid-column:1;grid-row:1;order:0;margin:0;padding:0}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .thumb,
+  html[data-home_m="juan"] .g3 .card--g3 .thumb{aspect-ratio:1/1;width:100%;height:auto}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .fig>.sectag,
+  html[data-home_m="juan"] .g3 .card--g3 .fig>.sectag{display:none}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .sectag--cmp,
+  html[data-home_m="juan"] .g3 .card--g3 .sectag--cmp{display:inline-block;margin-top:6px}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .cintillo,
+  html[data-home_m="juan"] .g3 .card--g3 .cintillo{font-size:15px;margin:0 0 4px}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig h2,
+  html[data-home_m="juan"] .g3 .card--g3 h3{font-size:20px;line-height:1.15}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .meta,
+  html[data-home_m="juan"] .g3 .card--g3 .meta{display:none}
+  html[data-home_m="juan"] .ud:not(.ud--espejo) .ud__side{margin-top:12px;padding-top:12px;border-top:1px solid var(--filete-suave)}
+  html[data-home_m="juan"] .g3 .card--g3+.card--g3{margin-top:12px;padding-top:12px;border-top:1px solid var(--filete-suave)}
+  /* punto 6: sin la nota grande pegada al modulo; quedan las dos chicas del uno-dos espejo */
+  html[data-home_m="juan"] .ud--espejo .ud__big{display:none}
+  html[data-home_m="juan"] .ud--espejo .ud__side{margin-top:0;padding-top:0;border-top:0}
+  /* punto 7: cuatro notas en formato grande (el Formato 2 de Diputados): cintillo, titulo y foto 16:9 con la seccion sobre la foto */
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med{display:flex;flex-direction:column}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med .fig{width:100%}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med .card__txt{order:-1;margin:0 0 12px}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med .fig{order:0}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med .thumb{aspect-ratio:16/9}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med .fig>.sectag{display:block}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .sectag--cmp{display:none}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med .cintillo{font-size:20px;margin:0 0 6px}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med h3{font-size:22px;line-height:1.17}
+  html[data-home_m="juan"] .f2band:not(.f2band~.f2band) .card--med+.card--med{margin-top:16px;padding-top:16px;border-top:1px solid var(--filete-suave)}
+  /* punto 8: recomendadas en formato grande con el titulo arriba de la foto (como en desktop) y encabezado en serif 700 */
+  html[data-home_m="juan"] .card--recom .fig{order:1}
+  html[data-home_m="juan"] .card--recom .card__txt{order:0;margin:0 0 12px}
+  html[data-home_m="juan"] .recom__title{font:700 22px/1.2 var(--font-title)}
+}
