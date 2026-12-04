@@ -1402,3 +1402,18 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-home_m="juan"] .card--recom .card__txt{order:0;margin:0 0 12px}
   html[data-home_m="juan"] .recom__title{font:700 22px/1.2 var(--font-title)}
 }
+
+/* ===== v2.7 etapa D (solo mobile, home_m=juan): modulos de seccion y filetes (puntos 10 y 11) ===== */
+@media (max-width:767px){
+  /* orden Municipios, Provincia, Congreso, Nacion (en el HTML van Congreso, Nacion, Provincia, Municipios) */
+  html[data-home_m="juan"] .strip__col:nth-child(4){order:1}
+  html[data-home_m="juan"] .strip__col:nth-child(3){order:2}
+  html[data-home_m="juan"] .strip__col:nth-child(1){order:3}
+  html[data-home_m="juan"] .strip__col:nth-child(2){order:4}
+  /* sin las dobles lineas pesadas: un filete simple y la mitad del aire entre modulos (16 px a cada lado) */
+  html[data-home_m="juan"] .strip__col::before,html[data-home_m="juan"] .strip__col+.strip__col::before{display:none!important}
+  html[data-home_m="juan"] .strip__col:not(:nth-child(4)){border-top:1px solid var(--filete);margin-top:16px;padding-top:16px}
+  html[data-home_m="juan"] .strip__col .sec-head{margin-bottom:12px}
+  /* punto 11: filete entre la ultima nota y lo que viene (banners) */
+  html[data-home_m="juan"] .stripband{border-bottom:1px solid var(--filete);padding-bottom:16px}
+}
