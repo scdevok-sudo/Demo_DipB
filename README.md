@@ -150,6 +150,12 @@ Ejemplo: `index.html?demo=1&super=2&bajada=on`. "Copiar link de esta variante" a
 | `fondos` | **blanco** · color | v2.6 (antes `on`/`off`; alias `on`→`color`, `off`→`blanco`). `blanco`: ningún módulo tiene fondo de color a todo el ancho (legisladores, recomendadas, Formato 2, zócalo), separados con filetes de 1 px. `color` restaura los grises, celestes y el zócalo azul de v2.5 |
 | `lineas` | **simple** · doble | v2.6: filete simple de 1 px gris (`--filete`) en todo el sitio, sin línea bajo el menú ni bajo la bajada de la nota. `doble` restaura la doble línea anterior |
 | `grilla3` | **plana** · tarjeta | v2.6: la grilla de 3 sin tarjeta ni sombra (título arriba, foto 16:10, filetes verticales y horizontal, igual que las recomendadas) o la tarjeta con sombra de v2.5 |
+| `lupa` | **blanca** · oscura | v2.7 (punto 1 de Juan, mobile): la lupa blanca sin círculo, como el ícono del menú; `oscura` restaura el círculo oscuro. Etapa B |
+| `legis` | **gris** · celeste | v2.7 (puntos 3 a 5, mobile): módulo Legisladores en gris neutro, con filetes arriba y abajo y sin contador; `celeste` restaura el anterior. Etapa B |
+| `home_m` | **juan** · anterior | v2.7 (puntos 6 a 9, mobile): sin nota grande pegada al módulo, 4 notas grandes intercaladas y recomendadas en formato grande; `anterior` restaura el orden y los formatos de v2.6. Etapa C |
+| `banner_m` | **chico** · grande | v2.7 (punto 12, mobile): banner cuadrado al ~75% del ancho; `grande` es el actual. Etapa E |
+| `zocalo_m` | **corto** · largo | v2.7 (punto 14, mobile): zócalo con logo, redes y términos; `largo` restaura el anterior. Etapa F |
+| `etiquetas` | **ocultas** · visibles | v2.7 (interior, punto 4): las etiquetas quedan en el HTML (visually-hidden) pero no se ven. Etapa G |
 | `fotos` | **ejemplo** · iniciales | Retratos de fantasía o iniciales |
 | `font` | **actual** · merriweather · literata | Serif de los títulos. `actual` = Source Serif 4 (referencia; es la que ya usaba la maqueta). Alias viejos: `a` → actual, `b` → merriweather. Clarín usa Portada/Portada Text (TypeTogether, comercial): no se pueden usar sin licencia |
 | `hora` | on · **off** | Franja "Última hora" |
