@@ -2116,3 +2116,9 @@ html[data-ultimas_lateral="off"] .aside section[aria-labelledby="t-lee-a"]{displ
 @media (min-width:768px){.pub__m{display:none}.pub__d{display:block}}
 html[data-pub_cada="off"] .srow-ad.pub,html[data-pub_cada="10"] .srow-ad.pub:not(.pa10),html[data-pub_cada="15"] .srow-ad.pub:not(.pa15){display:none}
 html:not([data-pub_cada]) .srow-ad.pub:not(.pa15){display:none}
+
+/* v2.8 · Diputados y Senadores: sin el parrafo introductorio ("La Camara de Diputados bonaerense esta integrada por...") con ?intro_camara=off (default); con on vuelve. El aire entre la etiqueta "Foto de ejemplo" y el primer filtro queda como entre bloques (var(--s4)), sin margen doble */
+html[data-intro_camara="off"] .legs__intro{display:none}
+html[data-intro_camara="on"] .legs__intro{display:block;margin:12px 0 0;font:400 15px/1.45 var(--font-ui);color:var(--ink-2)}
+html[data-intro_camara="off"] main:has(#legs) .sec-hero{padding-bottom:0}
+html[data-intro_camara="off"] main:has(#legs) .sec-layout{margin-top:var(--s4)!important}

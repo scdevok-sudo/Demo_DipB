@@ -162,6 +162,7 @@
       ['bloques4', 'Bloques de 4 notas Diputados/Senado (desktop)', [['off', 'Ocultos'], ['on', 'Visibles (anterior)']]],
       ['nota_texto', 'Nota de solo texto 2+1+2 (mobile)', [['editorial', 'Editorial (izquierda, con bajada)'], ['centrada', 'Centrada (anterior)']]],
       ['notas_ocultas_m', '2 notas ocultas del bloque Legislatura (mobile)', [['on', 'Ocultas'], ['off', 'Visibles']]],
+      ['intro_camara', 'Texto introductorio Diputados/Senadores', [['off', 'Oculto'], ['on', 'Visible']]],
       ['bloque_leg_m', 'Bloque Legislatura: rodantes + notas (mobile)', [['on', 'Sí'], ['off', 'No (anterior)']]],
       ['pub_cada', 'Publicidad en listados de seccion', [['15', 'Cada 15 notas'], ['10', 'Cada 10'], ['5', 'Cada 5'], ['off', 'Sin publicidad']]],
       ['notas_post_video', '2 notas grandes debajo de videos (mobile)', [['on', 'Sí'], ['off', 'No (en la grilla)']]],
