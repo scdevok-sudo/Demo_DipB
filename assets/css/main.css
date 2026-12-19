@@ -1875,7 +1875,7 @@ main:has(.prof__facts) .crumbs{display:none}
 main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
 
 /* v2.8 · rodantes de legisladores del home (desktop >= 768; mobile no cambia): circulos de 72 a 112 px */
-@media (min-width:768px){.lcar__item .avatar{width:112px;font-size:36px}.lcar__item{flex-basis:152px}.lcar__btn{top:36px}}
+@media (min-width:768px){.lcar__item .avatar{width:128px;font-size:42px}.lcar__item{flex-basis:164px}.lcar__btn{top:44px}}
 
 /* v2.8 · bloques "uno-dos" con foto al costado (laterales con foto a la derecha en .ud--a y a la izquierda en .ud--espejo; desktop >= 768): el texto se centra en vertical respecto de la foto, alineado a la izquierda como antes */
 @media (min-width:0px){.ud__side .card--ud{align-items:center}.ud__side .card--ud .fig{align-self:start}.ud__side .card--ud .card__txt{align-self:center}}   /* la foto sigue arriba; si el texto es mas alto que la foto no cambia nada visible */
@@ -1924,8 +1924,8 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
   .recomt__n{width:34px;height:34px;font-size:16px}
   .recomt__a{font-size:22px}
   /* rodantes de legisladores: circulos mas grandes */
-  .lcar__item{flex-basis:124px}
-  .lcar__item .avatar{width:88px;font-size:28px}
+  .lcar__item{flex-basis:132px}
+  .lcar__item .avatar{width:100px;font-size:32px}
   /* Ultimas noticias: debajo de la nota, la lista y la publicidad */
   html[data-ultimas_lateral="on"] .ul-col{margin-top:var(--s5)}
   .ul-item{grid-template-columns:minmax(0,1fr) 96px}
@@ -2008,3 +2008,6 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
 @media (max-width:767px){
   .prof .avatar{width:160px;font-size:52px}
 }
+
+/* v2.8 · rodantes de legisladores sin el fondo gris (?legis=blanco, ahora el valor por defecto; legis=gris y legis=celeste lo devuelven). Se mantienen los filetes finos de arriba y abajo */
+html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--filete)}

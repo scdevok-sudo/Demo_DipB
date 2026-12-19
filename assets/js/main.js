@@ -180,7 +180,7 @@
       ['fotos', 'Fotos de legisladores', [['ejemplo', 'Ejemplo'], ['iniciales', 'Iniciales']]],
       ['font', 'Tipografía de títulos', [['actual', 'Actual (Source Serif 4)'], ['merriweather', 'Merriweather'], ['literata', 'Literata']]],
       ['lupa', 'Lupa (mobile)', [['blanca', 'Blanca, sin círculo'], ['oscura', 'Círculo oscuro (anterior)']]],
-      ['legis', 'Módulo Legisladores (mobile)', [['gris', 'Gris neutro, sin contador'], ['celeste', 'Celeste con contador (anterior)']]],
+      ['legis', 'Módulo Legisladores (rodantes)', [['blanco', 'Sin fondo'], ['gris', 'Gris neutro, sin contador'], ['celeste', 'Celeste con contador (anterior)']]],
       ['home_m', 'Ritmo del home (mobile)', [['juan', 'Juan 3/12 (grandes intercaladas)'], ['anterior', 'v2.6 (todo chicas)']]],
       ['banner_m', 'Banner cuadrado (mobile)', [['chico', '75% del ancho'], ['grande', 'Ancho completo (anterior)']]],
       ['zocalo_m', 'Zócalo (mobile)', [['corto', 'Corto: logo, redes, términos'], ['largo', 'Largo (anterior)']]],
