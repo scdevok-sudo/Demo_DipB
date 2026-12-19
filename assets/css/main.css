@@ -1818,3 +1818,16 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 /* v2.8 · nota: bloque "Compartir" centrado entre el final del texto y "Lee tambien": 48 px arriba (cuerpo -> linea de Compartir) y 48 px abajo (botones -> linea de Lee tambien) */
 .share{margin:48px 0 0;padding:16px 0 0}
 .lee3{margin-top:48px;padding-top:24px}
+
+/* ============ v2.8 · listado de legisladores (Diputados y Senadores, desktop >= 640; mobile no cambia): flex-wrap centrado, 5 por fila desde 1200, 4 entre 900 y 1199, 3 entre 640 y 899; fotos de 150 px; buscador alineado a la izquierda ============ */
+html[data-ultimas_lateral="on"] .sec-layout:not(:has(>.ul-col)){grid-template-columns:minmax(0,1fr)}   /* sin columna lateral, el listado usa todo el ancho */
+@media (min-width:640px){
+  .legs{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 32px}
+  .leg{flex:0 0 calc((100% - 2 * 32px) / 3);min-width:0}
+  .leg[hidden]{display:none}
+  .leg .avatar{max-width:150px;margin:0 auto 14px;font-size:44px}
+  .leg .avatar img{object-fit:cover;object-position:center 25%}
+  .filters{grid-template-columns:minmax(0,360px) minmax(0,260px) auto;justify-content:start;column-gap:16px}
+}
+@media (min-width:900px){.leg{flex-basis:calc((100% - 3 * 32px) / 4)}}
+@media (min-width:1200px){.leg{flex-basis:calc((100% - 4 * 32px) / 5)}}
