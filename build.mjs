@@ -21,10 +21,10 @@ const SHOW_AUTOR = false;           // v2.5.4 (pedido de Santi): sin autores en 
 const SHOW_TAPA_RELACIONADAS = false; // desktop: false oculta las 2 notas relacionadas (con guión) bajo la bajada de la nota principal; el markup se conserva, true las vuelve a mostrar
 const HEADER_MENU_MOBILE = false;   // mobile: false = las tres barritas viven solo en el zócalo; true = también arriba a la derecha
 /* Valores por defecto de cada parámetro (se pisan con ?param=valor, que se recuerda en la sesión). Ver README. */
-const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on', orden: 'nuevo', encuesta: 'on' };
+const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on', orden: 'nuevo', encuesta: 'on', bloque_notas: 'on', banner_web: 'abajo' };
 const OPTIONS = {
   seccion: ['foto', 'abajo'], super: ['off', '1', '2'], texto3: ['off', '1'], grilla4: ['off', '1'], franja: ['off', '1'], autores: ['off', '1'], unodos: ['derecha', 'alterna'], tapa: ['texto-izq', 'foto-izq'], vermas: ['flecha', 'boton'], bajada: ['auto', 'on', 'off'],
-  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'], orden: ['nuevo', 'anterior'], encuesta: ['on', 'off'],
+  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'], orden: ['nuevo', 'anterior'], encuesta: ['on', 'off'], bloque_notas: ['on', 'off'], banner_web: ['abajo', 'anterior'],
 };
 
 /* Alias de valores viejos de parámetros (los links ya compartidos siguen funcionando) */
@@ -99,7 +99,7 @@ const take = (pool, k, pred = () => true) => {
   return r;
 };
 const SECCIONES = ['Congreso', 'Nación', 'Provincia', 'Municipios'];
-let tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
+let bnFotos, bnTexto, tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
 let recom, unodosA, unodosB, f2d, f2s, grid3, text3, grid4;   // solo home=pdf
 let curPage = 'pdf';
 /* Reparto de notas del home. Se llama una vez por cada versión del inicio (index.html = home=pdf, index-anterior.html = home=anterior): cada una arranca con las notas libres. */
@@ -132,6 +132,13 @@ if (kind === 'pdf') {
 superTexto = use(pub.find(n => n.super === 'texto' && !used.has(n.id)) || pub.find(n => !used.has(n.id)));
 /* v2.8 tapa3 (solo desktop): la 3.ª lateral es una nota sobrante, tomada AL FINAL para no mover el reparto del resto (mobile no cambia); las otras 4 son la hero y las 2 chicas de la tapa, que ya no estan en la grilla */
 tapa3x = kind === 'pdf' ? use(pub.find(n => !used.has(n.id) && hasImg(n))) : null;
+/* v2.8 bloque de notas 2+1+2 (solo desktop, orden=nuevo): 4 notas con foto, volanta y chip de seccion (si faltan con volanta y fuera de Legislatura se completa con las siguientes) y 1 de solo texto; se toman AL FINAL, de las que sobran, asi no se repite ninguna del home ni se mueve el reparto (mobile no cambia) */
+if (kind === 'pdf') {
+  const libres = () => pub.filter(n => !used.has(n.id));
+  const buenas = libres().filter(n => hasImg(n) && cintillos[n.id] && !isLeg(n));
+  bnFotos = [...buenas, ...libres().filter(n => hasImg(n) && !buenas.includes(n))].slice(0, 4).map(use);
+  bnTexto = use(libres().filter(n => n.titulo.length <= 120)[0] || libres()[0]);
+} else { bnFotos = []; bnTexto = null; }
 };
 const ticker = pub.slice(0, 5);
 const legPool = pub.filter(isLeg);
@@ -338,11 +345,11 @@ const FLOW_ANTERIOR = ['tapa', 'legis-diputados', 'f1', 'textos', 'f1', 'trio', 
 /* Orden propio para mobile (< 768 px): los dos módulos de legisladores van consecutivos. El FLOW de desktop no se toca: cada bloque lleva su posición mobile en --o y el CSS lo reordena solo en pantallas chicas. */
 const FLOW_MOBILE_ANTERIOR = ['tapa', 'legis-diputados', 'legis-senadores', 'f1', 'textos', 'f1', 'trio', 'linea', 'f2', 'linea', 'secciones', 'anunciantes', 'banner'];   // toda la publicidad al final, después de la franja de secciones
 /* home=pdf (default): el diseño de Juan (PDF "DISEÑO DB"). Se arma por etapas; por ahora igual al anterior. */
-const FLOW_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'uno-dos-espejo', 'legis-senadores', 'encuesta', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];   // v2.6 (Juan 9 y orden por tamano): las dos barras de legisladores seguidas (Senadores ocupa el lugar del banner y el rodante pasa abajo), de mas notas por fila a menos: tapa, uno-dos, grilla de 3, recomendadas, Formato 2 (Diputados), rodante de cuadrados, Formato 2 (Senado), franja final   // v2.5.2: el rodante de cuadrados ('anunciantes') va antes de la franja de secciones, despues de la grilla3 (mobile no cambia: FLOW_MOBILE_PDF)   // se completa por etapas: franja, recomendadas y grilla3
+const FLOW_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'uno-dos-espejo', 'legis-senadores', 'encuesta', 'bloque-notas', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];   // v2.6 (Juan 9 y orden por tamano): las dos barras de legisladores seguidas (Senadores ocupa el lugar del banner y el rodante pasa abajo), de mas notas por fila a menos: tapa, uno-dos, grilla de 3, recomendadas, Formato 2 (Diputados), rodante de cuadrados, Formato 2 (Senado), franja final   // v2.5.2: el rodante de cuadrados ('anunciantes') va antes de la franja de secciones, despues de la grilla3 (mobile no cambia: FLOW_MOBILE_PDF)   // se completa por etapas: franja, recomendadas y grilla3
 /* v2.7 (home_m=juan): orden mobile de Juan: tapa, chicas, legisladores, 2 chicas, 4 grandes (f2d), recomendadas, vuelta a chicas (grilla3 y f2s) y secciones; el CSS lo aplica con --oj solo en mobile y con home_m=juan */
 const FLOW_MOBILE_JUAN = ['tapa', 'uno-dos', 'legis-diputados', 'legis-senadores', 'uno-dos-espejo', 'f2d', 'recomendadas', 'grilla3', 'f2s', 'texto3', 'grilla4', 'linea', 'secciones', 'anunciantes', 'banner'];
 /* v2.8 (orden=nuevo, desktop): tapa 3, rodante de Diputados, uno-dos (Camporistas / Proyecto de ley / Fuerza Patria), rodante de Senadores, uno-dos espejo (Obra pendiente / Nanni), encuesta y el resto en su orden relativo de siempre. El DOM conserva FLOW_PDF (asi mobile y orden=anterior no cambian); este orden lo aplica el CSS con `order:var(--on)` solo en desktop. */
-const FLOW_PDF_NUEVO = ['tapa', 'legis-diputados', 'uno-dos', 'legis-senadores', 'uno-dos-espejo', 'encuesta', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];
+const FLOW_PDF_NUEVO = ['tapa', 'legis-diputados', 'uno-dos', 'legis-senadores', 'uno-dos-espejo', 'encuesta', 'bloque-notas', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];
 const FLOW_MOBILE_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'legis-senadores', 'uno-dos-espejo', 'f2d', 'f2s', 'recomendadas', 'grilla3', 'texto3', 'grilla4', 'linea', 'secciones', 'anunciantes', 'banner'];   // 'rodante-h' es solo desktop
 const mobilePosOf = (FL, FM) => { const seen = {}; return FL.map(k => { const nth = seen[k] = (seen[k] ?? -1) + 1; let c = -1; return FM.findIndex(m => m === k && ++c === nth) + 1; }); };
 const F1_POOL = () => [f1a, f1b];
@@ -378,6 +385,10 @@ const BLOCKS = {
   /* uno-dos (pág. 2 del PDF): una nota grande (foto 2:1, cintillo, título, autor) y dos chicas apiladas con foto cuadrada a la derecha; el espejo invierte las columnas (y la foto de las chicas pasa a la izquierda) */
   'uno-dos': () => unoDos(unodosA, false),
   'uno-dos-espejo': () => unoDos(unodosB, true),
+  /* v2.8: bloque de notas 2+1+2 debajo de la encuesta (solo desktop, orden=nuevo, ?bloque_notas=on|off). Las filas reutilizan la fila de la tapa (tapa__two--tf + card--tapa2: volanta, titulo, foto con chip de seccion) pero sin bajada; la nota de solo texto reutiliza .stext (centrada, entre dos filetes). El autor es un RELLENO (no sale de autores.json: SHOW_AUTOR sigue apagado). */
+  'bloque-notas': () => { const fila = ns => `<div class="row vr cols-2 tapa__two tapa__two--tf bn__row">${ns.map(n => `<div class="span-6">${card(n, { t: 'med', tf: true, h: 2, big: true, sizes: SZ.s6, cls: 'card--tapa2' })}</div>`).join('')}</div>`;
+    const t = bnTexto;
+    return band(`${fila(bnFotos.slice(0, 2))}<div class="stext bn__txt">${kick(t)}<h2><a href="${noteHref(t)}">${esc(t.titulo)}</a></h2><span class="bn__por">Por Nombre Apellido</span></div>${fila(bnFotos.slice(2, 4))}`, 'bnband'); },
   /* v2.8: encuesta presentada como nota (volanta, pregunta, bajada, opciones, pie). Solo desktop y solo con orden=nuevo (el CSS la oculta en mobile y con orden=anterior / encuesta=off). El voto es simulado en assets/js/main.js (sin backend). */
   encuesta: () => { const e = encuestaNota, tot = e.opciones.reduce((a, o) => a + o.votos, 0);
     return band(`<div class="enc" data-enc aria-labelledby="enc-q">
@@ -434,7 +445,7 @@ const renderHome = (file, FL, FM, page, FJ, FN) => {
   used.clear(); curPage = page; allocate(page); f1i = 0;
   const mob = mobilePosOf(FL, FM), mobJ = FJ ? mobilePosOf(FL, FJ) : null;
   const superHtml = [superFoto(), superSoloTexto()];
-  const blocksHtml = FL.map((k, i) => BLOCKS[k]().replace(/^<(\w+)/, `<$1 style="--o:${mob[i]}${mobJ ? ';--oj:' + mobJ[i] : ''}${FN ? ';--on:' + (FN.indexOf(k) + 1) : ''}"`));
+  const blocksHtml = FL.map((k, i) => BLOCKS[k]().replace(/^<(\w+)/, `<$1 style="--o:${mob[i]}${mobJ ? ';--oj:' + mobJ[i] : ''}${FN ? ';--on:' + (FN.abajo.indexOf(k) + 1) + ';--onb:' + (FN.ant.indexOf(k) + 1) + ';--oa:' + (FN.viejo.indexOf(k) + 1) : ''}"`));
   /* index.html (home=pdf): el build FALLA si un mismo id de nota aparece mas de una vez en cualquier bloque (tarjetas con titulo y superdestacadas) */
   if (page === 'pdf') {
     const donde = new Map();
@@ -457,7 +468,9 @@ ${blocksHtml.join('\n')}
 ${footer()}`);
 };
 renderHome('index-anterior.html', FLOW_ANTERIOR, FLOW_MOBILE_ANTERIOR, 'anterior');
-renderHome('index.html', FLOW_PDF, FLOW_MOBILE_PDF, 'pdf', FLOW_MOBILE_JUAN, FLOW_PDF_NUEVO);
+/* v2.8: ordenes de desktop que aplica el CSS con order:var(--on|--onb|--oa) (el DOM queda en FLOW_PDF): on = orden nuevo con el rodante de banners al final; onb = orden nuevo con el banner donde estaba (banner_web=anterior); oa = orden anterior con el banner al final. orden=anterior + banner_web=anterior es el DOM tal cual. */
+const sinBanner = L => L.filter(k => k !== 'rodante-h');
+renderHome('index.html', FLOW_PDF, FLOW_MOBILE_PDF, 'pdf', FLOW_MOBILE_JUAN, { abajo: [...sinBanner(FLOW_PDF_NUEVO), 'rodante-h'], ant: FLOW_PDF_NUEVO, viejo: [...sinBanner(FLOW_PDF), 'rodante-h'] });
 
 /* ================================================================ páginas de nota */
 const shareText = n => encodeURIComponent(`${n.titulo} ${n.url}`);

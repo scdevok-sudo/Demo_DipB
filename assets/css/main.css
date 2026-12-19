@@ -1530,12 +1530,16 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .tapa3__it h3{font-size:24px}
 }
 
-/* ============ v2.8 · orden=nuevo (desktop >= 768): el DOM queda igual (mobile y orden=anterior no cambian) y el orden visual sale de --on (FLOW_PDF_NUEVO en build.mjs) ============ */
+/* ============ v2.8 · orden de desktop (>= 768): el DOM queda igual (mobile no cambia) y el orden visual sale de custom properties por bloque (build.mjs):
+   --on  orden=nuevo, banner_web=abajo     --onb orden=nuevo, banner_web=anterior     --oa orden=anterior, banner_web=abajo
+   orden=anterior + banner_web=anterior no usa nada de esto (es el DOM tal cual) ============ */
 @media (min-width:768px){
-  html[data-orden="nuevo"] main.home--n{display:flex;flex-direction:column}
+  html[data-orden="nuevo"] main.home--n,html[data-orden="anterior"][data-banner_web="abajo"] main.home--n{display:flex;flex-direction:column}
   html[data-orden="nuevo"] main.home--n>*{order:var(--on,0)}
-  html[data-orden="nuevo"] main.home--n>.sr{order:-1}
-  html[data-orden="nuevo"] main.home--n>.rule-double{width:min(calc(100% - 2 * var(--gut)),calc(var(--wrap) - 2 * var(--gut)))}   /* en flex los margin-inline:auto la dejaban en ancho 0 */
+  html[data-orden="nuevo"][data-banner_web="anterior"] main.home--n>*{order:var(--onb,0)}
+  html[data-orden="anterior"][data-banner_web="abajo"] main.home--n>*{order:var(--oa,0)}
+  html[data-orden="nuevo"] main.home--n>.sr,html[data-orden="anterior"][data-banner_web="abajo"] main.home--n>.sr{order:-1}
+  html[data-orden="nuevo"] main.home--n>.rule-double,html[data-orden="anterior"][data-banner_web="abajo"] main.home--n>.rule-double{width:min(calc(100% - 2 * var(--gut)),calc(var(--wrap) - 2 * var(--gut)))}   /* en flex los margin-inline:auto la dejaban en ancho 0 */
 }
 
 /* ============ v2.8 · encuesta presentada como nota (?encuesta=on|off; solo desktop >= 768 y con orden=nuevo; mobile la oculta por ahora) ============
@@ -1581,3 +1585,14 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 }
 @media (min-width:768px) and (max-width:899px){.enc{grid-template-columns:minmax(0,1fr)}.enc__txt{margin-bottom:16px}}
 @media (prefers-reduced-motion:reduce){.enc__bar i,.enc__opt{transition:none}}
+
+/* ============ v2.8 · bloque de notas 2+1+2 (?bloque_notas=on|off; solo desktop >= 768 y con orden=nuevo; mobile lo oculta) ============
+   Las filas son la fila de la tapa (.tapa__two--tf + .card--tapa2) y la nota de solo texto es .stext: mismos estilos, sin bajada. */
+.bnband{display:none}
+@media (min-width:768px){
+  html[data-orden="nuevo"]:not([data-bloque_notas="off"]) .bnband{display:block}
+  .bnband .tapa__two--tf{margin:0}
+  .bnband .stext{margin:var(--s4) 0}
+  .bnband .stext h2{font-size:32px;line-height:1.15;max-width:34ch}
+  .bnband .bn__por{display:block;margin:0;font:400 14px/1.3 var(--font-ui);color:var(--muted)}
+}
