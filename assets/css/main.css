@@ -2027,9 +2027,13 @@ html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--
 /* v2.8-m · nota de solo texto del bloque 2+1+2 con estilo editorial en mobile (?nota_texto=editorial|centrada). Desktop: la bajada no se muestra y todo sigue igual. La firma "Por <autor>" solo sale si SHOW_AUTOR=true (hoy esta apagado en todo el sitio) */
 .bn__dek{display:none}
 @media (max-width:767px){
-  html[data-nota_texto="editorial"] .bnband .stext{text-align:center;border-top:1px solid var(--rule-hair);border-bottom:1px solid var(--rule-hair);padding:20px 0;margin:var(--s3) 0}
-  html[data-nota_texto="editorial"] .bnband .stext .cintillo{margin:0 0 6px;font:600 14px/1.2 var(--font-title);color:var(--brand-blue)}
-  html[data-nota_texto="editorial"] .bnband .stext h2{margin:0 0 10px;max-width:none;font:700 28px/1.2 var(--font-title);text-wrap:pretty}
-  html[data-nota_texto="editorial"] .bnband .bn__dek{display:-webkit-box!important;margin:0;font:400 16px/1.5 var(--font-ui);color:var(--ink-2);-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
-  html[data-nota_texto="editorial"] .bnband .stext .autor{display:block;margin-top:10px;font:400 13px var(--font-ui);color:var(--muted)}
+  html[data-nota_texto="editorial"] :is(.bnband .stext,.vid__pre){text-align:center;border-top:1px solid var(--rule-hair);border-bottom:1px solid var(--rule-hair);padding:20px 0;margin:var(--s3) 0}
+  html[data-nota_texto="editorial"] :is(.bnband .stext,.vid__pre) .cintillo{margin:0 0 6px;font:600 14px/1.2 var(--font-title);color:var(--brand-blue)}
+  html[data-nota_texto="editorial"] :is(.bnband .stext,.vid__pre) h2{margin:0 0 10px;max-width:none;font:700 28px/1.2 var(--font-title);text-wrap:pretty}
+  html[data-nota_texto="editorial"] :is(.bnband .stext,.vid__pre) .bn__dek{display:-webkit-box!important;margin:0;font:400 16px/1.5 var(--font-ui);color:var(--ink-2);-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+  html[data-nota_texto="editorial"] :is(.bnband .stext,.vid__pre) .autor{display:block;margin-top:10px;font:400 13px var(--font-ui);color:var(--muted)}
 }
+
+/* v2.8-m · la nota de texto antes de videos es solo mobile; con nota_texto=centrada hereda el estilo centrado anterior */
+.vid__pre{display:none}
+@media (max-width:767px){.vid__pre{display:block;margin:0 0 var(--s3)}html[data-nota_texto="centrada"] .vid__pre{text-align:center;border-block:1px solid var(--ink);padding:16px 0 14px}html[data-nota_texto="centrada"] .vid__pre h2{font-size:30px;line-height:1.12;max-width:none}}

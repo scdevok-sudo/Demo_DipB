@@ -101,7 +101,7 @@ const take = (pool, k, pred = () => true) => {
 const RECOMENDADAS_TEXTO_N = 5;   // v2.8: notas de la version solo texto de las recomendadas (desktop). Para pasar a 5: cambiar a 5 (las que falten se toman de las que sobran; para elegirlas a mano, sumar ids en data/recomendadas.json)
 const VIDEOS_N = 8;   // v2.8: tarjetas de relleno del carrusel de videos destacados
 const SECCIONES = ['Congreso', 'Nación', 'Provincia', 'Municipios'];
-let legMod, recomTxt, vidNotas, bnFotos, bnTexto, tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
+let vidTexto, legMod, recomTxt, vidNotas, bnFotos, bnTexto, tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
 let recom, unodosA, unodosB, f2d, f2s, grid3, text3, grid4;   // solo home=pdf
 let curPage = 'pdf';
 /* Reparto de notas del home. Se llama una vez por cada versión del inicio (index.html = home=pdf, index-anterior.html = home=anterior): cada una arranca con las notas libres. */
@@ -147,7 +147,9 @@ if (kind === 'pdf') {
   for (const n of pub) { if (vidNotas.length >= VIDEOS_N) break; if (hasImg(n) && !vidNotas.includes(n)) vidNotas.push(n); }
   vidNotas.forEach(n => used.add(n.id));
   recomTxt = [...recom, ...libres().filter(n => !recom.includes(n)).slice(0, Math.max(0, RECOMENDADAS_TEXTO_N - recom.length)).map(use)].slice(0, RECOMENDADAS_TEXTO_N);
-} else { bnFotos = []; bnTexto = null; vidNotas = []; recomTxt = []; legMod = null; }
+  /* v2.8-m: nota de solo texto (mobile) antes del modulo de videos; se toma al final para no mover ninguna otra nota de desktop */
+  vidTexto = use(libres().filter(n => n.titulo.length <= 120)[0] || libres()[0]);
+} else { vidTexto = null; bnFotos = []; bnTexto = null; vidNotas = []; recomTxt = []; legMod = null; }
 };
 const ticker = pub.slice(0, 5);
 const legPool = pub.filter(isLeg);
@@ -401,7 +403,8 @@ const BLOCKS = {
   videos: () => { const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
     const cards = vidNotas.map(n => { const img = (thumb(n, { sizes: '(min-width:1024px) 260px, 33vw' }).match(/<img[^>]*>/) || [''])[0];
       return `<article class="vid__card"><div class="vid__media"><span class="thumb vid__thumb" data-ph="${esc(sectionOf(n))}">${img}</span><button type="button" class="vid__play" aria-label="Reproducir video: ${esc(n.titulo)}">${play}</button></div><h3 class="vid__t">${esc(n.titulo)}</h3></article>`; }).join('');
-    return band(`<div class="vid" data-vid><div class="vid__head"><h2 class="vid__h" id="vid-h"><i class="vid__sq" aria-hidden="true"></i>Videos destacados</h2><div class="vid__dots" aria-hidden="true"></div></div>
+    const pre = vidTexto ? `<div class="stext bn__txt vid__pre">${kick(vidTexto)}<h2><a href="${noteHref(vidTexto)}">${esc(vidTexto.titulo)}</a></h2><p class="dek bn__dek">${esc(vidTexto.extracto || 'Bajada de ejemplo: acá va un resumen breve de la nota, de hasta cuatro líneas.')}</p></div>` : '';
+    return band(`${pre}<div class="vid" data-vid><div class="vid__head"><h2 class="vid__h" id="vid-h"><i class="vid__sq" aria-hidden="true"></i>Videos destacados</h2><div class="vid__dots" aria-hidden="true"></div></div>
   <div class="vid__view" role="region" aria-roledescription="carrusel" aria-labelledby="vid-h"><button type="button" class="vid__btn vid__btn--prev" aria-label="Videos anteriores" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="vid__track" tabindex="0">${cards}</div><button type="button" class="vid__btn vid__btn--next" aria-label="Más videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>`, 'vidband'); },
   /* v2.8: bloque de notas 2+1+2 debajo de la encuesta (solo desktop, orden=nuevo, ?bloque_notas=on|off). Las filas reutilizan la fila de la tapa (tapa__two--tf + card--tapa2: volanta, titulo, foto con chip de seccion) pero sin bajada; la nota de solo texto reutiliza .stext (centrada, entre dos filetes). */
   'bloque-notas': () => { const fila = ns => `<div class="row vr cols-2 tapa__two tapa__two--tf bn__row">${ns.map(n => `<div class="span-6">${card(n, { t: 'med', tf: true, h: 2, big: true, sizes: SZ.s6, cls: 'card--tapa2' })}</div>`).join('')}</div>`;
