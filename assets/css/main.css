@@ -1529,3 +1529,11 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .tapa3__it:first-child{padding-top:20px}
   .tapa3__it h3{font-size:24px}
 }
+
+/* ============ v2.8 · orden=nuevo (desktop >= 768): el DOM queda igual (mobile y orden=anterior no cambian) y el orden visual sale de --on (FLOW_PDF_NUEVO en build.mjs) ============ */
+@media (min-width:768px){
+  html[data-orden="nuevo"] main.home--n{display:flex;flex-direction:column}
+  html[data-orden="nuevo"] main.home--n>*{order:var(--on,0)}
+  html[data-orden="nuevo"] main.home--n>.sr{order:-1}
+  html[data-orden="nuevo"] main.home--n>.rule-double{width:min(calc(100% - 2 * var(--gut)),calc(var(--wrap) - 2 * var(--gut)))}   /* en flex los margin-inline:auto la dejaban en ancho 0 */
+}
