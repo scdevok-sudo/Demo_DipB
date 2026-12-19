@@ -391,8 +391,7 @@ const BLOCKS = {
       <div class="enc__res">${e.opciones.map(o => `<div class="enc__row" data-id="${o.id}" data-v="${o.votos}"><span class="enc__lbl">${esc(o.texto)}</span><b class="enc__pct"></b><span class="enc__bar"><i></i></span></div>`).join('')}</div>
     </div>
     <div class="enc__foot">
-      <div class="enc__ctl"><button type="button" class="enc__see">Ver resultados</button></div>
-      <p class="enc__sum" aria-live="polite" tabindex="-1"><b class="enc__tot">${fmtN(tot)} votos</b><span class="enc__thx"> · Gracias por participar</span> <button type="button" class="enc__back">Volver a votar</button></p>
+      <p class="enc__sum" aria-live="polite" tabindex="-1"><b class="enc__tot">${fmtN(tot)} votos</b><span class="enc__thx"> · Gracias por participar</span></p>
     </div>
   </div>
 </div>`, 'encband'); },

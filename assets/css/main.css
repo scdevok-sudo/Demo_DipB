@@ -1543,6 +1543,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 .encband{display:none}
 @media (min-width:768px){
   html[data-orden="nuevo"]:not([data-encuesta="off"]) .encband{display:block}
+  html[data-orden="nuevo"]:not([data-encuesta="off"]) .udband:has(.ud--espejo){border-bottom:0}   /* el filete gris sobre la linea azul de la encuesta */
   .enc{display:grid;grid-template-columns:minmax(0,600px) minmax(0,380px);column-gap:72px;justify-content:center;align-items:stretch;border-block:2px solid var(--brand-blue);padding-block:16px}
   .enc__txt{display:flex;flex-direction:column;justify-content:center;text-align:center;min-width:0}
   .enc__box{min-width:0}
@@ -1575,7 +1576,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .enc__back{margin-left:12px}
   .enc.is-voted .enc__thx{display:inline}
   .enc.is-voted .enc__back{display:none}
-  .enc.is-results .enc__opts,.enc.is-results .enc__ctl{visibility:hidden}
+  .enc.is-results .enc__opts{visibility:hidden}
   .enc.is-results .enc__res,.enc.is-results .enc__sum{visibility:visible}
 }
 @media (min-width:768px) and (max-width:899px){.enc{grid-template-columns:minmax(0,1fr)}.enc__txt{margin-bottom:16px}}
