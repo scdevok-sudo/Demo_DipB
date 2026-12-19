@@ -1876,3 +1876,6 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
 
 /* v2.8 · rodantes de legisladores del home (desktop >= 768; mobile no cambia): circulos de 72 a 112 px */
 @media (min-width:768px){.lcar__item .avatar{width:112px;font-size:36px}.lcar__item{flex-basis:152px}.lcar__btn{top:36px}}
+
+/* v2.8 · bloques "uno-dos" con foto al costado (laterales con foto a la derecha en .ud--a y a la izquierda en .ud--espejo; desktop >= 768): el texto se centra en vertical respecto de la foto, alineado a la izquierda como antes */
+@media (min-width:768px){.ud__side .card--ud{align-items:center}.ud__side .card--ud .fig{align-self:start}.ud__side .card--ud .card__txt{align-self:center}}   /* la foto sigue arriba; si el texto es mas alto que la foto no cambia nada visible */
