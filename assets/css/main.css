@@ -1987,3 +1987,16 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
   .prof-main .srow .thumb{grid-column:1;grid-row:1;aspect-ratio:3/2;width:100%;margin:0 0 12px}
   .prof-main .srow .srow__txt{grid-row:2}
 }
+
+/* ============ v2.8-m · etapa 4: Diputados, Senadores y perfil en mobile ============ */
+@media (max-width:639px){
+  .legs{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 16px}   /* 2 por fila; si la ultima queda incompleta, centrada */
+  .leg{flex:0 0 calc((100% - 16px) / 2);min-width:0}
+  .leg[hidden]{display:none}
+  .leg .avatar{max-width:120px;margin:0 auto 12px;font-size:38px}
+  .leg .avatar img{object-fit:cover;object-position:center 25%}
+  .leg b{font-size:16px}
+}
+@media (max-width:767px){
+  .prof .avatar{width:160px;font-size:52px}
+}
