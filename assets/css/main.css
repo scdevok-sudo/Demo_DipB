@@ -1806,3 +1806,5 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 /* v2.8 · notas: bloque "Compartir" (entre el final del texto y "Lee tambien") centrado */
 .share{text-align:center}
 .share__list{justify-content:center}
+/* v2.8 · notas: sin la linea debajo del bloque "Compartir" (queda la de arriba) */
+.share{border-bottom:0}
