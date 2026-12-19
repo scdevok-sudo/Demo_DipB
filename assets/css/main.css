@@ -1842,3 +1842,17 @@ main:has(.prof__facts) .crumbs{display:none}
 /* v2.8 · perfil de diputado/senador: sin el aviso "Dato de muestra" (oculto, no borrado) y la seccion centrada en el contenido (desktop) */
 .notice--muestra{display:none}
 @media (min-width:1024px){.prof-layout{grid-template-columns:minmax(0,1fr)!important}.prof-main{max-width:860px;margin-inline:auto}}
+
+/* ============ v2.8 · cabecera del perfil de legislador en una columna centrada (desktop >= 768; mobile no cambia) ============
+   Orden: foto (180 px) > etiqueta "Foto de ejemplo" > nombre (40 px) > datos uno por linea > botones. Ancho maximo 560 px, centrada. */
+@media (min-width:768px){
+  .prof{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:0;max-width:560px;margin-inline:auto;padding:var(--s3) 0 var(--s4)}
+  .prof__body{display:contents}
+  .prof .avatar{order:1;width:180px;font-size:58px}
+  .prof .prof__tag{order:2;margin:10px 0 0!important}
+  .prof h1{order:3;font-size:40px;font-weight:800;margin:20px 0 0;overflow-wrap:anywhere}
+  .prof__facts{order:4;flex-direction:column;align-items:center;gap:0;margin:16px 0 0;font:400 16px/28px var(--font-ui)}
+  .prof__facts li{font-weight:600;color:var(--ink-2);text-align:center;overflow-wrap:anywhere}
+  .prof__facts b{font-weight:400;color:var(--muted);margin-right:8px}
+  .prof .prof__share{order:5;justify-content:center;gap:12px;margin-top:28px!important}
+}
