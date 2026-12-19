@@ -1655,3 +1655,6 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 
 /* v2.8 · los dos bloques de 4 notas (Formato 2: Diputados y Senado) ocultos en desktop; ?bloques4=on los devuelve. Mobile no cambia */
 @media (min-width:768px){html[data-bloques4="off"] .f2band{display:none}}
+
+/* v2.8 · footer desktop: sin la frase de cobertura, sin la columna Secciones y sin Redes sociales (se ocultan, no se borran; mobile no cambia) */
+@media (min-width:768px){.ftr__brand p,.ftr__sec,.ftr__red,.ftr__redes{display:none}.ftr__grid,html[data-fondos="blanco"] .ftr__grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}}
