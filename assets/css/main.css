@@ -2122,3 +2122,12 @@ html[data-intro_camara="off"] .legs__intro{display:none}
 html[data-intro_camara="on"] .legs__intro{display:block;margin:12px 0 0;font:400 15px/1.45 var(--font-ui);color:var(--ink-2)}
 html[data-intro_camara="off"] main:has(#legs) .sec-hero{padding-bottom:0}
 html[data-intro_camara="off"] main:has(#legs) .sec-layout{margin-top:var(--s4)!important}
+
+/* v2.8-m · Diputados y Senadores en mobile: encabezado centrado (titulo con su linea corta, etiqueta, descripcion si se muestra, y la fila Limpiar / contador); los campos de filtro siguen a todo el ancho con sus etiquetas a la izquierda */
+@media (max-width:767px){
+  main:has(#legs) .sec-hero{text-align:center}
+  main:has(#legs) .sec-hero .sec-title{justify-content:center;text-align:center}
+  main:has(#legs) .sec-hero .sec-title::after{left:27.5%}   /* la linea corta oscura (45% del ancho) queda centrada */
+  html[data-intro_camara="on"] main:has(#legs) .legs__intro{text-align:center;text-wrap:pretty;max-width:340px;margin-inline:auto}
+  main:has(#legs) .filters__end{justify-content:center;gap:12px}
+}
