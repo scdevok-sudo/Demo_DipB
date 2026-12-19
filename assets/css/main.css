@@ -1811,3 +1811,6 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 
 /* v2.8 · notas: "Compartir" mas cerca de "Lee tambien"; la linea gris de arriba de "Lee tambien" se mantiene (border-top original de .lee3) */
 .lee3{margin-top:0;padding-top:24px}
+
+/* ============ v2.8 · paginas Diputados y Senadores (desktop >= 768): sin la miga "Home › ..." ni las pestañas "Diputados | Senadores" (se ocultan, no se borran); el menu principal sigue marcando la seccion activa ============ */
+@media (min-width:768px){.crumbs:has(+ .tabs),.tabs{display:none}}
