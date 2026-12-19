@@ -2037,3 +2037,11 @@ html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--
 /* v2.8-m · la nota de texto antes de videos es solo mobile; con nota_texto=centrada hereda el estilo centrado anterior */
 .vid__pre{display:none}
 @media (max-width:767px){.vid__pre{display:block;margin:0 0 var(--s3)}html[data-nota_texto="centrada"] .vid__pre{text-align:center;border-block:1px solid var(--ink);padding:16px 0 14px}html[data-nota_texto="centrada"] .vid__pre h2{font-size:30px;line-height:1.12;max-width:none}}
+
+/* v2.8-m · 2 notas en formato grande (el del modulo 1) debajo del modulo de videos, solo mobile (?notas_post_video=on|off). Las mismas 2 notas estan en la grilla de 3: con on se ocultan ahi (en mobile) para no repetirlas; con off o con videos=off vuelven a la grilla y este bloque se oculta */
+.vpost{display:none}
+@media (max-width:767px){
+  html[data-orden="nuevo"][data-notas_post_video="on"]:not([data-videos="off"]) .vpost{display:block;margin-top:var(--s3)}
+  html[data-orden="nuevo"][data-notas_post_video="on"]:not([data-videos="off"]) .g3 .card--pvdup{display:none}
+  .vpost .card--udbig+.card--udbig{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule-hair)}
+}
