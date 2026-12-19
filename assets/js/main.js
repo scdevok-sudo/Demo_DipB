@@ -147,6 +147,7 @@
       ['seccion', 'Etiqueta de sección', [['foto', 'Sobre la foto'], ['abajo', 'Debajo de la foto']]],
       ['etiqueta', 'Etiqueta de sección bajo el título', [['texto', 'Texto gris'], ['caja', 'Caja oscura']]],
       ['header', 'Barra superior y menú', [['prod', 'Oficial (celeste y azul)'], ['actual', 'Navy anterior']]],
+      ['recomendadas', 'Recomendadas de la semana (desktop)', [['texto', 'Solo texto'], ['anterior', 'Con fotos (anterior)']]],
       ['videos', 'Videos destacados (desktop)', [['on', 'Sí'], ['off', 'No']]],
       ['bloque_notas', 'Bloque de notas 2+1+2 (desktop)', [['on', 'Sí'], ['off', 'No']]],
       ['banner_web', 'Banner horizontal (desktop)', [['abajo', 'Al final, antes del pie'], ['anterior', 'Entre módulos (anterior)']]],

@@ -98,9 +98,10 @@ const take = (pool, k, pred = () => true) => {
   while (r.length < k) { const c = pool.filter(pred)[r.length % Math.max(1, pool.filter(pred).length)]; if (!c) break; recycled++; r.push(c); }
   return r;
 };
+const RECOMENDADAS_TEXTO_N = 3;   // v2.8: notas de la version solo texto de las recomendadas (desktop). Para pasar a 5: cambiar a 5 (las que falten se toman de las que sobran; para elegirlas a mano, sumar ids en data/recomendadas.json)
 const VIDEOS_N = 8;   // v2.8: tarjetas de relleno del carrusel de videos destacados
 const SECCIONES = ['Congreso', 'Nación', 'Provincia', 'Municipios'];
-let vidNotas, bnFotos, bnTexto, tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
+let recomTxt, vidNotas, bnFotos, bnTexto, tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
 let recom, unodosA, unodosB, f2d, f2s, grid3, text3, grid4;   // solo home=pdf
 let curPage = 'pdf';
 /* Reparto de notas del home. Se llama una vez por cada versión del inicio (index.html = home=pdf, index-anterior.html = home=anterior): cada una arranca con las notas libres. */
@@ -143,7 +144,8 @@ if (kind === 'pdf') {
   vidNotas = libres().filter(hasImg).slice(0, VIDEOS_N);
   for (const n of pub) { if (vidNotas.length >= VIDEOS_N) break; if (hasImg(n) && !vidNotas.includes(n)) vidNotas.push(n); }
   vidNotas.forEach(n => used.add(n.id));
-} else { bnFotos = []; bnTexto = null; vidNotas = []; }
+  recomTxt = [...recom, ...libres().filter(n => !recom.includes(n)).slice(0, Math.max(0, RECOMENDADAS_TEXTO_N - recom.length)).map(use)].slice(0, RECOMENDADAS_TEXTO_N);
+} else { bnFotos = []; bnTexto = null; vidNotas = []; recomTxt = []; }
 };
 const ticker = pub.slice(0, 5);
 const legPool = pub.filter(isLeg);
@@ -354,7 +356,7 @@ const FLOW_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'uno-dos-espejo', 'legis
 /* v2.7 (home_m=juan): orden mobile de Juan: tapa, chicas, legisladores, 2 chicas, 4 grandes (f2d), recomendadas, vuelta a chicas (grilla3 y f2s) y secciones; el CSS lo aplica con --oj solo en mobile y con home_m=juan */
 const FLOW_MOBILE_JUAN = ['tapa', 'uno-dos', 'legis-diputados', 'legis-senadores', 'uno-dos-espejo', 'f2d', 'recomendadas', 'grilla3', 'f2s', 'texto3', 'grilla4', 'linea', 'secciones', 'anunciantes', 'banner'];
 /* v2.8 (orden=nuevo, desktop): tapa 3, rodante de Diputados, uno-dos (Camporistas / Proyecto de ley / Fuerza Patria), rodante de Senadores, uno-dos espejo (Obra pendiente / Nanni), encuesta y el resto en su orden relativo de siempre. El DOM conserva FLOW_PDF (asi mobile y orden=anterior no cambian); este orden lo aplica el CSS con `order:var(--on)` solo en desktop. */
-const FLOW_PDF_NUEVO = ['tapa', 'legis-diputados', 'uno-dos', 'legis-senadores', 'uno-dos-espejo', 'encuesta', 'bloque-notas', 'videos', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];
+const FLOW_PDF_NUEVO = ['tapa', 'legis-diputados', 'uno-dos', 'legis-senadores', 'uno-dos-espejo', 'encuesta', 'bloque-notas', 'videos', 'recomendadas', 'rodante-h', 'grilla3', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];
 const FLOW_MOBILE_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'legis-senadores', 'uno-dos-espejo', 'f2d', 'f2s', 'recomendadas', 'grilla3', 'texto3', 'grilla4', 'linea', 'secciones', 'anunciantes', 'banner'];   // 'rodante-h' es solo desktop
 const mobilePosOf = (FL, FM) => { const seen = {}; return FL.map(k => { const nth = seen[k] = (seen[k] ?? -1) + 1; let c = -1; return FM.findIndex(m => m === k && ++c === nth) + 1; }); };
 const F1_POOL = () => [f1a, f1b];
@@ -421,7 +423,8 @@ const BLOCKS = {
   f2d: () => band(`<div class="flow vr cols-2 f2">${f2d.map(n => card(n, { t: 'med', big: true, sizes: SZ.s6 })).join('')}</div>`, 'f2band band--alt'),   // Formato 2 con notas de Diputados
   f2s: () => band(`<div class="flow vr cols-2 f2">${f2s.map(n => card(n, { t: 'med', big: true, sizes: SZ.s6 })).join('')}</div>`, 'f2band band--alt'),   // Formato 2 con notas del Senado
   /* Las recomendadas de la semana (pág. 4 del PDF): 3 notas fijas (data/recomendadas.json), foto 16:10, desktop: cintillo, título y "Por autor" arriba y la foto debajo; mobile: foto arriba; fondo crema; sin bajada ni pie de foto */
-  recomendadas: () => band(`<div class="recom"><h2 class="recom__title"><span>${esc(recomendadas.titulo)}</span></h2><div class="recom__grid">${recom.map(n => card(n, { t: 'med', tf: true, sizes: SZ.s4, by: 'por', cls: 'card--recom' })).join('')}</div></div>`, 'recomband'),
+  recomendadas: () => band(`<div class="recom"><h2 class="recom__title"><span>${esc(recomendadas.titulo)}</span></h2><div class="recom__grid">${recom.map(n => card(n, { t: 'med', tf: true, sizes: SZ.s4, by: 'por', cls: 'card--recom' })).join('')}</div></div>
+<div class="recomt"><h2 class="recomt__title">${esc(recomendadas.titulo)}</h2><ol class="recomt__list">${recomTxt.map((n, i) => `<li class="recomt__item"><span class="recomt__n" aria-hidden="true">${i + 1}</span><a class="recomt__a" href="${noteHref(n)}">${esc(n.titulo)}</a></li>`).join('')}</ol></div>`, 'recomband'),   // v2.8: .recomt = version solo texto (desktop, orden=nuevo, ?recomendadas=texto); .recom = version con fotos (mobile y ?recomendadas=anterior)
   /* grilla3 (pág. 4 del PDF): noticias comunes en 3 columnas x 2 filas (6 notas), tarjeta blanca con sombra suave, foto 16:9, cintillo, título y "Por autor"; para más filas, repetir 'grilla3' en el FLOW (cada una reparte otras 6 notas desde grid3) */
   grilla3: () => band(`<div class="g3">${grid3.map(n => card(n, { t: 'med', tf: true, sizes: SZ.s4, by: 'por', cls: 'card--g3' })).join('')}</div>`, 'g3band'),
   /* texto3=1: bloque de notas solo texto en 3 columnas (cintillo, titulo, "Por autor"); apagado por defecto */
