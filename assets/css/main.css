@@ -1362,26 +1362,26 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-home_m="juan"] main.home>*{order:var(--oj,var(--o,0))}
   html[data-home_m="juan"] main.home>.sr{order:-1}
   /* chicas hasta el modulo: el uno-dos pasa a 3 tarjetas chicas (texto a la izquierda, foto cuadrada a la derecha) */
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig,
   html[data-home_m="juan"] .g3 .card--g3,
   html[data-home_m="juan"] .f2band~.f2band .card--med{display:grid;grid-template-columns:minmax(0,1fr) var(--chica-foto);column-gap:10px;align-items:start}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .fig,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig .fig,
   html[data-home_m="juan"] .g3 .card--g3 .fig{grid-column:2;grid-row:1;width:100%;order:0}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .card__txt,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig .card__txt,
   html[data-home_m="juan"] .g3 .card--g3 .card__txt{grid-column:1;grid-row:1;order:0;margin:0;padding:0}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .thumb,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig .thumb,
   html[data-home_m="juan"] .g3 .card--g3 .thumb{aspect-ratio:1/1;width:100%;height:auto}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .fig>.sectag,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig .fig>.sectag,
   html[data-home_m="juan"] .g3 .card--g3 .fig>.sectag{display:none}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .sectag--cmp,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig .sectag--cmp,
   html[data-home_m="juan"] .g3 .card--g3 .sectag--cmp{display:inline-block;margin-top:6px}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .cintillo,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig .cintillo,
   html[data-home_m="juan"] .g3 .card--g3 .cintillo{font-size:15px;margin:0 0 4px}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig h2,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig h2,
   html[data-home_m="juan"] .g3 .card--g3 h3{font-size:20px;line-height:1.15}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .card--udbig .meta,
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .card--udbig .meta,
   html[data-home_m="juan"] .g3 .card--g3 .meta{display:none}
-  html[data-home_m="juan"] .ud:not(.ud--espejo) .ud__side{margin-top:12px;padding-top:12px;border-top:1px solid var(--filete-suave)}
+  html[data-home_m="juan"]:not([data-tapa3="on"]) .ud:not(.ud--espejo) .ud__side{margin-top:12px;padding-top:12px;border-top:1px solid var(--filete-suave)}
   html[data-home_m="juan"] .g3 .card--g3+.card--g3{margin-top:12px;padding-top:12px;border-top:1px solid var(--filete-suave)}
   /* punto 6: sin la nota grande pegada al modulo; quedan las dos chicas del uno-dos espejo */
   html[data-home_m="juan"] .ud--espejo .ud__big{display:none}
@@ -1955,3 +1955,23 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
   html[data-header_web="blanco"] .nav__go{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;padding:0;border:0;background:none;color:var(--brand-blue);cursor:pointer}
   html[data-header_web="blanco"] .nav__go svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
 }
+
+/* ============ v2.8-m · Tapa 3 en mobile (< 768, con tapa3=on): titulo, bajada, foto a todo el ancho y las 3 notas laterales como filas con miniatura a la derecha. Con tapa3=off vale la tapa de siempre (y home_m). El modulo 1 (.ud) con tapa3=on: nota grande con foto a todo el ancho (no la version chica de home_m=juan) ============ */
+@media (max-width:767px){
+  html[data-tapa3="on"] .tapa3{display:block;padding-top:8px}
+  html[data-tapa3="on"] .tapa--pdf{display:none}
+  .tapa3__grid{display:block}
+  .tapa3__main{display:block}
+  .tapa3__main h2{margin:0;font:700 26px/1.15 var(--font-title);text-wrap:pretty}
+  .tapa3__main .dek{margin:10px 0 14px;font:400 17px/1.4 var(--font-title);color:var(--ink-2);-webkit-line-clamp:3}
+  .tapa3__main .thumb{aspect-ratio:16/10;width:100%;height:auto}
+  .tapa3__side{margin-top:16px}
+  .tapa3__it{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--rule-hair)}
+  .tapa3__it .thumb{aspect-ratio:1/1;width:96px;height:96px}
+  .tapa3__it h3{margin:0;font:600 19px/1.2 var(--font-title);overflow-wrap:anywhere}
+  .tapa3__it .cintillo{font-size:14px;margin:0 0 4px}
+}
+/* v2.8-m · regla de v2.7 (sin texto sobre la foto): en mobile las etiquetas de seccion no van sobre las fotos de la home */
+@media (max-width:767px){html[data-orden="nuevo"] main.home .fig>.sectag{display:none}}
+/* v2.8-m · videos: la paginacion de puntos va debajo del titulo */
+@media (max-width:767px){.vid__head{flex-direction:column;align-items:flex-start;gap:10px}}
