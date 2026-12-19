@@ -2158,3 +2158,8 @@ html:not([data-etiqueta="caja"]) .aside .sectag--t,
 @media (min-width:1024px){
   .art__body figure{margin-inline:0}
 }
+
+/* v2.8-qa · mobile: las 2 notas grandes de Diputados terminaban pegadas al filete de la barra de Senadores (0 px arriba y ~20 px abajo); ahora el aire es parejo */
+@media (max-width:767px){
+  html[data-orden="nuevo"][data-bloque_leg_m="on"] .legm2band{padding-bottom:20px}
+}
