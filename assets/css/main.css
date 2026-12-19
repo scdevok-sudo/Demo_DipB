@@ -1652,3 +1652,6 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 @media (min-width:1024px){
   html[data-secciones="3"] .strip>.strip__col[data-sec="Legislatura"]::before{display:none}
 }
+
+/* v2.8 · los dos bloques de 4 notas (Formato 2: Diputados y Senado) ocultos en desktop; ?bloques4=on los devuelve. Mobile no cambia */
+@media (min-width:768px){html[data-bloques4="off"] .f2band{display:none}}

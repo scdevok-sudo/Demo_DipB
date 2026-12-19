@@ -149,6 +149,7 @@
       ['header', 'Barra superior y menú', [['prod', 'Oficial (celeste y azul)'], ['actual', 'Navy anterior']]],
       ['recomendadas', 'Recomendadas de la semana (desktop)', [['texto', 'Solo texto'], ['anterior', 'Con fotos (anterior)']]],
       ['rodantes', 'Rodantes de legisladores (desktop)', [['off', 'Ocultos'], ['on', 'Visibles (anterior)']]],
+      ['bloques4', 'Bloques de 4 notas Diputados/Senado (desktop)', [['off', 'Ocultos'], ['on', 'Visibles (anterior)']]],
       ['secciones', 'Columnas por sección (desktop)', [['3', '3: Legislatura, Provincia, Municipios'], ['4', '4: Congreso, Nación, Provincia, Municipios']]],
       ['videos', 'Videos destacados (desktop)', [['on', 'Sí'], ['off', 'No']]],
       ['bloque_notas', 'Bloque de notas 2+1+2 (desktop)', [['on', 'Sí'], ['off', 'No']]],
