@@ -1668,3 +1668,9 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .ftr .ftr__rd svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 }
 .ftr__rd{display:none}
+
+/* v2.8 · menos espacio entre el banner horizontal (al final) y el footer; solo desktop con banner_web=abajo */
+@media (min-width:768px){
+  html[data-banner_web="abajo"][data-orden="nuevo"] .rodh{padding-bottom:8px}
+  html[data-banner_web="abajo"][data-orden="nuevo"] body:has(.rodh) .rule-double--ftr{margin-top:16px}
+}
