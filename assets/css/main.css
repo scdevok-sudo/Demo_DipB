@@ -2081,3 +2081,21 @@ html[data-fondos="blanco"] .ftr .ftr__redes a:hover,html[data-fondos="blanco"] .
   html[data-orden="nuevo"][data-bloque_leg_m="on"] .legm4band+.udband:has(.ud--espejo),html[data-orden="nuevo"][data-bloque_leg_m="on"] .udband:has(.ud--espejo){padding-top:0}
   html[data-orden="nuevo"][data-bloque_leg_m="on"] .udband:has(.ud--espejo) .ud__side .card--ud:first-child{border-top:1px solid var(--rule-hair);padding-top:20px}
 }
+
+/* ============ v2.8-m · encabezado de la pagina de seccion con el formato de la nota principal de la tapa (mobile, con tapa3=on): cintillo, titulo, bajada, foto 4:5 de borde a borde y credito; sin las 2 lineas con guion. Con tapa3=off vuelve como estaba. Desktop: el credito no se muestra y nada cambia ============ */
+.sec-tapa .fig .cap{display:none}
+@media (max-width:767px){
+  html[data-tapa3="on"] .sec-tapa{display:flex;flex-direction:column;margin-top:var(--s2);padding-bottom:0}
+  html[data-tapa3="on"] .sec-tapa .card__txt{order:1;align-self:stretch}
+  html[data-tapa3="on"] .sec-tapa .fig{order:2;margin-inline:calc(var(--gut) * -1)}
+  html[data-tapa3="on"] .sec-tapa .cintillo{display:block;margin:0 0 6px;font:600 14px/1.2 var(--font-title);color:var(--brand-blue)}
+  html[data-tapa3="on"] .sec-tapa h2{margin:0;font:700 26px/1.2 var(--font-title);text-wrap:pretty}
+  html[data-tapa3="on"] .sec-tapa .dek{display:-webkit-box!important;margin:10px 0 14px;font:400 16px/1.4 var(--font-ui);color:var(--ink-2);-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  html[data-tapa3="on"] .sec-tapa .vermas,html[data-tapa3="on"] .sec-tapa .meta{display:none}
+  html[data-tapa3="on"] .sec-tapa .thumb{aspect-ratio:4/5;height:auto;width:100%;margin:0;border-radius:0}
+  html[data-tapa3="on"] .sec-tapa .thumb img{object-position:var(--fp,center 25%)}
+  html[data-tapa3="on"] .sec-tapa .fig>.sectag{display:none}
+  html[data-tapa3="on"] .sec-tapa .cap{display:block;margin:8px var(--gut) 0;font:400 12px/1.4 var(--font-ui);color:var(--muted)}
+  html[data-tapa3="on"] .sec-tapa .cap__txt{display:none}
+  html[data-tapa3="on"] .sec-tapa .cap__credit{font:400 12px var(--font-ui);letter-spacing:0;text-transform:none;color:var(--muted)}
+}

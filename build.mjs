@@ -610,7 +610,7 @@ ${header('seccion.html')}
  <p class="crumbs"><a href="index.html">Home</a> › Legislatura Bonaerense</p>
  <div class="sec-hero"><h1 class="sec-title sec-title--lg"><span>Legislatura Bonaerense</span></h1><p>Sesiones, proyectos y la actividad de ambas cámaras de la Provincia de Buenos Aires. ${fmtN(secTotal)} notas en el archivo.</p></div>
  <article class="card card--lead tapa__lead sec-tapa">
-   ${fig(secLead, { sizes: SZ.lead, big: true, eager: true, alt: secLead.titulo })}
+   ${fig(secLead, { sizes: SZ.lead, big: true, eager: true, alt: secLead.titulo, cap: 'credit' })}
    <div class="card__txt">${kick(secLead)}<h2><a href="${noteHref(secLead)}">${esc(secLead.titulo)}</a></h2><p class="dek">${esc(secLead.extracto)}</p>${vermas(secLead)}<div class="meta">${rel(secLead)}</div></div>
  </article>
  ${ruleDouble('rule-double--wrap')}
