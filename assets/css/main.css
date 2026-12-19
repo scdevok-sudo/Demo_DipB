@@ -1698,3 +1698,17 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-header_web="blanco"] .hdr__buscar{display:inline-flex;justify-self:end;color:var(--ink-2);font:500 13px var(--font-ui)}
   html[data-header_web="blanco"] .hdr__buscar:hover{color:var(--accent-text)}
 }
+
+/* ============ v2.8 · navegacion solo texto (?nav_web=texto|azul); solo desktop >= 1024 (mobile/tablet conservan su menu) ============ */
+@media (min-width:1024px){
+  html[data-nav_web="texto"] .nav{background:#fff;border-top:1px solid var(--rule-hair);border-bottom:1px solid var(--rule-hair)}
+  html[data-nav_web="texto"] .nav ul{justify-content:center;gap:28px;margin-top:0}
+  html[data-nav_web="texto"] .nav li{display:flex}
+  html[data-nav_web="texto"] .nav a{display:block;box-sizing:border-box;height:48px;padding:0;line-height:44px;border-bottom:3px solid transparent;background:none;color:var(--ink-2);font:500 14px/44px var(--font-ui);letter-spacing:0;text-transform:lowercase;transition:border-color .15s var(--ease),color .15s var(--ease)}   /* minusculas con inicial en mayuscula: para volver a MAYUSCULAS, cambiar `lowercase` por `uppercase` y borrar la regla ::first-letter de abajo */
+  html[data-nav_web="texto"] .nav a::first-letter{text-transform:uppercase}
+  html[data-nav_web="texto"] .nav a:hover{background:none;color:var(--ink);border-bottom-color:var(--brand-blue)}
+  html[data-nav_web="texto"] .nav a[aria-current]{background:none;color:var(--ink);font-weight:700;border-bottom-color:var(--brand-blue)}
+  html[data-nav_web="texto"] .nav a:focus-visible{outline:2px solid var(--brand-blue);outline-offset:-2px}
+  html[data-nav_web="texto"] .rule-double--hdr{display:none}
+}
+@media (min-width:1024px) and (max-width:1199px){html[data-nav_web="texto"] .nav ul{gap:20px}}
