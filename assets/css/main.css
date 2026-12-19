@@ -2057,3 +2057,8 @@ html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--
   html[data-zocalo_m="corto"] .ftr__short .ftr__logo-m{display:block;width:170px;flex:0 0 auto;line-height:0}
   .ftr__logo-m img{width:100%;height:auto}
 }
+
+/* v2.8 · iconos de redes del pie en negro con hover azul (web y mobile) y sin la linea gris entre el banner horizontal y el pie (se oculta, no se borra) */
+html[data-fondos="blanco"] .ftr .ftr__redes a,html[data-fondos="blanco"] .ftr .ftr__rd a{color:var(--ink);transition:color .15s var(--ease)}
+html[data-fondos="blanco"] .ftr .ftr__redes a:hover,html[data-fondos="blanco"] .ftr .ftr__rd a:hover,html[data-fondos="blanco"] .ftr .ftr__redes a:focus-visible,html[data-fondos="blanco"] .ftr .ftr__rd a:focus-visible{color:var(--brand-blue)}
+.rule-double--ftr{display:none}
