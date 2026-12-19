@@ -2142,3 +2142,14 @@ html[data-intro_camara="off"] main:has(#legs) .sec-layout{margin-top:var(--s4)!i
 @media (max-width:767px){
   .strip .list>.card--txt:first-child{border-top:0}
 }
+
+/* v2.8-qa · ningun texto menor a 12 px: etiquetas de seccion (sobre la foto y debajo), "Foto de ejemplo", textos del zocalo mobile, bloque de la camara bajo cada legislador y credito de foto */
+html:not([data-etiqueta="caja"]) .fig>.sectag,
+html:not([data-etiqueta="caja"]) .sectag--t,
+html:not([data-etiqueta="caja"]) .art__meta .sectag--t,
+html:not([data-etiqueta="caja"]) .aside .sectag--t,
+.aside .sectag{font-size:12px}
+.tag-ejemplo{font-size:12px}
+.dock__b{font-size:12px}
+.lcar__item small{font-size:12px}
+.cap__credit{font-size:12px}
