@@ -1809,5 +1809,5 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 /* v2.8 · notas: sin la linea debajo del bloque "Compartir" (queda la de arriba) */
 .share{border-bottom:0}
 
-/* v2.8 · notas: "Compartir" mas cerca de "Lee tambien" (de 72 a 32 px) y sin la linea gris de arriba de "Lee tambien" */
-.lee3{border-top:0;margin-top:0;padding-top:8px}
+/* v2.8 · notas: "Compartir" mas cerca de "Lee tambien"; la linea gris de arriba de "Lee tambien" se mantiene (border-top original de .lee3) */
+.lee3{margin-top:0;padding-top:24px}
