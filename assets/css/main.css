@@ -1956,20 +1956,28 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
   html[data-header_web="blanco"] .nav__go svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
 }
 
-/* ============ v2.8-m · Tapa 3 en mobile (< 768, con tapa3=on): titulo, bajada, foto a todo el ancho y las 3 notas laterales como filas con miniatura a la derecha. Con tapa3=off vale la tapa de siempre (y home_m). El modulo 1 (.ud) con tapa3=on: nota grande con foto a todo el ancho (no la version chica de home_m=juan) ============ */
+/* ============ v2.8-m · Tapa 3 en mobile (< 768, con tapa3=on): cintillo, titulo, bajada, foto 4:5 de borde a borde con credito debajo, y 2 notas en el formato grande del modulo 1 (volanta, titulo, foto 16:10); la 3.a lateral no se muestra. Con tapa3=off vale la tapa de siempre (y home_m). El modulo 1 (.ud) con tapa3=on: nota grande con foto a todo el ancho (no la version chica de home_m=juan) ============ */
+.tapa3__main .cintillo,.tapa3__main .cap{display:none}   /* solo mobile */
 @media (max-width:767px){
   html[data-tapa3="on"] .tapa3{display:block;padding-top:8px}
   html[data-tapa3="on"] .tapa--pdf{display:none}
   .tapa3__grid{display:block}
   .tapa3__main{display:block}
-  .tapa3__main h2{margin:0;font:700 26px/1.15 var(--font-title);text-wrap:pretty}
-  .tapa3__main .dek{margin:10px 0 14px;font:400 17px/1.4 var(--font-title);color:var(--ink-2);-webkit-line-clamp:3}
-  .tapa3__main .thumb{aspect-ratio:16/10;width:100%;height:auto}
+  .tapa3__main .cintillo{display:block;margin:0 0 6px;font:600 14px/1.2 var(--font-title);color:var(--brand-blue)}
+  .tapa3__main h2{margin:0;font:700 26px/1.2 var(--font-title);text-wrap:pretty}
+  html[data-tapa3="on"] .tapa3__main .dek{display:-webkit-box!important;margin:10px 0 14px;font:400 16px/1.4 var(--font-ui);color:var(--ink-2);-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tapa3__main .fig{margin-inline:calc(var(--gut) * -1)}   /* borde a borde: cancela el padding lateral de la pagina */
+  .tapa3__main .thumb{aspect-ratio:4/5;width:100%;height:auto;flex:none;min-height:0;border-radius:0}
+  .tapa3__main .thumb img{object-position:var(--fp,center 25%)}
+  .tapa3__main .cap{display:block;margin:8px var(--gut) 0;font:400 12px/1.4 var(--font-ui);color:var(--muted)}
+  .tapa3__main .cap__txt{display:none}
+  .tapa3__main .cap__credit{font:400 12px var(--font-ui);letter-spacing:0;text-transform:none;color:var(--muted)}
   .tapa3__side{margin-top:16px}
-  .tapa3__it{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--rule-hair)}
-  .tapa3__it .thumb{aspect-ratio:1/1;width:96px;height:96px}
-  .tapa3__it h3{margin:0;font:600 19px/1.2 var(--font-title);overflow-wrap:anywhere}
-  .tapa3__it .cintillo{font-size:14px;margin:0 0 4px}
+  .tapa3__it{display:block;padding:20px 0;border-top:1px solid var(--rule-hair)}
+  .tapa3__it:nth-child(n+3){display:none}   /* la 3.a lateral no va en mobile */
+  .tapa3__it .cintillo{display:block;font:600 20px/1.2 var(--font-title);margin:0 0 4px}
+  .tapa3__it h3{margin:0 0 12px;font:700 22px/1.17 var(--font-title)}
+  .tapa3__it .thumb{display:block;aspect-ratio:16/10;width:100%;height:auto}
 }
 /* v2.8-m · regla de v2.7 (sin texto sobre la foto): en mobile las etiquetas de seccion no van sobre las fotos de la home */
 @media (max-width:767px){html[data-orden="nuevo"] main.home .fig>.sectag{display:none}}

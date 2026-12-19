@@ -371,7 +371,7 @@ const unoDos = ([g, c1, c2], espejo) => band(`<div class="ud ${espejo ? 'ud--esp
 const tapa3Html = () => {
   const t3 = n => `${kick(n)}<h3><a href="${noteHref(n)}">${esc(n.titulo)}</a></h3>`;   // el cintillo es el de las demas notas (arriba del titulo)
   const side = [tapa2[0], tapa2[1], tapa3x].filter(Boolean).map(n => `<article class="card tapa3__it"><div class="tapa3__txt">${t3(n)}${SHOW_AUTOR ? `<span class="autor autor--por">Por ${esc(n.autor)}</span>` : ''}</div>${thumb(n, { sizes: '200px' })}</article>`).join('');
-  return `<!--t3--><div class="tapa3"><div class="tapa3__grid"><article class="card tapa3__main"><h2><a href="${noteHref(hero)}">${esc(hero.titulo)}</a></h2><p class="dek">${esc(hero.extracto)}</p>${fig(hero, { sizes: SZ.s6, big: true, noTag: true })}</article><div class="tapa3__side">${side}</div></div></div><!--/t3-->`;
+  return `<!--t3--><div class="tapa3"><div class="tapa3__grid"><article class="card tapa3__main">${kick(hero)}<h2><a href="${noteHref(hero)}">${esc(hero.titulo)}</a></h2><p class="dek">${esc(hero.extracto)}</p>${fig(hero, { sizes: SZ.s6, big: true, noTag: true, cap: 'credit' })}</article><div class="tapa3__side">${side}</div></div></div><!--/t3-->`;
 };
 const BLOCKS = {
   tapa: () => band(`${curPage === 'pdf' ? tapa3Html() : ''}<div class="tapa${curPage === 'pdf' ? ' tapa--pdf' : ''}">
