@@ -2202,3 +2202,9 @@ html[data-header_web="blanco"] .hdr__main{border-bottom-color:transparent;backgr
   .ud__side .card--ud,.g3 .card--g3,.strip__col .card--med{align-items:center}
   .ud__side .card--ud>.fig,.g3 .card--g3>.fig,.strip__col .card--med>.fig{align-self:center}
 }
+
+/* v2.8-qa · divisor vertical de las secciones (3 columnas) en la misma X que el de la grilla de 3: mismo gap de columna (2 x --gap) y divisor centrado en ese gap (a --gap del borde de la columna), como .card--g3 */
+@media (min-width:1024px){
+  html[data-secciones="3"] .strip{column-gap:calc(var(--gap) * 2)}
+  html[data-secciones="3"] .strip>*::before{left:calc(var(--gap) * -1)}
+}
