@@ -1891,7 +1891,9 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
   html[data-header_web="blanco"] .hdr.is-compact .hdr__logo{width:176px}
   html[data-header_web="blanco"] .hdr__logo img:not(.hdr__logo-c){display:none}
   html[data-header_web="blanco"] .hdr__logo-c{display:block;width:100%;height:auto}
-  html[data-header_web="blanco"] .hdr__tools .ibtn{color:var(--ink)}
+  html[data-header_web="blanco"] .hdr__top{position:relative;justify-content:center}   /* logo centrado; la lupa queda a la derecha, donde estaba */
+  html[data-header_web="blanco"] .hdr__tools{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);margin:0}
+  html[data-header_web="blanco"] .hdr__main .ibtn,html[data-header_web="blanco"][data-lupa="blanca"] .hdr__main .ibtn{color:var(--ink);background:transparent}   /* lupa siempre oscura con header blanco (lupa=blanca solo aplica al header azul) */
   html[data-header_web="blanco"] .search__row{height:64px;gap:8px}
   html[data-header_web="blanco"] .search input{font-size:19px}
   html[data-header_web="blanco"] .search .search__go{display:none}   /* en mobile el input ocupa el ancho; se busca con Enter */
