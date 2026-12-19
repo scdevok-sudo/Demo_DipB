@@ -2131,3 +2131,14 @@ html[data-intro_camara="off"] main:has(#legs) .sec-layout{margin-top:var(--s4)!i
   html[data-intro_camara="on"] main:has(#legs) .legs__intro{text-align:center;text-wrap:pretty;max-width:340px;margin-inline:auto}
   main:has(#legs) .filters__end{justify-content:center;gap:12px}
 }
+
+/* v2.8-qa · una sola linea entre modulos (antes quedaban dos filetes de 1 px pegados, que se leian como una linea de 2 px).
+   Desktop, orden=nuevo: la tapa y el 1.er bloque Uno-dos ya cierran con filete inferior, asi que los rodantes de legisladores no repiten el de arriba.
+   Con orden=anterior es la grilla de 3 la que no repite el filete que deja el modulo anterior. Mobile: la primera nota de texto de cada columna de seccion no repite el filete de la lista. */
+@media (min-width:1024px){
+  html[data-legis="blanco"][data-orden="nuevo"] .legband{border-top:0}
+  html[data-orden="anterior"] .g3band{border-top:0}
+}
+@media (max-width:767px){
+  .strip .list>.card--txt:first-child{border-top:0}
+}
