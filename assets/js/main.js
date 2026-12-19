@@ -160,6 +160,7 @@
       ['recomendadas', 'Recomendadas de la semana (desktop)', [['texto', 'Solo texto'], ['anterior', 'Con fotos (anterior)']]],
       ['rodantes', 'Rodantes de legisladores (desktop)', [['on', 'Visibles'], ['off', 'Ocultos']]],
       ['bloques4', 'Bloques de 4 notas Diputados/Senado (desktop)', [['off', 'Ocultos'], ['on', 'Visibles (anterior)']]],
+      ['m1_principal', 'Módulo 1: nota principal (mobile)', [['off', 'Oculta'], ['on', 'Visible']]],
       ['secciones', 'Columnas por sección (desktop)', [['3', '3: Legislatura, Provincia, Municipios'], ['4', '4: Congreso, Nación, Provincia, Municipios']]],
       ['videos', 'Videos destacados (desktop)', [['on', 'Sí'], ['off', 'No']]],
       ['bloque_notas', 'Bloque de notas 2+1+2 (desktop)', [['on', 'Sí'], ['off', 'No']]],

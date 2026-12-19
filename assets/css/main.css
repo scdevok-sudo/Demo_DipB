@@ -2016,3 +2016,10 @@ html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--
 @media (max-width:767px){
   .card--txt h2,.card--txt h3,.card--txt .dek,.stext h2,.stext h3,.bn__txt h2,.recomt__a,.srow--txt h3,.sflow .card--txt h3{text-wrap:pretty}
 }
+
+/* v2.8-m · modulo 1 (Camporistas cruzaron a Kicillof...): sin la nota principal en mobile (?m1_principal=on la devuelve); se oculta, no se borra. Las 2 laterales quedan como filas con miniatura. Solo con tapa3=on y orden=nuevo (el resto vuelve a v2.7). Desktop no cambia */
+@media (max-width:767px){
+  html[data-tapa3="on"][data-orden="nuevo"][data-m1_principal="off"] .ud--a .ud__big{display:none}
+  html[data-tapa3="on"][data-orden="nuevo"] .ud--a .ud__side{border-top:1px solid var(--rule-hair);padding-top:0}
+  html[data-tapa3="on"][data-orden="nuevo"] .ud--a .ud__side .card--ud{padding:14px 0}
+}
