@@ -21,10 +21,10 @@ const SHOW_AUTOR = false;           // v2.5.4 (pedido de Santi): sin autores en 
 const SHOW_TAPA_RELACIONADAS = false; // desktop: false oculta las 2 notas relacionadas (con guión) bajo la bajada de la nota principal; el markup se conserva, true las vuelve a mostrar
 const HEADER_MENU_MOBILE = false;   // mobile: false = las tres barritas viven solo en el zócalo; true = también arriba a la derecha
 /* Valores por defecto de cada parámetro (se pisan con ?param=valor, que se recuerda en la sesión). Ver README. */
-const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on', orden: 'nuevo', encuesta: 'on', bloque_notas: 'on', banner_web: 'abajo', videos: 'on', recomendadas: 'texto' };
+const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on', orden: 'nuevo', encuesta: 'on', bloque_notas: 'on', banner_web: 'abajo', videos: 'on', recomendadas: 'texto', rodantes: 'off', secciones: '4' };
 const OPTIONS = {
   seccion: ['foto', 'abajo'], super: ['off', '1', '2'], texto3: ['off', '1'], grilla4: ['off', '1'], franja: ['off', '1'], autores: ['off', '1'], unodos: ['derecha', 'alterna'], tapa: ['texto-izq', 'foto-izq'], vermas: ['flecha', 'boton'], bajada: ['auto', 'on', 'off'],
-  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'], orden: ['nuevo', 'anterior'], encuesta: ['on', 'off'], bloque_notas: ['on', 'off'], banner_web: ['abajo', 'anterior'], videos: ['on', 'off'], recomendadas: ['texto', 'anterior'],
+  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'], orden: ['nuevo', 'anterior'], encuesta: ['on', 'off'], bloque_notas: ['on', 'off'], banner_web: ['abajo', 'anterior'], videos: ['on', 'off'], recomendadas: ['texto', 'anterior'], rodantes: ['off', 'on'], secciones: ['3', '4'],
 };
 
 /* Alias de valores viejos de parámetros (los links ya compartidos siguen funcionando) */
@@ -98,10 +98,10 @@ const take = (pool, k, pred = () => true) => {
   while (r.length < k) { const c = pool.filter(pred)[r.length % Math.max(1, pool.filter(pred).length)]; if (!c) break; recycled++; r.push(c); }
   return r;
 };
-const RECOMENDADAS_TEXTO_N = 3;   // v2.8: notas de la version solo texto de las recomendadas (desktop). Para pasar a 5: cambiar a 5 (las que falten se toman de las que sobran; para elegirlas a mano, sumar ids en data/recomendadas.json)
+const RECOMENDADAS_TEXTO_N = 5;   // v2.8: notas de la version solo texto de las recomendadas (desktop). Para pasar a 5: cambiar a 5 (las que falten se toman de las que sobran; para elegirlas a mano, sumar ids en data/recomendadas.json)
 const VIDEOS_N = 8;   // v2.8: tarjetas de relleno del carrusel de videos destacados
 const SECCIONES = ['Congreso', 'Nación', 'Provincia', 'Municipios'];
-let recomTxt, vidNotas, bnFotos, bnTexto, tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
+let legMod, recomTxt, vidNotas, bnFotos, bnTexto, tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
 let recom, unodosA, unodosB, f2d, f2s, grid3, text3, grid4;   // solo home=pdf
 let curPage = 'pdf';
 /* Reparto de notas del home. Se llama una vez por cada versión del inicio (index.html = home=pdf, index-anterior.html = home=anterior): cada una arranca con las notas libres. */
@@ -137,6 +137,8 @@ tapa3x = kind === 'pdf' ? use(pub.find(n => !used.has(n.id) && hasImg(n))) : nul
 /* v2.8 bloque de notas 2+1+2 (solo desktop, orden=nuevo): 4 notas con foto, volanta y chip de seccion (si faltan con volanta y fuera de Legislatura se completa con las siguientes) y 1 de solo texto; se toman AL FINAL, de las que sobran, asi no se repite ninguna del home ni se mueve el reparto (mobile no cambia) */
 if (kind === 'pdf') {
   const libres = () => pub.filter(n => !used.has(n.id));
+  /* v2.8 columna LEGISLATURA de la franja de secciones (desktop, secciones=3): 1 nota con foto + 2 de texto de la categoria Legislatura Bonaerense que sobran despues de todo lo anterior (no se repite ninguna del home) */
+  { const lp = libres().filter(isLeg); legMod = ['Legislatura', [...take(lp, 1, hasImg), ...take(lp, 2)].map(use)]; }
   const buenas = libres().filter(n => hasImg(n) && cintillos[n.id] && !isLeg(n));
   bnFotos = [...buenas, ...libres().filter(n => hasImg(n) && !buenas.includes(n))].slice(0, 4).map(use);
   bnTexto = use(libres().filter(n => n.titulo.length <= 120)[0] || libres()[0]);
@@ -145,7 +147,7 @@ if (kind === 'pdf') {
   for (const n of pub) { if (vidNotas.length >= VIDEOS_N) break; if (hasImg(n) && !vidNotas.includes(n)) vidNotas.push(n); }
   vidNotas.forEach(n => used.add(n.id));
   recomTxt = [...recom, ...libres().filter(n => !recom.includes(n)).slice(0, Math.max(0, RECOMENDADAS_TEXTO_N - recom.length)).map(use)].slice(0, RECOMENDADAS_TEXTO_N);
-} else { bnFotos = []; bnTexto = null; vidNotas = []; recomTxt = []; }
+} else { bnFotos = []; bnTexto = null; vidNotas = []; recomTxt = []; legMod = null; }
 };
 const ticker = pub.slice(0, 5);
 const legPool = pub.filter(isLeg);
@@ -434,7 +436,7 @@ const BLOCKS = {
   banner: () => band(hBanner(), 'adband'),
   linea: () => ruleDouble('rule-double--wrap'),
   anunciantes: () => adZone(),   // el rodante horizontal ya no va acá: está dentro del 1.º Formato 1 (v2.3.2)
-  secciones: () => band(`<div class="strip vr cols-4" aria-label="Secciones">${mods.map(([cat, ns]) => `<section class="strip__col" data-sec="${cat}" aria-label="${cat}">${secTitle(cat, null)}
+  secciones: () => band(`<div class="strip vr cols-4" aria-label="Secciones">${[...mods, ...(legMod && legMod[1].length ? [legMod] : [])].map(([cat, ns]) => `<section class="strip__col" data-sec="${cat}" aria-label="${cat}">${secTitle(cat, null)}
   ${card(ns[0], { t: 'med' })}<div class="list">${ns.slice(1).map(n => card(n, { t: 'txt' })).join('')}</div><a class="strip__more" href="#" data-stub="Sección no incluida en la maqueta.">Ver más de ${cat}</a></section>`).join('')}<div class="strip__ad">${adZoneH('adz--end')}</div></div>`, 'stripband'),   // v2.7 punto 13: el rodante horizontal de 7 slides va entre Provincia y Congreso (solo mobile con home_m=juan; el orden lo da `order` en CSS y el div va al final del DOM para no cortar el selector de hermanos .strip__col+.strip__col del desktop; en desktop y con home_m=anterior esta oculto)
 };
 /* Franja superior (pag. 1 del PDF, "diseño a definir"): contador de sesiones (data/sesiones.json) y encuesta (data/encuesta.json); datos de fantasia. El voto vive solo en memoria (assets/js/main.js).
