@@ -1870,3 +1870,6 @@ main:has(.prof__facts) .crumbs{display:none}
 
 /* v2.8 · perfil de legislador: dos puntos despues de cada etiqueta de los datos (Bloque:, Mandato:, Seccion electoral:, Ciudad:) */
 .prof__facts b::after{content:":"}
+
+/* v2.8 · paginas Diputados y Senadores: sin banners (el lateral y el de abajo, antes del pie); se ocultan, no se borran */
+main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
