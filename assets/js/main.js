@@ -147,6 +147,7 @@
       ['seccion', 'Etiqueta de sección', [['foto', 'Sobre la foto'], ['abajo', 'Debajo de la foto']]],
       ['etiqueta', 'Etiqueta de sección bajo el título', [['texto', 'Texto gris'], ['caja', 'Caja oscura']]],
       ['header', 'Barra superior y menú', [['prod', 'Oficial (celeste y azul)'], ['actual', 'Navy anterior']]],
+      ['videos', 'Videos destacados (desktop)', [['on', 'Sí'], ['off', 'No']]],
       ['bloque_notas', 'Bloque de notas 2+1+2 (desktop)', [['on', 'Sí'], ['off', 'No']]],
       ['banner_web', 'Banner horizontal (desktop)', [['abajo', 'Al final, antes del pie'], ['anterior', 'Entre módulos (anterior)']]],
       ['encuesta', 'Encuesta (desktop)', [['on', 'Sí'], ['off', 'No']]],
@@ -232,6 +233,29 @@
       else if (b.classList.contains('enc__see')) show(null);
       else { el.classList.remove('is-results'); b.blur(); const f = $('.enc__opt', el); if (f) f.focus({ preventScroll: true }); }
     });
+  });
+  /* Videos destacados (v2.8, orden=nuevo, solo desktop): carrusel horizontal con scroll-snap, flechas que avanzan una tarjeta (la izquierda se oculta al inicio y la derecha al final) y paginacion; el clic en las tarjetas no hace nada por ahora */
+  $$('[data-vid]').forEach(v => {
+    const track = $('.vid__track', v), prev = $('.vid__btn--prev', v), next = $('.vid__btn--next', v), dotsBox = $('.vid__dots', v), view = $('.vid__view', v), cards = $$('.vid__card', track);
+    const step = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const max = () => track.scrollWidth - track.clientWidth;
+    const pages = () => Math.max(1, Math.min(cards.length, Math.ceil(max() / step() - 0.05) + 1));
+    const dots = [];
+    const buildDots = () => { dotsBox.textContent = ''; dots.length = 0; for (let i = 0; i < pages(); i++) { const d = document.createElement('span'); d.className = 'vid__dot'; dotsBox.appendChild(d); dots.push(d); } };
+    const sync = () => {
+      const x = track.scrollLeft, m = max();
+      prev.hidden = x <= 1; next.hidden = x >= m - 1;
+      const i = m <= 0 ? 0 : Math.min(dots.length - 1, Math.round(x / m * (dots.length - 1)));
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    };
+    const size = () => { const f = $('.vid__media', v); if (f) view.style.setProperty('--ph', f.offsetHeight + 'px'); buildDots(); sync(); };
+    const go = d => track.scrollBy({ left: d * step(), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    addEventListener('resize', size); size();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    $$('img', track).forEach(im => { if (!im.complete) im.addEventListener('load', size, { once: true }); });
   });
   /* Carrusel de la superdestacada 1 (super=1): flechas, puntos y teclado; sin autoplay */
   $$('[data-scar]').forEach(sc => {

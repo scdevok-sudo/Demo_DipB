@@ -1595,3 +1595,34 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .bnband .stext{margin:var(--s4) 0}
   .bnband .stext h2{font-size:32px;line-height:1.15;max-width:34ch}
 }
+
+/* ============ v2.8 · videos destacados (?videos=on|off; solo desktop >= 768 y con orden=nuevo; mobile lo oculta) ============
+   Carrusel de tarjetas verticales 9:16: 4 completas y un pedazo de la siguiente (cada tarjeta = ancho / 4,4), scroll-snap, flechas circulares blancas y paginacion arriba a la derecha. Lo unico sobre la foto es el play. */
+.vidband{display:none}
+@media (min-width:768px){
+  html[data-orden="nuevo"]:not([data-videos="off"]) .vidband{display:block}
+  .vid{--vg:20px}
+  .vid__head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .vid__h{display:flex;align-items:center;gap:10px;margin:0;font:var(--titulo-peso) 26px/1.2 var(--font-title);color:var(--brand-blue)}
+  .vid__sq{display:block;width:14px;height:14px;background:var(--brand-blue)}
+  .vid__dots{display:flex;align-items:center;gap:6px}
+  .vid__dot{display:block;width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--brand-blue) 25%,#fff);transition:width .2s var(--ease),background-color .2s var(--ease)}
+  .vid__dot.is-on{width:24px;border-radius:6px;background:var(--brand-blue)}
+  .vid__view{position:relative}
+  .vid__track{display:flex;gap:var(--vg);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .vid__track::-webkit-scrollbar{display:none}
+  .vid__track:focus-visible{outline-offset:4px}
+  .vid__card{flex:0 0 calc((100% - 4 * var(--vg)) / 4.4);min-width:0;scroll-snap-align:start}
+  .vid__media{position:relative}
+  .vid__media .thumb{display:block;aspect-ratio:9/16;height:auto;width:100%}
+  .vid__play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:2;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.28);cursor:pointer;transition:transform .15s var(--ease)}
+  .vid__play svg{width:24px;height:24px;margin-left:3px;fill:var(--brand-blue)}
+  .vid__play:hover{transform:scale(1.07)}
+  .vid__t{margin:12px 0 0;font:var(--titulo-peso) 18px/1.25 var(--font-title);text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .vid__btn{position:absolute;top:calc(var(--ph,300px) / 2);z-index:3;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;padding:0;border:1px solid var(--rule-hair);border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.22);cursor:pointer}
+  .vid__btn[hidden]{display:none}
+  .vid__btn:hover{background:var(--tint-blue);color:var(--brand-blue)}
+  .vid__btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .vid__btn--prev{left:8px}.vid__btn--next{right:8px}
+}
+@media (prefers-reduced-motion:reduce){.vid__dot,.vid__play{transition:none}}
