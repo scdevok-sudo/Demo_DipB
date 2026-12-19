@@ -1738,3 +1738,6 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 
 /* v2.8 · sin la miga "Home › Legislatura Bonaerense" (pagina de seccion y cada nota) y sin la descripcion + contador de la seccion; se ocultan, no se borran */
 .crumbs:has(+ .sec-hero),.crumbs:has(+ .row.art-row),.sec-hero>p{display:none}
+
+/* v2.8 · pagina de seccion: titular de la nota principal 3 puntos mas chico en desktop (46 -> 43 px); mobile no cambia */
+@media (min-width:768px){.sec-tapa h2{font-size:43px}}
