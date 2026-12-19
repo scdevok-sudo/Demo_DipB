@@ -384,8 +384,6 @@ const BLOCKS = {
   <div class="enc__txt">
     <span class="cintillo enc__vol">${esc(e.volanta)}</span>
     <h2 class="enc__q" id="enc-q">${esc(e.pregunta)}</h2>
-    <p class="enc__dek">${esc(e.bajada)}</p>
-    <p class="enc__note">${esc(e.pie)}</p>
   </div>
   <div class="enc__box">
     <div class="enc__stage">
