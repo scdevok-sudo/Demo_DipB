@@ -2045,3 +2045,7 @@ html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--
   html[data-orden="nuevo"][data-notas_post_video="on"]:not([data-videos="off"]) .g3 .card--pvdup{display:none}
   .vpost .card--udbig+.card--udbig{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule-hair)}
 }
+
+/* v2.8 · linea gris fina separadora despues del modulo de videos (web y mobile) */
+.vid{padding-bottom:24px;border-bottom:1px solid var(--rule-hair)}
+@media (max-width:767px){.vpost{margin-top:24px}}
