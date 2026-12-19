@@ -21,10 +21,10 @@ const SHOW_AUTOR = false;           // v2.5.4 (pedido de Santi): sin autores en 
 const SHOW_TAPA_RELACIONADAS = false; // desktop: false oculta las 2 notas relacionadas (con guión) bajo la bajada de la nota principal; el markup se conserva, true las vuelve a mostrar
 const HEADER_MENU_MOBILE = false;   // mobile: false = las tres barritas viven solo en el zócalo; true = también arriba a la derecha
 /* Valores por defecto de cada parámetro (se pisan con ?param=valor, que se recuerda en la sesión). Ver README. */
-const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on', orden: 'nuevo', encuesta: 'on', bloque_notas: 'on', banner_web: 'abajo', videos: 'on', recomendadas: 'texto', rodantes: 'on', secciones: '3', bloques4: 'off', header_web: 'blanco', nav_web: 'texto' };
+const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on', orden: 'nuevo', encuesta: 'on', bloque_notas: 'on', banner_web: 'abajo', videos: 'on', recomendadas: 'texto', rodantes: 'on', secciones: '3', bloques4: 'off', header_web: 'blanco', nav_web: 'texto', ultimas_lateral: 'on' };
 const OPTIONS = {
   seccion: ['foto', 'abajo'], super: ['off', '1', '2'], texto3: ['off', '1'], grilla4: ['off', '1'], franja: ['off', '1'], autores: ['off', '1'], unodos: ['derecha', 'alterna'], tapa: ['texto-izq', 'foto-izq'], vermas: ['flecha', 'boton'], bajada: ['auto', 'on', 'off'],
-  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'], orden: ['nuevo', 'anterior'], encuesta: ['on', 'off'], bloque_notas: ['on', 'off'], banner_web: ['abajo', 'anterior'], videos: ['on', 'off'], recomendadas: ['texto', 'anterior'], rodantes: ['on', 'off'], secciones: ['3', '4'], bloques4: ['off', 'on'], header_web: ['blanco', 'azul'], nav_web: ['texto', 'azul'],
+  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'], orden: ['nuevo', 'anterior'], encuesta: ['on', 'off'], bloque_notas: ['on', 'off'], banner_web: ['abajo', 'anterior'], videos: ['on', 'off'], recomendadas: ['texto', 'anterior'], rodantes: ['on', 'off'], secciones: ['3', '4'], bloques4: ['off', 'on'], header_web: ['blanco', 'azul'], nav_web: ['texto', 'azul'], ultimas_lateral: ['on', 'off'],
 };
 
 /* Alias de valores viejos de parámetros (los links ya compartidos siguen funcionando) */
@@ -535,6 +535,12 @@ const leeTambien = n => {
   return `<section class="sec lee3" aria-labelledby="t-lee"><h2 class="recom__title" id="t-lee"><span>Leé también</span></h2>
   <div class="lee3__grid">${ns.map(x => card(x, { t: 'med', sizes: SZ.s4, cls: 'card--lee3' })).join('')}</div></section>`;
 };
+/* v2.8: modulo "Ultimas noticias" mejorado + columna lateral sticky (notas y secciones, desktop; ?ultimas_lateral=on|off).
+   Las 5 notas mas recientes por fecha (con foto, sin la que se lee), volanta, titulo, hora relativa (contra NOW_REF) y miniatura cuadrada. El modulo va en un contenedor que ocupa todo el alto del contenido (.ul-track) y es sticky ahi adentro; el banner va DESPUES de ese contenedor, con un filete entre ambos. */
+const ULTIMAS_N = 5;
+const relCorto = n => { const mins = Math.max(0, Math.round((NOW_REF - dOf(n)) / 60000)), h = Math.floor(mins / 60), d = Math.floor(mins / 1440);
+  if (mins < 60) return `Hace ${Math.max(1, mins)} min`; if (h < 24) return `Hace ${h} h`; if (d === 1) return 'Ayer'; if (d < 7) return `Hace ${d} días`; return `${+n.fecha.slice(8, 10)} ${MES[+n.fecha.slice(5, 7) - 1]}`; };
+const ultimasCol = excl => `<aside class="ul-col" aria-label="Últimas noticias y publicidad"><div class="ul-track"><section class="ul-mod" aria-labelledby="t-ul">${secTitle('Últimas noticias', 'seccion.html', 't-ul')}<ol class="ul-list">${pub.filter(x => x.id !== excl && hasImg(x)).slice(0, ULTIMAS_N).map(x => `<li class="ul-item"><div class="ul-txt">${cintillos[x.id] ? `<span class="ul-vol">${esc(cintillos[x.id])}</span>` : ''}<h3><a href="${noteHref(x)}">${esc(x.titulo)}</a></h3><time class="ul-time" datetime="${x.fecha.slice(0, 10)}">${relCorto(x)}</time></div>${thumb(x, { sizes: '104px', cls: 'ul-th' })}</li>`).join('')}</ol></section></div><hr class="ul-sep"><div class="ul-ad">${adSide()}</div></aside>`;
 const asideBlock = n => `<aside class="aside span-3" aria-label="Columna lateral"><div class="aside__sticky">
   <section aria-labelledby="t-lee-a">${secTitle('Últimas noticias', 'seccion.html', 't-lee-a')}<div class="list">${legPool.filter(x => x.id !== n.id).slice(0, 4).map(x => card(x, { t: 'sm' })).join('')}</div></section>
   ${adSide()}
@@ -561,6 +567,7 @@ ${header('seccion.html')}
    <div class="art__tags"><h2>Etiquetas</h2><div class="chips">${n.tags.filter(t => !/Colegios|Opini/i.test(t)).map(t => `<a class="chip" href="#" data-stub="Cada etiqueta lleva a su archivo en el sitio actual.">${esc(t)}</a>`).join('')}</div></div>
   </article>
   ${asideBlock(n)}
+  ${ultimasCol(n.id)}
  </div>
  ${leeTambien(n)}
  ${adEnd()}
@@ -601,6 +608,7 @@ ${header('seccion.html')}
    <template id="sec-tpl">${withAds(secRows.slice(SECTION_CHUNK), SECTION_CHUNK)}</template>
   </div>
   <aside class="sec-side" aria-label="Publicidad">${adSide()}</aside>
+  ${ultimasCol(0)}
  </div>
  ${adEnd()}
 </div>

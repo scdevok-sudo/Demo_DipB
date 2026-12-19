@@ -153,6 +153,7 @@
       ['unodos', 'Uno-dos (grande a la derecha en ambos)', [['derecha', 'Ambos con la grande a la derecha'], ['alterna', 'Alterna (como el PDF)']]],
       ['seccion', 'Etiqueta de sección', [['foto', 'Sobre la foto'], ['abajo', 'Debajo de la foto']]],
       ['etiqueta', 'Etiqueta de sección bajo el título', [['texto', 'Texto gris'], ['caja', 'Caja oscura']]],
+      ['ultimas_lateral', 'Últimas noticias lateral (notas y secciones, desktop)', [['on', 'Sí, con banner debajo'], ['off', 'No (anterior)']]],
       ['nav_web', 'Barra de navegación (desktop)', [['texto', 'Solo texto, sin fondo'], ['azul', 'Azul (anterior)']]],
       ['header_web', 'Franja del logo (desktop)', [['blanco', 'Blanca, logo centrado'], ['azul', 'Celeste (anterior)']]],
       ['header', 'Barra superior y menú', [['prod', 'Oficial (celeste y azul)'], ['actual', 'Navy anterior']]],
