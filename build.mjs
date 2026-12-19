@@ -288,13 +288,13 @@ const header = (active, dockActive = active) => `<header class="hdr">
   <div class="hdr__main"><div class="wrap hdr__top">
     <time class="hdr__date" data-hoy>${hoyStr}</time>
     <a class="hdr__logo" href="index.html" aria-label="Diputados Bonaerenses, inicio">${LOGO}<img class="hdr__logo-c" src="assets/img/logo-claro.png" alt="" width="781" height="100"></a>
-    <button class="topstrip__btn js-search hdr__buscar" type="button" aria-expanded="false">${I.search}Buscar</button>
+    <button class="topstrip__btn js-search hdr__buscar" type="button" aria-expanded="false">${I.search}<svg class="hdr__x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="hdr__buscar-t">Buscar</span></button>
     <div class="hdr__tools">
       <button class="ibtn js-search hide-d" type="button" aria-label="Buscar" aria-expanded="false">${I.search}</button>
       <button class="ibtn burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">${I.burger}</button>
     </div>
   </div></div>
-  <form class="search" role="search"><div class="wrap"><div class="search__row"><label class="sr" for="q">Buscar noticias</label><input id="q" type="search" placeholder="Buscar en Diputados Bonaerenses"><button class="btn" type="submit">Buscar</button></div></div></form>
+  <form class="search" role="search"><div class="wrap"><div class="search__row"><label class="sr" for="q">Buscar noticias</label><input id="q" type="search" placeholder="Buscar en Diputados Bonaerenses"><button class="btn" type="submit">Buscar</button><button class="search__go" type="submit" aria-label="Buscar">${I.search}</button><button class="search__x js-search-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Cerrar</button></div></div></form>
   <nav class="nav" id="nav" aria-label="Principal"><div class="nav__bar"><a href="index.html" aria-label="Inicio">${LOGO}</a><button class="ibtn nav__close" type="button" aria-label="Cerrar menú">${I.close}</button></div><div class="wrap"><ul>
     ${NAV.map(([t, h]) => `<li><a ${h ? `href="${h}"` : 'href="#" data-stub="Sección real del menú; en la maqueta se diseñó Legislatura Bonaerense."'}${h === active ? ' aria-current="page"' : ''}>${t}</a></li>`).join('\n    ')}
   </ul><form class="nav__search" role="search"><label class="sr" for="q2">Buscar</label><input id="q2" type="search" placeholder="Buscar noticias"><button class="btn" type="submit">Buscar</button></form></div></nav>

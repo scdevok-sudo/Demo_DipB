@@ -50,10 +50,17 @@
   });
 
   /* Buscador */
-  $$('.js-search').forEach(b => b.addEventListener('click', () => {
-    const o = search.classList.toggle('is-open'); $$('.js-search').forEach(x => x.setAttribute('aria-expanded', o));
-    if (o) $('input', search).focus();
-  }));
+  const setSearch = (o, trigger) => {
+    search.classList.toggle('is-open', o); $$('.js-search').forEach(x => x.setAttribute('aria-expanded', o));
+    $$('.hdr__buscar-t').forEach(t => { t.textContent = o ? 'Cerrar' : 'Buscar'; });
+    if (o) { searchTrigger = trigger || searchTrigger; $('input', search).focus(); }
+    else { const f = $('.hdr__buscar'); (f && f.offsetParent ? f : searchTrigger)?.focus(); }
+  };
+  let searchTrigger = null;
+  $$('.js-search').forEach(b => b.addEventListener('click', () => setSearch(!search.classList.contains('is-open'), b)));
+  $$('.js-search-close').forEach(b => b.addEventListener('click', () => setSearch(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && search.classList.contains('is-open')) setSearch(false); });
+  document.addEventListener('click', e => { if (search.classList.contains('is-open') && !e.target.closest('.search, .js-search')) setSearch(false); });
   $$('form[role=search]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); toast('El buscador real se conecta en el Hito 2.'); }));
 
   /* Última hora (apagada por defecto): un titular por vez */

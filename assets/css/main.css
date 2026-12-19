@@ -1712,3 +1712,26 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-nav_web="texto"] .rule-double--hdr{display:none}
 }
 @media (min-width:1024px) and (max-width:1199px){html[data-nav_web="texto"] .nav ul{gap:20px}}
+
+/* ============ v2.8 · buscador del header blanco (header_web=blanco; con header_web=azul queda el panel celeste de siempre); desktop >= 768 ============
+   Panel blanco entre la franja del logo y el menu, con filetes de 1px, input editorial (serif 22px, linea inferior de 2px que pasa al azul al enfocar), lupa azul y "Cerrar". Se abre con una animacion corta de altura y opacidad que empuja el contenido. */
+.search__go,.search__x,.hdr__x{display:none}
+@media (min-width:768px){
+  html[data-header_web="blanco"] .search{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;background:#fff;padding:0;border-bottom:0;transition:grid-template-rows .2s ease-out,opacity .2s ease-out,visibility 0s linear .2s}
+  html[data-header_web="blanco"] .search.is-open{grid-template-rows:1fr;opacity:1;visibility:visible;border-top:1px solid var(--rule-hair);border-bottom:1px solid var(--rule-hair);transition:grid-template-rows .2s ease-out,opacity .2s ease-out,visibility 0s}
+  html[data-header_web="blanco"] .search>.wrap{min-height:0;overflow:hidden;width:100%;box-sizing:border-box}
+  html[data-header_web="blanco"] .search__row{height:80px;align-items:center;gap:20px}
+  html[data-header_web="blanco"] .search input{min-height:48px;background:none;border:0;border-bottom:2px solid var(--rule-hair);border-radius:0;padding:0 4px;font:400 22px var(--font-title);color:var(--ink);transition:border-color .15s var(--ease)}
+  html[data-header_web="blanco"] .search input::placeholder{color:var(--muted)}
+  html[data-header_web="blanco"] .search input:focus{outline:0;border-bottom-color:var(--brand-blue)}
+  html[data-header_web="blanco"] .search .btn{display:none}
+  html[data-header_web="blanco"] .search__go{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;padding:0;border:0;background:none;color:var(--brand-blue);cursor:pointer}
+  html[data-header_web="blanco"] .search__go svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+  html[data-header_web="blanco"] .search__x{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:44px;padding:0;border:0;background:none;color:var(--ink-2);font:500 14px var(--font-ui);cursor:pointer}
+  html[data-header_web="blanco"] .search__x svg,html[data-header_web="blanco"] .hdr__x{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+  html[data-header_web="blanco"] .search__x:hover{color:var(--ink)}
+  html[data-header_web="blanco"] .search__go:focus-visible,html[data-header_web="blanco"] .search__x:focus-visible,html[data-header_web="blanco"] .hdr__buscar:focus-visible{outline:2px solid var(--brand-blue);outline-offset:2px}
+  html[data-header_web="blanco"] .hdr__buscar[aria-expanded="true"] svg:not(.hdr__x){display:none}
+  html[data-header_web="blanco"] .hdr__buscar[aria-expanded="true"] .hdr__x{display:block}
+}
+@media (prefers-reduced-motion:reduce){html[data-header_web="blanco"] .search,html[data-header_web="blanco"] .search.is-open{transition:none}}
