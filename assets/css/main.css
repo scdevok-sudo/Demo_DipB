@@ -1657,4 +1657,14 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 @media (min-width:768px){html[data-bloques4="off"] .f2band{display:none}}
 
 /* v2.8 · footer desktop: sin la frase de cobertura, sin la columna Secciones y sin Redes sociales (se ocultan, no se borran; mobile no cambia) */
-@media (min-width:768px){.ftr__brand p,.ftr__sec,.ftr__red,.ftr__redes{display:none}.ftr__grid,html[data-fondos="blanco"] .ftr__grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:768px){
+  .ftr__brand p,.ftr__sec,.ftr__red,.ftr__cont,.ftr__inst h2,.ftr__short .ftr__redes{display:none}
+  /* v2.8 · footer desktop en una sola linea: logo | Quienes somos | iconos de redes */
+  .ftr__grid,html[data-fondos="blanco"] .ftr__grid{display:flex;align-items:center;gap:var(--s4) 40px}
+  .ftr__brand{flex:1 1 auto}
+  .ftr__inst ul{display:flex}
+  .ftr .ftr__rd{display:flex;gap:2px;flex:0 0 auto}
+  html .ftr .ftr__rd a{display:grid;place-items:center;width:44px;height:44px;min-height:44px}
+  .ftr .ftr__rd svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+.ftr__rd{display:none}

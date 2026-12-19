@@ -307,12 +307,13 @@ const footer = () => `${ruleDouble('rule-double--ftr')}<footer class="ftr"><div 
     <div class="ftr__brand"><img class="ftr__logo ftr__logo--w" src="assets/img/logo-dark.png" alt="Diputados Bonaerenses" width="781" height="100" loading="lazy"><img class="ftr__logo ftr__logo--c" src="assets/img/logo-claro.png" alt="Diputados Bonaerenses" width="781" height="100" loading="lazy">
       <p>Todas las noticias de la Legislatura Bonaerense, Congreso Nacional, Nación, Provincia y Municipios.</p></div>
     <div class="ftr__sec"><h2>Secciones</h2><ul>${NAV.slice(1).map(([t, h]) => `<li><a ${h ? `href="${h}"` : 'href="#" data-stub="Sección no incluida en la maqueta."'}>${t}</a></li>`).join('')}</ul></div>
-    <div><h2>Institucional</h2><ul>
+    <div class="ftr__inst"><h2>Institucional</h2><ul>
       <li><a href="#" data-stub="Dato institucional a completar con el cliente.">Quiénes somos</a></li>
       </ul></div>
-    <div><h2>Contacto y redes</h2><ul>
+    <div class="ftr__cont"><h2>Contacto y redes</h2><ul>
       <li><a href="#" data-stub="Datos de contacto y redes: a completar con el cliente.">Contacto <small>(a completar)</small></a></li>
       <li class="ftr__red"><a href="#" data-stub="Redes: a completar con el cliente.">Redes sociales <small>(a completar)</small></a></li></ul></div>
+    <ul class="ftr__redes ftr__rd" aria-label="Redes">${[['Facebook', I.fb], ['Instagram', I.ig], ['X', I.x], ['YouTube', '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg>']].map(([t, ic]) => `<li><a href="#" data-stub="Redes: a completar con el cliente." aria-label="${t}">${ic}</a></li>`).join('')}</ul>
   </div>
   <div class="ftr__legal">© 2026 Diputados Bonaerenses. Todos los derechos reservados.</div>
   <div class="ftr__short"><div class="ftr__short-top"><span class="ftr__foro" data-placeholder="logo-foro">Foro de Medios Digitales Bonaerenses</span><ul class="ftr__redes" aria-label="Redes">${[['Facebook', I.fb], ['Instagram', I.ig], ['X', I.x], ['YouTube', '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg>']].map(([t, ic]) => `<li><a href="#" data-stub="Redes: a completar con el cliente." aria-label="${t}">${ic}</a></li>`).join('')}</ul></div><a class="ftr__terminos" href="#" data-stub="Términos, condiciones y políticas de privacidad: a completar con el cliente.">Términos, condiciones y políticas de privacidad</a></div>
