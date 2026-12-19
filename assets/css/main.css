@@ -1740,7 +1740,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 .crumbs:has(+ .sec-hero),.crumbs:has(+ .row.art-row),.sec-hero>p{display:none}
 
 /* v2.8 · pagina de seccion: nota principal con la foto mas chica (columnas texto 6fr / foto 6fr, antes 5fr / 7fr) para que el titular, que vuelve a 46 px, entre en mas palabras por linea; mobile no cambia */
-@media (min-width:1024px){html[data-tapa="texto-izq"] .sec-tapa.tapa__lead{grid-template-columns:6fr 6fr}}
+@media (min-width:1024px){html[data-tapa="texto-izq"] .sec-tapa.tapa__lead{grid-template-columns:5.5fr 6.5fr}.sec-tapa h2{font-size:45px}}
 
 /* ============ v2.8 · "Ultimas noticias" mejorado + columna lateral sticky en notas y secciones (?ultimas_lateral=on|off) ============
    .ul-col ocupa todo el alto del contenido principal; adentro, .ul-track (flex:1) contiene el modulo sticky y, DESPUES de ese contenedor, van el filete y el banner (asi nunca se superponen).
