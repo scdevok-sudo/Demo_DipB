@@ -1735,3 +1735,6 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-header_web="blanco"] .hdr__buscar[aria-expanded="true"] .hdr__x{display:block}
 }
 @media (prefers-reduced-motion:reduce){html[data-header_web="blanco"] .search,html[data-header_web="blanco"] .search.is-open{transition:none}}
+
+/* v2.8 · sin la miga "Home › Legislatura Bonaerense" (pagina de seccion y cada nota) y sin la descripcion + contador de la seccion; se ocultan, no se borran */
+.crumbs:has(+ .sec-hero),.crumbs:has(+ .row.art-row),.sec-hero>p{display:none}
