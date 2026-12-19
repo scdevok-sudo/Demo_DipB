@@ -1796,3 +1796,6 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 
 /* v2.8 · notas: sin el bloque "Etiquetas" (se oculta, no se borra) */
 .art__tags{display:none}
+
+/* v2.8 · notas: los subtitulos del cuerpo (y la bajada) no se cortan con guion; si la palabra no entra pasa al renglon siguiente */
+.art__body h2,.art__body h3,.art__lead{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
