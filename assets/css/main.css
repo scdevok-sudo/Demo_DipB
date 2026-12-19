@@ -443,7 +443,7 @@ html[data-diario="off"] .art__meta{border-bottom-color:transparent}
 .art__fig img{width:100%;height:auto}
 .art__fig .cap{margin:6px var(--gut) 0}
 @media (min-width:1024px){.art__fig--bleed{margin-inline:0}.art__body figure{margin-inline:0}.art__fig .cap,.art__body figcaption{margin-inline:0}}
-.art__body{font:400 20px/1.6 var(--font-title);max-width:720px;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.art__body{font:400 22px/1.6 var(--font-title);max-width:720px;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
 .art__body p{margin:0 0 1.1em}
 .art__body h2{font-size:28px;margin:1.5em 0 .6em;font-weight:800}
 .art__body h3{font-size:23px;margin:1.3em 0 .5em}
@@ -456,8 +456,8 @@ html[data-diario="off"] .art__meta{border-bottom-color:transparent}
 .art__body figure img{margin:0}
 .art__body figcaption{font:400 13px var(--font-ui);color:var(--muted);margin:6px var(--gut) 0}
 /* letra capital (apagable con ?diario=off) */
-@media (min-width:768px){.art__body{font-size:21px}}
-@media (min-width:1024px){.art__body{font-size:22px;max-width:740px}}
+@media (min-width:768px){.art__body{font-size:23px}}
+@media (min-width:1024px){.art__body{font-size:24px;max-width:740px}}
 html[data-diario="on"] .art__body>p:first-of-type::first-letter{float:left;font:800 3.5em/.8 var(--font-title);padding:.07em .09em 0 0;color:var(--ink)}
 .share{display:grid;gap:10px;margin:var(--s3) 0;max-width:680px}
 .share__row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
