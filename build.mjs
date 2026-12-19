@@ -385,10 +385,10 @@ const BLOCKS = {
   /* uno-dos (pág. 2 del PDF): una nota grande (foto 2:1, cintillo, título, autor) y dos chicas apiladas con foto cuadrada a la derecha; el espejo invierte las columnas (y la foto de las chicas pasa a la izquierda) */
   'uno-dos': () => unoDos(unodosA, false),
   'uno-dos-espejo': () => unoDos(unodosB, true),
-  /* v2.8: bloque de notas 2+1+2 debajo de la encuesta (solo desktop, orden=nuevo, ?bloque_notas=on|off). Las filas reutilizan la fila de la tapa (tapa__two--tf + card--tapa2: volanta, titulo, foto con chip de seccion) pero sin bajada; la nota de solo texto reutiliza .stext (centrada, entre dos filetes). El autor es un RELLENO (no sale de autores.json: SHOW_AUTOR sigue apagado). */
+  /* v2.8: bloque de notas 2+1+2 debajo de la encuesta (solo desktop, orden=nuevo, ?bloque_notas=on|off). Las filas reutilizan la fila de la tapa (tapa__two--tf + card--tapa2: volanta, titulo, foto con chip de seccion) pero sin bajada; la nota de solo texto reutiliza .stext (centrada, entre dos filetes). */
   'bloque-notas': () => { const fila = ns => `<div class="row vr cols-2 tapa__two tapa__two--tf bn__row">${ns.map(n => `<div class="span-6">${card(n, { t: 'med', tf: true, h: 2, big: true, sizes: SZ.s6, cls: 'card--tapa2' })}</div>`).join('')}</div>`;
     const t = bnTexto;
-    return band(`${fila(bnFotos.slice(0, 2))}<div class="stext bn__txt">${kick(t)}<h2><a href="${noteHref(t)}">${esc(t.titulo)}</a></h2><span class="bn__por">Por Nombre Apellido</span></div>${fila(bnFotos.slice(2, 4))}`, 'bnband'); },
+    return band(`${fila(bnFotos.slice(0, 2))}<div class="stext bn__txt">${kick(t)}<h2><a href="${noteHref(t)}">${esc(t.titulo)}</a></h2></div>${fila(bnFotos.slice(2, 4))}`, 'bnband'); },
   /* v2.8: encuesta presentada como nota (volanta, pregunta, bajada, opciones, pie). Solo desktop y solo con orden=nuevo (el CSS la oculta en mobile y con orden=anterior / encuesta=off). El voto es simulado en assets/js/main.js (sin backend). */
   encuesta: () => { const e = encuestaNota, tot = e.opciones.reduce((a, o) => a + o.votos, 0);
     return band(`<div class="enc" data-enc aria-labelledby="enc-q">
