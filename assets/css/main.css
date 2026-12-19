@@ -1986,7 +1986,9 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
 
 /* ============ v2.8-m · etapa 3: notas y secciones en mobile ============ */
 @media (max-width:767px){
-  .share__list{max-width:176px;margin-inline:auto;flex-wrap:wrap;justify-content:center;row-gap:10px}   /* 2 filas centradas de 3 botones */
+  .share__list{max-width:none;margin-inline:auto;flex-wrap:nowrap;justify-content:center;gap:8px}   /* una sola fila centrada de 6 botones */
+  .share__list li{flex:0 0 auto}
+  .share__b{width:clamp(40px,calc((100vw - 2 * var(--gut) - 40px) / 6),44px);height:clamp(40px,calc((100vw - 2 * var(--gut) - 40px) / 6),44px);min-height:0}
   .ul-item{align-items:center}
   .ul-item .ul-th{width:88px;height:88px}
   .ul-item{grid-template-columns:minmax(0,1fr) 88px}
