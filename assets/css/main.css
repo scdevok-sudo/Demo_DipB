@@ -1802,3 +1802,7 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 
 /* v2.8 · footer desktop: sin la linea debajo de la fila de redes (se oculta el borde, no se borra el bloque legal) */
 @media (min-width:768px){html .ftr__legal.ftr__legal{border-top:0}}
+
+/* v2.8 · notas: bloque "Compartir" (entre el final del texto y "Lee tambien") centrado */
+.share{text-align:center}
+.share__list{justify-content:center}
