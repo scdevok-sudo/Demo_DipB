@@ -1856,3 +1856,14 @@ main:has(.prof__facts) .crumbs{display:none}
   .prof__facts b{font-weight:400;color:var(--muted);margin-right:8px}
   .prof .prof__share{order:5;justify-content:center;gap:12px;margin-top:28px!important}
 }
+
+/* ============ v2.8 · "Notas vinculadas" del perfil de legislador (desktop >= 768; mobile no cambia): foto 3:2 mas grande pegada al borde derecho, 32 px entre texto y foto, 24 px de aire arriba y abajo de cada nota ============ */
+@media (min-width:768px){
+  .prof-main .srow{grid-template-columns:minmax(0,1fr) 320px;column-gap:32px;row-gap:0;padding:24px 0;min-height:0;align-items:start}
+  .prof-main .srow .thumb{aspect-ratio:3/2;justify-self:end;width:100%}
+  .prof-main .srow__txt{align-self:start;max-width:none}
+}
+@media (min-width:1200px){.prof-main .srow{grid-template-columns:minmax(0,1fr) 440px}}
+
+/* v2.8 · perfil de legislador: sin la linea que separa la cabecera de la biografia / notas vinculadas (se oculta, no se borra) */
+.prof-main>.rule-double,.prof-main>.rule-double--wrap{display:none}
