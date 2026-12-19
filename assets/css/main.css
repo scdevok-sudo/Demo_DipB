@@ -2062,3 +2062,14 @@ html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--
 html[data-fondos="blanco"] .ftr .ftr__redes a,html[data-fondos="blanco"] .ftr .ftr__rd a{color:var(--ink);transition:color .15s var(--ease)}
 html[data-fondos="blanco"] .ftr .ftr__redes a:hover,html[data-fondos="blanco"] .ftr .ftr__rd a:hover,html[data-fondos="blanco"] .ftr .ftr__redes a:focus-visible,html[data-fondos="blanco"] .ftr .ftr__rd a:focus-visible{color:var(--brand-blue)}
 .rule-double--ftr{display:none}
+
+/* ============ v2.8-m · bloque Legislatura en mobile (?bloque_leg_m=on|off): rodante Diputados, 2 notas grandes, rodante Senadores y 4 notas en fila, debajo de la Tapa 3. Con on tiene prioridad sobre rodantes y m1_principal (muestra los rodantes y oculta el modulo 1 suelto, cuyas 2 laterales pasan a las 4 en fila). Con off, mobile vuelve al estado anterior. Desktop no cambia ============ */
+.legm2band,.legm4band{display:none}
+@media (max-width:767px){
+  html[data-orden="nuevo"][data-bloque_leg_m="on"] .legm2band,html[data-orden="nuevo"][data-bloque_leg_m="on"] .legm4band{display:block}
+  html[data-orden="nuevo"][data-bloque_leg_m="on"] .legband{display:block}
+  html[data-orden="nuevo"][data-bloque_leg_m="on"] .udband:has(.ud--a:not(.legm4)){display:none}
+  .legm2 .card--udbig+.card--udbig{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule-hair)}
+  .legm2band{padding-block:var(--s3) 0}
+  .legm4band{padding-block:0 var(--s3)}
+}
