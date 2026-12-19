@@ -2163,3 +2163,11 @@ html:not([data-etiqueta="caja"]) .aside .sectag--t,
 @media (max-width:767px){
   html[data-orden="nuevo"][data-bloque_leg_m="on"] .legm2band{padding-bottom:20px}
 }
+
+/* v2.8-qa · orden=anterior sin filetes dobles: el modulo previo ya cierra con su filete inferior (desktop) y en mobile las dos barras de legisladores quedan seguidas */
+@media (min-width:1024px){
+  html[data-orden="anterior"] .legband{border-top:0}
+}
+@media (max-width:767px){
+  html[data-orden="anterior"] .legband~.legband{border-top:0}
+}
