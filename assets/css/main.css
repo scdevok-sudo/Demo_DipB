@@ -1545,7 +1545,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 /* ============ v2.8 · encuesta presentada como nota (?encuesta=on|off; solo desktop >= 768 y con orden=nuevo; mobile la oculta por ahora) ============
    Solo variables del sitio: azul de la barra (--brand-blue) para la linea superior y la opcion elegida, --tint-blue para el hover, grises (--muted, --rule-hair, --paper-tint). */
 .encband{display:none}
-@media (min-width:768px){
+@media (min-width:0px){
   html[data-orden="nuevo"]:not([data-encuesta="off"]) .encband{display:block}
   html[data-orden="nuevo"]:not([data-encuesta="off"]) .udband:has(.ud--espejo){border-bottom:0}   /* el filete gris sobre la linea azul de la encuesta */
   .enc{display:grid;grid-template-columns:minmax(0,600px) minmax(0,380px);column-gap:72px;justify-content:center;align-items:stretch;border-block:2px solid var(--brand-blue);padding-block:16px}
@@ -1589,7 +1589,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 /* ============ v2.8 · bloque de notas 2+1+2 (?bloque_notas=on|off; solo desktop >= 768 y con orden=nuevo; mobile lo oculta) ============
    Las filas son la fila de la tapa (.tapa__two--tf + .card--tapa2) y la nota de solo texto es .stext: mismos estilos, sin bajada. */
 .bnband{display:none}
-@media (min-width:768px){
+@media (min-width:0px){
   html[data-orden="nuevo"]:not([data-bloque_notas="off"]) .bnband{display:block}
   .bnband .tapa__two--tf{margin:0}
   .bnband .stext{margin:var(--s4) 0}
@@ -1599,7 +1599,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 /* ============ v2.8 · videos destacados (?videos=on|off; solo desktop >= 768 y con orden=nuevo; mobile lo oculta) ============
    Carrusel de tarjetas verticales 9:16: 4 completas y un pedazo de la siguiente (cada tarjeta = ancho / 4,4), scroll-snap, flechas circulares blancas y paginacion arriba a la derecha. Lo unico sobre la foto es el play. */
 .vidband{display:none}
-@media (min-width:768px){
+@media (min-width:0px){
   html[data-orden="nuevo"]:not([data-videos="off"]) .vidband{display:block}
   .vid{--vg:20px}
   .vid__head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
@@ -1630,7 +1630,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 /* ============ v2.8 · recomendadas de la semana, solo texto (?recomendadas=texto|anterior; solo desktop >= 768 y con orden=nuevo; mobile conserva la version con fotos) ============
    Tarjeta de fondo gris azulado de la paleta (--paper-tint), titulo en mayusculas sans bold en el azul del sitio, lista numerada con circulo azul y titulo serif bold de 18 px. Ancho: 760 px centrado (a todo el ancho quedaba vacio a la derecha). */
 .recomt{display:none}
-@media (min-width:768px){
+@media (min-width:0px){
   html[data-orden="nuevo"]:not([data-recomendadas="anterior"]) .recomband .recom{display:none}
   html[data-orden="nuevo"]:not([data-recomendadas="anterior"]) .recomband .recomt{display:block;padding:24px 0}
   .recomt__title{margin:0 0 24px;font:800 18px/1.2 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--brand-blue)}
@@ -1643,18 +1643,18 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 
 /* ============ v2.8 · rodantes ocultos (?rodantes=on|off) y franja de secciones en 3 columnas (?secciones=3|4); solo desktop >= 768, mobile no cambia ============ */
 .strip__col[data-sec="Legislatura"]{display:none}
-@media (min-width:768px){
+@media (min-width:0px){
   html[data-rodantes="off"] .legband{display:none}
   html[data-secciones="3"] .strip__col[data-sec="Legislatura"]{display:block;order:-1}
   html[data-secciones="3"] .strip__col[data-sec="Congreso"],html[data-secciones="3"] .strip__col[data-sec="Nación"]{display:none}
-  html[data-secciones="3"] .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media (min-width:768px){html[data-secciones="3"] .strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1024px){
   html[data-secciones="3"] .strip>.strip__col[data-sec="Legislatura"]::before{display:none}
 }
 
 /* v2.8 · los dos bloques de 4 notas (Formato 2: Diputados y Senado) ocultos en desktop; ?bloques4=on los devuelve. Mobile no cambia */
-@media (min-width:768px){html[data-bloques4="off"] .f2band{display:none}}
+@media (min-width:0px){html[data-bloques4="off"] .f2band{display:none}}
 
 /* v2.8 · footer desktop: sin la frase de cobertura, sin la columna Secciones y sin Redes sociales (se ocultan, no se borran; mobile no cambia) */
 @media (min-width:768px){
@@ -1716,7 +1716,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 /* ============ v2.8 · buscador del header blanco (header_web=blanco; con header_web=azul queda el panel celeste de siempre); desktop >= 768 ============
    Panel blanco entre la franja del logo y el menu, con filetes de 1px, input editorial (serif 22px, linea inferior de 2px que pasa al azul al enfocar), lupa azul y "Cerrar". Se abre con una animacion corta de altura y opacidad que empuja el contenido. */
 .search__go,.search__x,.hdr__x{display:none}
-@media (min-width:768px){
+@media (min-width:0px){
   html[data-header_web="blanco"] .search{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;background:#fff;padding:0;border-bottom:0;transition:grid-template-rows .2s ease-out,opacity .2s ease-out,visibility 0s linear .2s}
   html[data-header_web="blanco"] .search.is-open{grid-template-rows:1fr;opacity:1;visibility:visible;border-top:1px solid var(--rule-hair);border-bottom:1px solid var(--rule-hair);transition:grid-template-rows .2s ease-out,opacity .2s ease-out,visibility 0s}
   html[data-header_web="blanco"] .search>.wrap{min-height:0;overflow:hidden;width:100%;box-sizing:border-box}
@@ -1746,7 +1746,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
    .ul-col ocupa todo el alto del contenido principal; adentro, .ul-track (flex:1) contiene el modulo sticky y, DESPUES de ese contenedor, van el filete y el banner (asi nunca se superponen).
    >= 1200: dos columnas (2fr / 1fr) y sticky; 768-1199: la columna baja debajo del contenido (sin sticky); < 768: sin columna lateral. */
 .ul-col{display:none}
-@media (min-width:768px){
+@media (min-width:0px){
   html[data-ultimas_lateral="on"] .aside,html[data-ultimas_lateral="on"] .sec-side{display:none}
   html[data-ultimas_lateral="on"] .ul-col{display:flex;flex-direction:column;align-self:stretch;min-width:0}
   html[data-ultimas_lateral="on"] .art-row{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -1813,7 +1813,7 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 .lee3{margin-top:0;padding-top:24px}
 
 /* ============ v2.8 · paginas Diputados y Senadores (desktop >= 768): sin la miga "Home › ..." ni las pestañas "Diputados | Senadores" (se ocultan, no se borran); el menu principal sigue marcando la seccion activa ============ */
-@media (min-width:768px){.crumbs:has(+ .tabs),.tabs{display:none}}
+@media (min-width:0px){.crumbs:has(+ .tabs),.tabs{display:none}}
 
 /* v2.8 · nota: bloque "Compartir" centrado entre el final del texto y "Lee tambien": 48 px arriba (cuerpo -> linea de Compartir) y 48 px abajo (botones -> linea de Lee tambien) */
 .share{margin:48px 0 0;padding:16px 0 0}
@@ -1878,4 +1878,55 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
 @media (min-width:768px){.lcar__item .avatar{width:112px;font-size:36px}.lcar__item{flex-basis:152px}.lcar__btn{top:36px}}
 
 /* v2.8 · bloques "uno-dos" con foto al costado (laterales con foto a la derecha en .ud--a y a la izquierda en .ud--espejo; desktop >= 768): el texto se centra en vertical respecto de la foto, alineado a la izquierda como antes */
-@media (min-width:768px){.ud__side .card--ud{align-items:center}.ud__side .card--ud .fig{align-self:start}.ud__side .card--ud .card__txt{align-self:center}}   /* la foto sigue arriba; si el texto es mas alto que la foto no cambia nada visible */
+@media (min-width:0px){.ud__side .card--ud{align-items:center}.ud__side .card--ud .fig{align-self:start}.ud__side .card--ud .card__txt{align-self:center}}   /* la foto sigue arriba; si el texto es mas alto que la foto no cambia nada visible */
+
+/* ============ v2.8 · todo lo de la web pasado a mobile (< 768); los bloques nuevos ya se muestran a todos los anchos (arriba), aca van los tamaños y el orden de 390 ============ */
+@media (max-width:767px){
+  /* orden de la home: el mismo que desktop (orden=nuevo); el rodante horizontal de banners es solo desktop */
+  html[data-orden="nuevo"] main.home>*{order:var(--on,0)}
+  html[data-orden="nuevo"] main.home>.sr{order:-1}
+  /* header blanco con el logo a color (header_web=blanco) */
+  html[data-header_web="blanco"] .hdr__main{background:#fff;color:var(--ink);border-bottom:1px solid var(--rule-hair)}
+  html[data-header_web="blanco"] .hdr__logo{width:214px}
+  html[data-header_web="blanco"] .hdr.is-compact .hdr__logo{width:176px}
+  html[data-header_web="blanco"] .hdr__logo img:not(.hdr__logo-c){display:none}
+  html[data-header_web="blanco"] .hdr__logo-c{display:block;width:100%;height:auto}
+  html[data-header_web="blanco"] .hdr__tools .ibtn{color:var(--ink)}
+  html[data-header_web="blanco"] .search__row{height:64px;gap:8px}
+  html[data-header_web="blanco"] .search input{font-size:19px}
+  html[data-header_web="blanco"] .search .search__go{display:none}   /* en mobile el input ocupa el ancho; se busca con Enter */
+  /* encuesta: una columna */
+  .enc{grid-template-columns:minmax(0,1fr);row-gap:16px;padding-block:20px}
+  .enc__q{font-size:30px}
+  .enc__vol{font-size:19px}
+  .enc__opt{font-size:21px;min-height:48px}
+  .enc__lbl,.enc__pct{font-size:20px}
+  .enc__see,.enc__back{font-size:19px}
+  .enc__sum{font-size:18px}
+  .enc__stage,.enc__foot{width:100%}
+  /* bloque de notas 2+1+2 */
+  .bnband .stext h2{font-size:30px;line-height:1.12}
+  /* videos: tarjetas 9:16, una y media a la vez, se desliza con el dedo (sin flechas) */
+  .vid{--vg:12px}
+  .vid__h{font-size:22px}
+  .vid__card{flex-basis:62%}
+  .vid__btn{display:none}
+  .vid__t{font-size:19px}
+  .vid__play{width:48px;height:48px;margin:-24px 0 0 -24px}
+  .vid__play svg{width:20px;height:20px}
+  /* recomendadas solo texto */
+  .recomt{padding:8px 0}
+  .recomt__title{font-size:15px;margin-bottom:18px}
+  .recomt__list{gap:18px}
+  .recomt__item{grid-template-columns:34px minmax(0,1fr);column-gap:14px}
+  .recomt__n{width:34px;height:34px;font-size:16px}
+  .recomt__a{font-size:22px}
+  /* rodantes de legisladores: circulos mas grandes */
+  .lcar__item{flex-basis:124px}
+  .lcar__item .avatar{width:88px;font-size:28px}
+  /* Ultimas noticias: debajo de la nota, la lista y la publicidad */
+  html[data-ultimas_lateral="on"] .ul-col{margin-top:var(--s5)}
+  .ul-item{grid-template-columns:minmax(0,1fr) 96px}
+  .ul-item .ul-th{width:96px;height:96px}
+  .ul-ad{margin-inline:auto}
+}
