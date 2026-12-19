@@ -1874,5 +1874,5 @@ main:has(.prof__facts) .crumbs{display:none}
 /* v2.8 · paginas Diputados y Senadores: sin banners (el lateral y el de abajo, antes del pie); se ocultan, no se borran */
 main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
 
-/* v2.8 · rodantes de legisladores del home (desktop >= 768; mobile no cambia): circulos de 72 a 92 px */
-@media (min-width:768px){.lcar__item .avatar{width:92px;font-size:30px}.lcar__btn{top:26px}}
+/* v2.8 · rodantes de legisladores del home (desktop >= 768; mobile no cambia): circulos de 72 a 112 px */
+@media (min-width:768px){.lcar__item .avatar{width:112px;font-size:36px}.lcar__item{flex-basis:152px}.lcar__btn{top:36px}}
