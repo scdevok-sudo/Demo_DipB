@@ -1645,4 +1645,10 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 .strip__col[data-sec="Legislatura"]{display:none}
 @media (min-width:768px){
   html[data-rodantes="off"] .legband{display:none}
+  html[data-secciones="3"] .strip__col[data-sec="Legislatura"]{display:block;order:-1}
+  html[data-secciones="3"] .strip__col[data-sec="Congreso"],html[data-secciones="3"] .strip__col[data-sec="Nación"]{display:none}
+  html[data-secciones="3"] .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  html[data-secciones="3"] .strip>.strip__col[data-sec="Legislatura"]::before{display:none}
 }
