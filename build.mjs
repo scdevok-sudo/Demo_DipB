@@ -381,18 +381,22 @@ const BLOCKS = {
   /* v2.8: encuesta presentada como nota (volanta, pregunta, bajada, opciones, pie). Solo desktop y solo con orden=nuevo (el CSS la oculta en mobile y con orden=anterior / encuesta=off). El voto es simulado en assets/js/main.js (sin backend). */
   encuesta: () => { const e = encuestaNota, tot = e.opciones.reduce((a, o) => a + o.votos, 0);
     return band(`<div class="enc" data-enc aria-labelledby="enc-q">
-  <span class="cintillo enc__vol">${esc(e.volanta)}</span>
-  <h2 class="enc__q" id="enc-q">${esc(e.pregunta)}</h2>
-  <p class="enc__dek">${esc(e.bajada)}</p>
-  <div class="enc__stage">
-    <div class="enc__opts" role="group" aria-labelledby="enc-q">${e.opciones.map(o => `<button type="button" class="enc__opt" data-id="${o.id}">${esc(o.texto)}</button>`).join('')}</div>
-    <div class="enc__res">${e.opciones.map(o => `<div class="enc__row" data-id="${o.id}" data-v="${o.votos}"><span class="enc__lbl">${esc(o.texto)}</span><b class="enc__pct"></b><span class="enc__bar"><i></i></span></div>`).join('')}</div>
+  <div class="enc__txt">
+    <span class="cintillo enc__vol">${esc(e.volanta)}</span>
+    <h2 class="enc__q" id="enc-q">${esc(e.pregunta)}</h2>
+    <p class="enc__dek">${esc(e.bajada)}</p>
+    <p class="enc__note">${esc(e.pie)}</p>
   </div>
-  <div class="enc__foot">
-    <div class="enc__ctl"><button type="button" class="enc__see">Ver resultados</button></div>
-    <p class="enc__sum" aria-live="polite" tabindex="-1"><b class="enc__tot">${fmtN(tot)} votos</b><span class="enc__thx"> · Gracias por participar</span> <button type="button" class="enc__back">Volver a votar</button></p>
+  <div class="enc__box">
+    <div class="enc__stage">
+      <div class="enc__opts" role="group" aria-labelledby="enc-q">${e.opciones.map(o => `<button type="button" class="enc__opt" data-id="${o.id}">${esc(o.texto)}</button>`).join('')}</div>
+      <div class="enc__res">${e.opciones.map(o => `<div class="enc__row" data-id="${o.id}" data-v="${o.votos}"><span class="enc__lbl">${esc(o.texto)}</span><b class="enc__pct"></b><span class="enc__bar"><i></i></span></div>`).join('')}</div>
+    </div>
+    <div class="enc__foot">
+      <div class="enc__ctl"><button type="button" class="enc__see">Ver resultados</button></div>
+      <p class="enc__sum" aria-live="polite" tabindex="-1"><b class="enc__tot">${fmtN(tot)} votos</b><span class="enc__thx"> · Gracias por participar</span> <button type="button" class="enc__back">Volver a votar</button></p>
+    </div>
   </div>
-  <p class="enc__note">${esc(e.pie)}</p>
 </div>`, 'encband'); },
   'rodante-h': () => band(adZoneH(), 'rodh'),   // home=pdf: el rodante horizontal de 7 banners como bloque propio (solo desktop)
   f2d: () => band(`<div class="flow vr cols-2 f2">${f2d.map(n => card(n, { t: 'med', big: true, sizes: SZ.s6 })).join('')}</div>`, 'f2band band--alt'),   // Formato 2 con notas de Diputados

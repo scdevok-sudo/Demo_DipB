@@ -1,14 +1,29 @@
 {
-  "_nota": "ENCUESTA-NOTA DE EJEMPLO (maqueta visual, valores inventados). En el sitio real la encuesta vive dentro de una nota y el voto lo guarda el sistema; aca el voto es solo en memoria.",
+  "_nota": "ENCUESTA-NOTA DE EJEMPLO (maqueta visual, valores inventados). En el sitio real la encuesta vive dentro de una nota y el voto lo guarda el sistema; aca el voto es solo en memoria. El diseño admite 3 o 4 opciones apiladas.",
   "volanta": "Encuesta",
   "pregunta": "¿Qué tema debería ser prioridad en la Legislatura bonaerense en 2027?",
   "bajada": "Votá y mirá cómo opinan los lectores",
   "pie": "Encuesta no científica. Resultado parcial.",
   "opciones": [
-    { "id": "seguridad", "texto": "Seguridad", "votos": 412 },
-    { "id": "economia", "texto": "Economía y empleo", "votos": 318 },
-    { "id": "educacion", "texto": "Educación", "votos": 247 },
-    { "id": "salud", "texto": "Salud", "votos": 176 },
-    { "id": "obras", "texto": "Obras públicas", "votos": 95 }
+    {
+      "id": "seguridad",
+      "texto": "Seguridad",
+      "votos": 470
+    },
+    {
+      "id": "economia",
+      "texto": "Economía y empleo",
+      "votos": 380
+    },
+    {
+      "id": "educacion",
+      "texto": "Educación",
+      "votos": 248
+    },
+    {
+      "id": "salud",
+      "texto": "Salud",
+      "votos": 150
+    }
   ]
 }
