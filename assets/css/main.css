@@ -2011,3 +2011,8 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
 
 /* v2.8 · rodantes de legisladores sin el fondo gris (?legis=blanco, ahora el valor por defecto; legis=gris y legis=celeste lo devuelven). Se mantienen los filetes finos de arriba y abajo */
 html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--filete)}
+
+/* v2.8-m · notas sin foto (mobile): el titulo usa todo el ancho. Causa: text-wrap:balance heredado de h1-h4 (linea 44) reparte las lineas y deja un hueco a la derecha aunque la caja ya mide el 100%; con text-wrap:pretty se llena la linea y solo se evitan las viudas */
+@media (max-width:767px){
+  .card--txt h2,.card--txt h3,.card--txt .dek,.stext h2,.stext h3,.bn__txt h2,.recomt__a,.srow--txt h3,.sflow .card--txt h3{text-wrap:pretty}
+}
