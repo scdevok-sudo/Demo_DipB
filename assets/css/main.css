@@ -1784,3 +1784,6 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 .ul-ad .adz__dots{display:none}
 @media (min-width:1200px) and (max-height:869px){html[data-ultimas_lateral="on"] .ul-mod{position:static}}
 @media (min-width:1024px) and (max-width:1199px){.sec-tapa h2{font-size:35px}}   /* v2.8: a 1024 "obras" tambien queda en la primera linea */
+
+/* v2.8 · pagina de seccion: sin la etiqueta "Legislatura Bonaerense" en cada nota (la principal y las del listado); se oculta, no se borra */
+main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:has(.sec-hero) .sec-more .sectag{display:none}
