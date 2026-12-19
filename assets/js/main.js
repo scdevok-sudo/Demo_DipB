@@ -146,6 +146,7 @@
       ['unodos', 'Uno-dos (grande a la derecha en ambos)', [['derecha', 'Ambos con la grande a la derecha'], ['alterna', 'Alterna (como el PDF)']]],
       ['seccion', 'Etiqueta de sección', [['foto', 'Sobre la foto'], ['abajo', 'Debajo de la foto']]],
       ['etiqueta', 'Etiqueta de sección bajo el título', [['texto', 'Texto gris'], ['caja', 'Caja oscura']]],
+      ['header_web', 'Franja del logo (desktop)', [['blanco', 'Blanca, logo centrado'], ['azul', 'Celeste (anterior)']]],
       ['header', 'Barra superior y menú', [['prod', 'Oficial (celeste y azul)'], ['actual', 'Navy anterior']]],
       ['recomendadas', 'Recomendadas de la semana (desktop)', [['texto', 'Solo texto'], ['anterior', 'Con fotos (anterior)']]],
       ['rodantes', 'Rodantes de legisladores (desktop)', [['on', 'Visibles'], ['off', 'Ocultos']]],

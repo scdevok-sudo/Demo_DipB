@@ -1674,3 +1674,15 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-banner_web="abajo"][data-orden="nuevo"] .rodh{padding-bottom:8px}
   html[data-banner_web="abajo"][data-orden="nuevo"] body:has(.rodh) .rule-double--ftr{margin-top:16px}
 }
+
+/* ============ v2.8 · header web: franja del logo blanca con el logo a color centrado (?header_web=blanco|azul); solo desktop >= 768, mobile conserva el celeste ============ */
+.hdr__logo-c{display:none}
+@media (min-width:768px){
+  html[data-header_web="blanco"] .hdr__main{background:#fff;color:var(--ink)}
+  html[data-header_web="blanco"] .hdr__top{min-height:94px;padding-block:0}
+  html[data-header_web="blanco"] .hdr__logo{width:375px}
+  html[data-header_web="blanco"] .hdr.is-compact .hdr__logo{width:260px}
+  html[data-header_web="blanco"] .hdr.is-compact .hdr__top{min-height:64px}
+  html[data-header_web="blanco"] .hdr__logo img:not(.hdr__logo-c){display:none}
+  html[data-header_web="blanco"] .hdr__logo-c{display:block;width:100%;height:auto}
+}
