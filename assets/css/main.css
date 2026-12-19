@@ -1593,7 +1593,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-orden="nuevo"]:not([data-bloque_notas="off"]) .bnband{display:block}
   .bnband .tapa__two--tf{margin:0}
   .bnband .stext{margin:var(--s4) 0}
-  .bnband .stext h2{font-size:32px;line-height:1.15;max-width:34ch}
+  .bnband .stext h2{font-size:29px;line-height:1.15;max-width:none}
 }
 
 /* ============ v2.8 · videos destacados (?videos=on|off; solo desktop >= 768 y con orden=nuevo; mobile lo oculta) ============
