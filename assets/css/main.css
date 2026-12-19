@@ -1487,3 +1487,24 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 .art__body blockquote{overflow-wrap:anywhere}
 .art__body a,.art__body p{overflow-wrap:anywhere}
 .art__body table{display:block;max-width:100%;overflow-x:auto}
+
+/* ============ v2.8 · Tapa 3 (desktop >= 1024, ?tapa3=on|off; mobile y tablet siguen con la tapa actual) ============ */
+.tapa3{display:none}
+@media (min-width:1024px){
+  html[data-tapa3="on"] .tapa3{display:block}
+  html[data-tapa3="on"] .tapa--pdf{display:none}
+  .tapa3__lbl{margin:0 0 14px}
+  .tapa3__grid{display:grid;grid-template-columns:58fr 42fr;column-gap:0;align-items:start}
+  .tapa3__main{padding-right:32px;border-right:1px solid var(--filete)}
+  .tapa3__main .thumb{aspect-ratio:3/2;height:auto}
+  .tapa3__main h2{margin:0 0 16px;font:var(--titulo-peso) 40px/1.12 var(--font-title);text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tapa3__main .dek{margin-top:12px;font:400 17px/1.45 var(--font-ui);color:var(--muted);-webkit-line-clamp:3}
+  .tapa3__side{padding-left:32px}
+  .tapa3__it{display:grid;grid-template-columns:1fr 130px;column-gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--filete)}
+  .tapa3__it:first-child{padding-top:0}
+  .tapa3__it:last-child{border-bottom:0;padding-bottom:0}
+  .tapa3__it .thumb{aspect-ratio:4/3;height:auto;width:100%}
+  .tapa3__it h3{margin:0;font:var(--titulo-peso) 19px/1.22 var(--font-title);text-wrap:pretty}
+  .tapa3__it .autor{margin-top:8px}
+  .tapa3__it a:hover,.tapa3__main a:hover{color:var(--accent-text)}
+}

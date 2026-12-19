@@ -21,10 +21,10 @@ const SHOW_AUTOR = false;           // v2.5.4 (pedido de Santi): sin autores en 
 const SHOW_TAPA_RELACIONADAS = false; // desktop: false oculta las 2 notas relacionadas (con guión) bajo la bajada de la nota principal; el markup se conserva, true las vuelve a mostrar
 const HEADER_MENU_MOBILE = false;   // mobile: false = las tres barritas viven solo en el zócalo; true = también arriba a la derecha
 /* Valores por defecto de cada parámetro (se pisan con ?param=valor, que se recuerda en la sesión). Ver README. */
-const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto' };
+const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on' };
 const OPTIONS = {
   seccion: ['foto', 'abajo'], super: ['off', '1', '2'], texto3: ['off', '1'], grilla4: ['off', '1'], franja: ['off', '1'], autores: ['off', '1'], unodos: ['derecha', 'alterna'], tapa: ['texto-izq', 'foto-izq'], vermas: ['flecha', 'boton'], bajada: ['auto', 'on', 'off'],
-  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'],
+  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'],
 };
 
 /* Alias de valores viejos de parámetros (los links ya compartidos siguen funcionando) */
@@ -98,7 +98,7 @@ const take = (pool, k, pred = () => true) => {
   return r;
 };
 const SECCIONES = ['Congreso', 'Nación', 'Provincia', 'Municipios'];
-let hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
+let tapa3x, hero, tapa2, tapa, mods, superNotes, superTexto, flow, f1a, f1b, f2n, textoN;
 let recom, unodosA, unodosB, f2d, f2s, grid3, text3, grid4;   // solo home=pdf
 let curPage = 'pdf';
 /* Reparto de notas del home. Se llama una vez por cada versión del inicio (index.html = home=pdf, index-anterior.html = home=anterior): cada una arranca con las notas libres. */
@@ -129,6 +129,8 @@ if (kind === 'pdf') {
   textoN = mk(6);   // ritmo=c: bloque de solo texto (cintillo y título, sin foto)
 }
 superTexto = use(pub.find(n => n.super === 'texto' && !used.has(n.id)) || pub.find(n => !used.has(n.id)));
+/* v2.8 tapa3 (solo desktop): la 3.ª lateral es una nota sobrante, tomada AL FINAL para no mover el reparto del resto (mobile no cambia); las otras 4 son la hero y las 2 chicas de la tapa, que ya no estan en la grilla */
+tapa3x = kind === 'pdf' ? use(pub.find(n => !used.has(n.id) && hasImg(n))) : null;
 };
 const ticker = pub.slice(0, 5);
 const legPool = pub.filter(isLeg);
@@ -343,8 +345,14 @@ const mobilePosOf = (FL, FM) => { const seen = {}; return FL.map(k => { const nt
 const F1_POOL = () => [f1a, f1b];
 let f1i = 0;
 const unoDos = ([g, c1, c2], espejo) => band(`<div class="ud ${espejo ? 'ud--espejo' : 'ud--a'}"><div class="ud__big">${card(g, { t: 'med', h: 2, big: true, sizes: SZ.s6, by: 'caps', cls: 'card--udbig' })}</div><div class="ud__side">${[c1, c2].map(n => card(n, { t: 'med', sizes: SZ.s3, by: 'caps', cls: 'card--ud' })).join('')}</div></div>`, 'udband');
+/* v2.8 Tapa 3 (solo desktop >= 1024, ?tapa3=on): rotulo, nota principal 58 % (foto, titulo, bajada) y 3 laterales 42 % (titulo + miniatura 4:3). El HTML de la tapa actual sigue en la pagina (es lo que ve mobile y lo que vuelve con tapa3=off). Sin video ni autor: no hay dato (SHOW_AUTOR apagado). */
+const tapa3Html = () => {
+  const t3 = n => { const c = cintillos[n.id]; return `<h3><a href="${noteHref(n)}">${c ? `<b class="t3k">${esc(c)}.</b> ` : ''}${esc(n.titulo)}</a></h3>`; };
+  const side = [tapa2[0], tapa2[1], tapa3x].filter(Boolean).map(n => `<article class="card tapa3__it"><div class="tapa3__txt">${t3(n)}${SHOW_AUTOR ? `<span class="autor autor--por">Por ${esc(n.autor)}</span>` : ''}</div>${thumb(n, { sizes: '160px' })}</article>`).join('');
+  return `<!--t3--><div class="tapa3"><p class="tapa3__lbl"><span class="sectag">Actualidad</span></p><div class="tapa3__grid"><article class="card tapa3__main"><h2><a href="${noteHref(hero)}">${esc(hero.titulo)}</a></h2>${fig(hero, { sizes: SZ.s6, big: true, noTag: true })}<p class="dek">${esc(hero.extracto)}</p></article><div class="tapa3__side">${side}</div></div></div><!--/t3-->`;
+};
 const BLOCKS = {
-  tapa: () => band(`<div class="tapa${curPage === 'pdf' ? ' tapa--pdf' : ''}">
+  tapa: () => band(`${curPage === 'pdf' ? tapa3Html() : ''}<div class="tapa${curPage === 'pdf' ? ' tapa--pdf' : ''}">
   <article class="card card--lead tapa__lead">
     ${fig(hero, { sizes: SZ.lead, big: true, eager: true, alt: hero.titulo })}
     <div class="card__txt">${kick(hero)}<h2><a href="${noteHref(hero)}">${esc(hero.titulo)}</a></h2><p class="dek">${esc(hero.extracto)}</p>${vermas(hero)}<div class="meta">${rel(hero)}</div></div>
@@ -412,7 +420,9 @@ const renderHome = (file, FL, FM, page, FJ) => {
     const donde = new Map();
     const scan = (html, nombre) => { for (const m of html.matchAll(/<h[23]><a href="nota-(\d+)\.html"|class="super__in" href="nota-(\d+)\.html"/g)) { const id = m[1] || m[2]; (donde.get(id) || donde.set(id, []).get(id)).push(nombre); } };
     superHtml.forEach((h, i) => scan(h, 'super=' + (i + 1)));
-    blocksHtml.forEach((h, i) => scan(h, FL[i] + ' (posicion ' + (i + 1) + ')'));
+    /* v2.8: la Tapa 3 (desktop) y la tapa actual (mobile) comparten notas a proposito; se revisan por separado: la tapa actual cuenta normal y de la Tapa 3 solo cuenta lo que NO esta en la tapa actual (la lateral extra), asi que sigue sin poder repetirse con el resto del home */
+    const T3 = /<!--t3-->[\s\S]*?<!--\/t3-->/g;
+    blocksHtml.forEach((h, i) => { scan(h.replace(T3, ''), FL[i] + ' (posicion ' + (i + 1) + ')'); for (const t of h.match(T3) || []) for (const m of t.matchAll(/<h[23]><a href="nota-(\d+)\.html"/g)) if (![hero.id, ...tapa2.map(x => x.id)].includes(+m[1])) (donde.get(m[1]) || donde.set(m[1], []).get(m[1])).push('tapa 3 (posicion ' + (i + 1) + ')'); });
     const rep = [...donde].filter(([, v]) => v.length > 1);
     if (rep.length) throw new Error('index.html: ' + rep.length + ' nota(s) repetida(s):\n' + rep.map(([id, v]) => '  - nota ' + id + ' (' + (all.get(+id)?.titulo || '?') + ') en: ' + v.join(' | ')).join('\n'));
   }
