@@ -560,7 +560,7 @@ ${header('seccion.html')}
     ${ruleDouble('art__rule')}
    </header>
    ${artFigure(n)}
-   <div class="art__meta">${SHOW_FECHA_EN_NOTA ? `<time datetime="${n.fecha.slice(0, 10)}">${fechaLarga(n)}</time>` : ''}<span>${mins} min de lectura</span>
+   <div class="art__meta">${SHOW_FECHA_EN_NOTA ? `<time datetime="${n.fecha.slice(0, 10)}">${fechaLarga(n)}</time>` : ''}<span class="art__read">${mins} min de lectura</span>
     <div class="mini-share"><a class="ibtn-sq ibtn-sq--wa" href="https://wa.me/?text=${shareText(n)}" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">${I.wa}</a><button class="ibtn-sq js-copy" type="button" data-url="${esc(n.url)}" aria-label="Copiar link">${I.link}</button></div></div>
    <div class="art__body">${bodyOf(n)}</div>
    ${shareBtns(n)}

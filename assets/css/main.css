@@ -1787,3 +1787,6 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 
 /* v2.8 · pagina de seccion: sin la etiqueta "Legislatura Bonaerense" en cada nota (la principal y las del listado); se oculta, no se borra */
 main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:has(.sec-hero) .sec-more .sectag{display:none}
+
+/* v2.8 · notas: sin el estimativo "N min de lectura" (se oculta, no se borra) */
+.art__read{display:none}
