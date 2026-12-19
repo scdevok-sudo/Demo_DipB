@@ -2073,3 +2073,11 @@ html[data-fondos="blanco"] .ftr .ftr__redes a:hover,html[data-fondos="blanco"] .
   .legm2band{padding-block:var(--s3) 0}
   .legm4band{padding-block:0 var(--s3)}
 }
+
+/* v2.8-m · ocultas en mobile las 2 notas extra de las 4 en fila ("Cristina Kirchner cruzo a Kicillof..." y "Escrutinio definitivo...") con ?notas_ocultas_m=on (default); con off vuelven. No se borran de los datos */
+@media (max-width:767px){html[data-notas_ocultas_m="on"] .legm4 .card--nohm{display:none}}
+@media (max-width:767px){
+  html[data-orden="nuevo"][data-bloque_leg_m="on"] .legm4band{padding-bottom:0}
+  html[data-orden="nuevo"][data-bloque_leg_m="on"] .legm4band+.udband:has(.ud--espejo),html[data-orden="nuevo"][data-bloque_leg_m="on"] .udband:has(.ud--espejo){padding-top:0}
+  html[data-orden="nuevo"][data-bloque_leg_m="on"] .udband:has(.ud--espejo) .ud__side .card--ud:first-child{border-top:1px solid var(--rule-hair);padding-top:20px}
+}
