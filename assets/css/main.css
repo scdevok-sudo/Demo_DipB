@@ -2171,3 +2171,21 @@ html:not([data-etiqueta="caja"]) .aside .sectag--t,
 @media (max-width:767px){
   html[data-orden="anterior"] .legband~.legband{border-top:0}
 }
+
+/* v2.8 · lineas divisoras al ancho del contenido. Antes el filete era el borde de la banda (todo el ancho de la pantalla); ahora el borde se vuelve transparente (misma altura, mismo aire) y la linea se pinta con un degradado centrado del ancho del contenedor (--cw = --wrap menos los dos margenes --gut, o el ancho de la pantalla menos los margenes). */
+:root{--cw:min(calc(100% - 2 * var(--gut)),calc(var(--wrap) - 2 * var(--gut)));--ln:linear-gradient(var(--filete),var(--filete))}
+html[data-home] :is(.legband,.udband,.band--tapa-pdf,.g3band,.recomband,.f2band,.stripband){background-origin:border-box;background-repeat:no-repeat}
+html[data-legis="blanco"] .legband{border-block-color:transparent;background-image:var(--ln),var(--ln);background-size:var(--cw) 1px,var(--cw) 1px;background-position:50% 0,50% 100%}
+html[data-home_m="juan"] .stripband{border-bottom-color:transparent;background-image:var(--ln);background-size:var(--cw) 1px;background-position:50% 100%}
+@media (min-width:1024px){
+  .band--tapa-pdf{border-bottom-color:transparent;background-image:var(--ln);background-size:var(--cw) 1px;background-position:50% 100%}
+  .udband{border-bottom-color:transparent;background-image:var(--ln);background-size:var(--cw) 1px;background-position:50% 100%}
+  html[data-orden="nuevo"]:not([data-encuesta="off"]) .udband:has(.ud--espejo){background-image:none}
+  html[data-home="pdf"] .g3band,html[data-home="pdf"] .recomband,html[data-home="pdf"] .f2band{border-top-color:transparent;background-image:var(--ln);background-size:var(--cw) 1px;background-position:50% 0}
+  html[data-home="pdf"] .recomband{background-image:linear-gradient(#b3b3b3,#b3b3b3);background-size:var(--cw) 2px}
+  html[data-legis="blanco"][data-orden="nuevo"] .legband,html[data-orden="anterior"] .legband{background-image:var(--ln);background-size:var(--cw) 1px;background-position:50% 100%}
+  html[data-orden="anterior"] .g3band{background-image:none}
+}
+@media (max-width:767px){
+  html[data-orden="anterior"] .legband~.legband{background-image:var(--ln);background-size:var(--cw) 1px;background-position:50% 100%}
+}
