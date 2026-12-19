@@ -286,7 +286,9 @@ const header = (active, dockActive = active) => `<header class="hdr">
     <div class="topstrip__links"><button class="topstrip__btn js-search" type="button" aria-expanded="false">${I.search}Buscar</button></div>
   </div></div>
   <div class="hdr__main"><div class="wrap hdr__top">
+    <time class="hdr__date" data-hoy>${hoyStr}</time>
     <a class="hdr__logo" href="index.html" aria-label="Diputados Bonaerenses, inicio">${LOGO}<img class="hdr__logo-c" src="assets/img/logo-claro.png" alt="" width="781" height="100"></a>
+    <button class="topstrip__btn js-search hdr__buscar" type="button" aria-expanded="false">${I.search}Buscar</button>
     <div class="hdr__tools">
       <button class="ibtn js-search hide-d" type="button" aria-label="Buscar" aria-expanded="false">${I.search}</button>
       <button class="ibtn burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">${I.burger}</button>

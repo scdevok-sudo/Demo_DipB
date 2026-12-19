@@ -1686,3 +1686,15 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   html[data-header_web="blanco"] .hdr__logo img:not(.hdr__logo-c){display:none}
   html[data-header_web="blanco"] .hdr__logo-c{display:block;width:100%;height:auto}
 }
+
+/* v2.8 · header blanco (desktop >= 1024): la fecha y Buscar pasan a la misma fila del logo (fecha a la izquierda, logo al centro, Buscar a la derecha) y se quita la barra superior separada; con header_web=azul todo queda como antes */
+.hdr__date,.hdr__buscar{display:none}
+@media (min-width:1024px){
+  html[data-header_web="blanco"] .hdr{top:0}
+  html[data-header_web="blanco"] .topstrip{display:none}
+  html[data-header_web="blanco"] .hdr__top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+  html[data-header_web="blanco"] .hdr__date{display:block;justify-self:start;font:600 13px/1.25 var(--font-ui);color:var(--ink-2)}
+  html[data-header_web="blanco"] .hdr__logo{justify-self:center}
+  html[data-header_web="blanco"] .hdr__buscar{display:inline-flex;justify-self:end;color:var(--ink-2);font:500 13px var(--font-ui)}
+  html[data-header_web="blanco"] .hdr__buscar:hover{color:var(--accent-text)}
+}
