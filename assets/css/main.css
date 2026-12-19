@@ -1790,3 +1790,6 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 
 /* v2.8 · notas: sin el estimativo "N min de lectura" (se oculta, no se borra) */
 .art__read{display:none}
+
+/* v2.8 · notas: la bajada y los subtitulos del cuerpo usan todo el ancho de la columna (sin text-wrap:pretty, que acortaba las lineas para evitar palabras sueltas) */
+.art__lead,.art__body h2,.art__body h3{text-wrap:wrap;max-width:none}
