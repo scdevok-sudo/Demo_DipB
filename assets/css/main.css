@@ -1799,3 +1799,6 @@ main:has(.sec-hero) .sec-tapa .sectag,main:has(.sec-hero) .sflow .sectag,main:ha
 
 /* v2.8 · notas: los subtitulos del cuerpo (y la bajada) no se cortan con guion; si la palabra no entra pasa al renglon siguiente */
 .art__body h2,.art__body h3,.art__lead{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
+
+/* v2.8 · footer desktop: sin la linea debajo de la fila de redes (se oculta el borde, no se borra el bloque legal) */
+@media (min-width:768px){html .ftr__legal.ftr__legal{border-top:0}}
