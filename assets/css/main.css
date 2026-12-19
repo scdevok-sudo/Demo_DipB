@@ -1867,3 +1867,6 @@ main:has(.prof__facts) .crumbs{display:none}
 
 /* v2.8 · perfil de legislador: sin la linea que separa la cabecera de la biografia / notas vinculadas (se oculta, no se borra) */
 .prof-main>.rule-double,.prof-main>.rule-double--wrap{display:none}
+
+/* v2.8 · perfil de legislador: dos puntos despues de cada etiqueta de los datos (Bloque:, Mandato:, Seccion electoral:, Ciudad:) */
+.prof__facts b::after{content:":"}
