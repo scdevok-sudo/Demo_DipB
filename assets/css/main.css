@@ -2106,3 +2106,13 @@ html[data-fondos="blanco"] .ftr .ftr__redes a:hover,html[data-fondos="blanco"] .
 main:has(#legs) .sec-layout{grid-template-columns:minmax(0,1fr)!important}
 /* v2.8 · con ultimas_lateral=off tampoco se muestra la lista "Ultimas noticias" de la columna original de las notas (se oculta la lista, queda solo su publicidad; no se borra) */
 html[data-ultimas_lateral="off"] .aside section[aria-labelledby="t-lee-a"]{display:none}
+
+/* ============ v2.8 · publicidad dentro del listado de la seccion (?pub_cada=5|10|15|off, default 15): rotulo "Publicidad", linea fina arriba (la de abajo es la de la nota siguiente) y ~24 px de aire; web = tira horizontal, mobile = cuadrado ============ */
+.srow-ad.pub{border-top:1px solid var(--rule-hair);padding:24px 0;margin:0;text-align:center}
+.srow-ad.pub+.srow{border-top:1px solid var(--rule-hair)}
+.pub__lbl{margin:0 0 12px;font:500 11px/1.2 var(--font-ui);letter-spacing:.04em;color:var(--muted)}
+.pub .adz{margin:0;padding:0}
+.pub__m{display:block}.pub__d{display:none}
+@media (min-width:768px){.pub__m{display:none}.pub__d{display:block}}
+html[data-pub_cada="off"] .srow-ad.pub,html[data-pub_cada="10"] .srow-ad.pub:not(.pa10),html[data-pub_cada="15"] .srow-ad.pub:not(.pa15){display:none}
+html:not([data-pub_cada]) .srow-ad.pub:not(.pa15){display:none}

@@ -163,6 +163,7 @@
       ['nota_texto', 'Nota de solo texto 2+1+2 (mobile)', [['editorial', 'Editorial (izquierda, con bajada)'], ['centrada', 'Centrada (anterior)']]],
       ['notas_ocultas_m', '2 notas ocultas del bloque Legislatura (mobile)', [['on', 'Ocultas'], ['off', 'Visibles']]],
       ['bloque_leg_m', 'Bloque Legislatura: rodantes + notas (mobile)', [['on', 'Sí'], ['off', 'No (anterior)']]],
+      ['pub_cada', 'Publicidad en listados de seccion', [['15', 'Cada 15 notas'], ['10', 'Cada 10'], ['5', 'Cada 5'], ['off', 'Sin publicidad']]],
       ['notas_post_video', '2 notas grandes debajo de videos (mobile)', [['on', 'Sí'], ['off', 'No (en la grilla)']]],
       ['m1_principal', 'Módulo 1: nota principal (mobile)', [['off', 'Oculta'], ['on', 'Visible']]],
       ['secciones', 'Columnas por sección (desktop)', [['3', '3: Legislatura, Provincia, Municipios'], ['4', '4: Congreso, Nación, Provincia, Municipios']]],
