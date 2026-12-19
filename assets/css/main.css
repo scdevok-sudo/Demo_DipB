@@ -1544,7 +1544,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 @media (min-width:768px){
   html[data-orden="nuevo"]:not([data-encuesta="off"]) .encband{display:block}
   .enc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;align-items:stretch;border-top:2px solid var(--brand-blue);padding-top:16px}
-  .enc__txt{display:flex;flex-direction:column;min-width:0}
+  .enc__txt{display:flex;flex-direction:column;justify-content:center;text-align:center;min-width:0}
   .enc__box{min-width:0}
   .enc__vol{margin:0 0 6px}
   .enc__q{margin:0;font:var(--titulo-peso) 28px/1.18 var(--font-title);text-wrap:pretty}
@@ -1574,9 +1574,9 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
   .enc__back{margin-left:12px}
   .enc.is-voted .enc__thx{display:inline}
   .enc.is-voted .enc__back{display:none}
-  .enc__note{margin:auto 0 0;padding-top:16px;font:400 13px/1.4 var(--font-ui);color:var(--muted)}
+  .enc__note{margin:0;padding-top:16px;font:400 13px/1.4 var(--font-ui);color:var(--muted)}
   .enc.is-results .enc__opts,.enc.is-results .enc__ctl{visibility:hidden}
   .enc.is-results .enc__res,.enc.is-results .enc__sum{visibility:visible}
 }
-@media (min-width:768px) and (max-width:899px){.enc{grid-template-columns:minmax(0,1fr)}.enc__txt{margin-bottom:16px}.enc__note{margin:12px 0 0;padding-top:0}}
+@media (min-width:768px) and (max-width:899px){.enc{grid-template-columns:minmax(0,1fr)}.enc__txt{margin-bottom:16px}.enc__note{margin:0;padding-top:12px}}
 @media (prefers-reduced-motion:reduce){.enc__bar i,.enc__opt{transition:none}}
