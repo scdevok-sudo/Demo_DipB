@@ -2101,3 +2101,8 @@ html[data-fondos="blanco"] .ftr .ftr__redes a:hover,html[data-fondos="blanco"] .
   html[data-tapa3="on"] .sec-tapa .cap__txt{display:none}
   html[data-tapa3="on"] .sec-tapa .cap__credit{font:400 12px var(--font-ui);letter-spacing:0;text-transform:none;color:var(--muted)}
 }
+
+/* v2.8 · sin la columna "Ultimas noticias + publicidad" (ultimas_lateral=off, ahora por defecto): Diputados y Senadores no llevan banner lateral, asi que el listado usa todo el ancho (antes lo hacia la regla de ultimas_lateral=on) */
+main:has(#legs) .sec-layout{grid-template-columns:minmax(0,1fr)!important}
+/* v2.8 · con ultimas_lateral=off tampoco se muestra la lista "Ultimas noticias" de la columna original de las notas (se oculta la lista, queda solo su publicidad; no se borra) */
+html[data-ultimas_lateral="off"] .aside section[aria-labelledby="t-lee-a"]{display:none}
