@@ -21,10 +21,10 @@ const SHOW_AUTOR = false;           // v2.5.4 (pedido de Santi): sin autores en 
 const SHOW_TAPA_RELACIONADAS = false; // desktop: false oculta las 2 notas relacionadas (con guión) bajo la bajada de la nota principal; el markup se conserva, true las vuelve a mostrar
 const HEADER_MENU_MOBILE = false;   // mobile: false = las tres barritas viven solo en el zócalo; true = también arriba a la derecha
 /* Valores por defecto de cada parámetro (se pisan con ?param=valor, que se recuerda en la sesión). Ver README. */
-const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on', orden: 'nuevo' };
+const DEFAULTS = { seccion: 'foto', super: 'off', texto3: 'off', grilla4: 'off', autores: SHOW_AUTOR ? '1' : 'off', franja: 'off', unodos: 'alterna', tapa: 'texto-izq', vermas: 'flecha', bajada: 'auto', ad: 'on', fondos: 'blanco', lineas: 'simple', grilla3: 'plana', fotos: 'ejemplo', font: 'actual', hora: 'off', diario: 'on', credito: 'on', tiempo: 'off', peso: '700', tapa2: 'fila', ritmo: 'actual', etiqueta: 'texto', header: 'prod', home: 'pdf', lupa: 'blanca', legis: 'gris', home_m: 'juan', banner_m: 'chico', etiquetas: 'ocultas', zocalo_m: 'corto', tapa3: 'on', orden: 'nuevo', encuesta: 'on' };
 const OPTIONS = {
   seccion: ['foto', 'abajo'], super: ['off', '1', '2'], texto3: ['off', '1'], grilla4: ['off', '1'], franja: ['off', '1'], autores: ['off', '1'], unodos: ['derecha', 'alterna'], tapa: ['texto-izq', 'foto-izq'], vermas: ['flecha', 'boton'], bajada: ['auto', 'on', 'off'],
-  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'], orden: ['nuevo', 'anterior'],
+  ad: ['on', 'off'], fondos: ['blanco', 'color'], lineas: ['simple', 'doble'], grilla3: ['plana', 'tarjeta'], fotos: ['ejemplo', 'iniciales'], font: ['actual', 'merriweather', 'literata'], hora: ['on', 'off'], diario: ['on', 'off'], credito: ['on', 'off'], tiempo: ['off', 'on'], peso: ['600', '700', '800', '900'], tapa2: ['fila', 'chica', 'texto'], ritmo: ['actual', 'b', 'c'], etiqueta: ['texto', 'caja'], header: ['prod', 'actual'], home: ['pdf', 'anterior'], lupa: ['blanca', 'oscura'], legis: ['gris', 'celeste'], home_m: ['juan', 'anterior'], banner_m: ['chico', 'grande'], etiquetas: ['ocultas', 'visibles'], zocalo_m: ['corto', 'largo'], tapa3: ['on', 'off'], orden: ['nuevo', 'anterior'], encuesta: ['on', 'off'],
 };
 
 /* Alias de valores viejos de parámetros (los links ya compartidos siguen funcionando) */
@@ -42,6 +42,7 @@ const cuerpo = J('data/nota-412179-cuerpo.json');
 const dims = J('data/dims.json');
 const cintillos = J('data/cintillos.json');   // id → cintillo (texto libre). En producción: campo editable en el editor de notas de WordPress
 const autores = J('data/autores.json');            // id → autor de FANTASIA (tools/gen-autores.mjs). En producción: autor de WordPress o campo propio (Hito 2)
+const encuestaNota = J('data/encuesta-nota.json');   // v2.8: encuesta presentada como nota (maqueta visual, valores inventados)
 const recomendadas = J('data/recomendadas.json'); // las 3 recomendadas de la semana (ids fijos, editables a mano)
 const sesiones = J('data/sesiones.json');         // contador de sesiones: DATOS DE EJEMPLO (diseño a definir)
 const encuesta = J('data/encuesta.json');         // encuesta: DATOS DE EJEMPLO (diseño a definir)
@@ -337,11 +338,11 @@ const FLOW_ANTERIOR = ['tapa', 'legis-diputados', 'f1', 'textos', 'f1', 'trio', 
 /* Orden propio para mobile (< 768 px): los dos módulos de legisladores van consecutivos. El FLOW de desktop no se toca: cada bloque lleva su posición mobile en --o y el CSS lo reordena solo en pantallas chicas. */
 const FLOW_MOBILE_ANTERIOR = ['tapa', 'legis-diputados', 'legis-senadores', 'f1', 'textos', 'f1', 'trio', 'linea', 'f2', 'linea', 'secciones', 'anunciantes', 'banner'];   // toda la publicidad al final, después de la franja de secciones
 /* home=pdf (default): el diseño de Juan (PDF "DISEÑO DB"). Se arma por etapas; por ahora igual al anterior. */
-const FLOW_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'uno-dos-espejo', 'legis-senadores', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];   // v2.6 (Juan 9 y orden por tamano): las dos barras de legisladores seguidas (Senadores ocupa el lugar del banner y el rodante pasa abajo), de mas notas por fila a menos: tapa, uno-dos, grilla de 3, recomendadas, Formato 2 (Diputados), rodante de cuadrados, Formato 2 (Senado), franja final   // v2.5.2: el rodante de cuadrados ('anunciantes') va antes de la franja de secciones, despues de la grilla3 (mobile no cambia: FLOW_MOBILE_PDF)   // se completa por etapas: franja, recomendadas y grilla3
+const FLOW_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'uno-dos-espejo', 'legis-senadores', 'encuesta', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];   // v2.6 (Juan 9 y orden por tamano): las dos barras de legisladores seguidas (Senadores ocupa el lugar del banner y el rodante pasa abajo), de mas notas por fila a menos: tapa, uno-dos, grilla de 3, recomendadas, Formato 2 (Diputados), rodante de cuadrados, Formato 2 (Senado), franja final   // v2.5.2: el rodante de cuadrados ('anunciantes') va antes de la franja de secciones, despues de la grilla3 (mobile no cambia: FLOW_MOBILE_PDF)   // se completa por etapas: franja, recomendadas y grilla3
 /* v2.7 (home_m=juan): orden mobile de Juan: tapa, chicas, legisladores, 2 chicas, 4 grandes (f2d), recomendadas, vuelta a chicas (grilla3 y f2s) y secciones; el CSS lo aplica con --oj solo en mobile y con home_m=juan */
 const FLOW_MOBILE_JUAN = ['tapa', 'uno-dos', 'legis-diputados', 'legis-senadores', 'uno-dos-espejo', 'f2d', 'recomendadas', 'grilla3', 'f2s', 'texto3', 'grilla4', 'linea', 'secciones', 'anunciantes', 'banner'];
-/* v2.8 (orden=nuevo, desktop): tapa 3, rodante de Diputados, uno-dos (Camporistas / Proyecto de ley / Fuerza Patria), rodante de Senadores, encuesta y el resto en su orden relativo de siempre. El DOM conserva FLOW_PDF (asi mobile y orden=anterior no cambian); este orden lo aplica el CSS con `order:var(--on)` solo en desktop. */
-const FLOW_PDF_NUEVO = ['tapa', 'legis-diputados', 'uno-dos', 'legis-senadores', 'uno-dos-espejo', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];
+/* v2.8 (orden=nuevo, desktop): tapa 3, rodante de Diputados, uno-dos (Camporistas / Proyecto de ley / Fuerza Patria), rodante de Senadores, uno-dos espejo (Obra pendiente / Nanni), encuesta y el resto en su orden relativo de siempre. El DOM conserva FLOW_PDF (asi mobile y orden=anterior no cambian); este orden lo aplica el CSS con `order:var(--on)` solo en desktop. */
+const FLOW_PDF_NUEVO = ['tapa', 'legis-diputados', 'uno-dos', 'legis-senadores', 'uno-dos-espejo', 'encuesta', 'rodante-h', 'grilla3', 'recomendadas', 'texto3', 'grilla4', 'f2d', 'anunciantes', 'f2s', 'linea', 'secciones', 'banner'];
 const FLOW_MOBILE_PDF = ['tapa', 'uno-dos', 'legis-diputados', 'legis-senadores', 'uno-dos-espejo', 'f2d', 'f2s', 'recomendadas', 'grilla3', 'texto3', 'grilla4', 'linea', 'secciones', 'anunciantes', 'banner'];   // 'rodante-h' es solo desktop
 const mobilePosOf = (FL, FM) => { const seen = {}; return FL.map(k => { const nth = seen[k] = (seen[k] ?? -1) + 1; let c = -1; return FM.findIndex(m => m === k && ++c === nth) + 1; }); };
 const F1_POOL = () => [f1a, f1b];
@@ -377,6 +378,22 @@ const BLOCKS = {
   /* uno-dos (pág. 2 del PDF): una nota grande (foto 2:1, cintillo, título, autor) y dos chicas apiladas con foto cuadrada a la derecha; el espejo invierte las columnas (y la foto de las chicas pasa a la izquierda) */
   'uno-dos': () => unoDos(unodosA, false),
   'uno-dos-espejo': () => unoDos(unodosB, true),
+  /* v2.8: encuesta presentada como nota (volanta, pregunta, bajada, opciones, pie). Solo desktop y solo con orden=nuevo (el CSS la oculta en mobile y con orden=anterior / encuesta=off). El voto es simulado en assets/js/main.js (sin backend). */
+  encuesta: () => { const e = encuestaNota, tot = e.opciones.reduce((a, o) => a + o.votos, 0);
+    return band(`<div class="enc" data-enc aria-labelledby="enc-q">
+  <span class="cintillo enc__vol">${esc(e.volanta)}</span>
+  <h2 class="enc__q" id="enc-q">${esc(e.pregunta)}</h2>
+  <p class="enc__dek">${esc(e.bajada)}</p>
+  <div class="enc__stage">
+    <div class="enc__opts" role="group" aria-labelledby="enc-q">${e.opciones.map(o => `<button type="button" class="enc__opt" data-id="${o.id}">${esc(o.texto)}</button>`).join('')}</div>
+    <div class="enc__res">${e.opciones.map(o => `<div class="enc__row" data-id="${o.id}" data-v="${o.votos}"><span class="enc__lbl">${esc(o.texto)}</span><b class="enc__pct"></b><span class="enc__bar"><i></i></span></div>`).join('')}</div>
+  </div>
+  <div class="enc__foot">
+    <div class="enc__ctl"><button type="button" class="enc__see">Ver resultados</button></div>
+    <p class="enc__sum" aria-live="polite" tabindex="-1"><b class="enc__tot">${fmtN(tot)} votos</b><span class="enc__thx"> · Gracias por participar</span> <button type="button" class="enc__back">Volver a votar</button></p>
+  </div>
+  <p class="enc__note">${esc(e.pie)}</p>
+</div>`, 'encband'); },
   'rodante-h': () => band(adZoneH(), 'rodh'),   // home=pdf: el rodante horizontal de 7 banners como bloque propio (solo desktop)
   f2d: () => band(`<div class="flow vr cols-2 f2">${f2d.map(n => card(n, { t: 'med', big: true, sizes: SZ.s6 })).join('')}</div>`, 'f2band band--alt'),   // Formato 2 con notas de Diputados
   f2s: () => band(`<div class="flow vr cols-2 f2">${f2s.map(n => card(n, { t: 'med', big: true, sizes: SZ.s6 })).join('')}</div>`, 'f2band band--alt'),   // Formato 2 con notas del Senado

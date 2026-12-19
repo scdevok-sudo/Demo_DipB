@@ -147,6 +147,7 @@
       ['seccion', 'Etiqueta de sección', [['foto', 'Sobre la foto'], ['abajo', 'Debajo de la foto']]],
       ['etiqueta', 'Etiqueta de sección bajo el título', [['texto', 'Texto gris'], ['caja', 'Caja oscura']]],
       ['header', 'Barra superior y menú', [['prod', 'Oficial (celeste y azul)'], ['actual', 'Navy anterior']]],
+      ['encuesta', 'Encuesta (desktop)', [['on', 'Sí'], ['off', 'No']]],
       ['orden', 'Orden de módulos (desktop)', [['nuevo', 'Nuevo (Diputados, uno-dos, Senadores)'], ['anterior', 'Anterior']]],
       ['tapa3', 'Tapa 3 (desktop)', [['on', 'Tapa 3 (nota + 3 laterales)'], ['off', 'Tapa actual']]],
       ['tapa2', 'Tapa: notas 2 y 3', [['fila', 'En fila (foto 16:9)'], ['chica', 'Chicas con foto al costado'], ['texto', 'Solo texto (desktop)']]],
@@ -210,6 +211,24 @@
     opts.addEventListener('click', e => {
       const b = e.target.closest('.fr__opt'); if (b) { sel = b.dataset.id; $$('.fr__opt', opts).forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false')); vote.disabled = false; return; }
       if (e.target.closest('.fr__vote') && sel) show(sel);
+    });
+  });
+  /* Encuesta-nota del home (v2.8, orden=nuevo, solo desktop): voto simulado en memoria, una vez por carga de pagina; "Ver resultados" muestra las barras sin votar */
+  $$('[data-enc]').forEach(el => {
+    const rows = $$('.enc__row', el), opts = $$('.enc__opt', el), sum = $('.enc__sum', el), fmt = n => n.toLocaleString('es-AR'); let voted = false;
+    const show = id => {
+      const vals = rows.map(r => +r.dataset.v + (r.dataset.id === id ? 1 : 0)), tot = vals.reduce((a, b) => a + b, 0);
+      rows.forEach((r, i) => { const pct = Math.round(vals[i] * 100 / tot); $('.enc__bar i', r).style.width = pct + '%'; $('.enc__pct', r).textContent = pct + ' %'; r.classList.toggle('is-mine', r.dataset.id === id); });
+      $('.enc__tot', el).textContent = fmt(tot) + ' votos';
+      el.classList.toggle('is-voted', !!id); el.classList.add('is-results');
+      opts.forEach(b => { b.disabled = voted; });
+      sum.focus({ preventScroll: true });
+    };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('.enc__opt, .enc__see, .enc__back'); if (!b) return;
+      if (b.classList.contains('enc__opt')) { if (voted) return; voted = true; show(b.dataset.id); }
+      else if (b.classList.contains('enc__see')) show(null);
+      else { el.classList.remove('is-results'); b.blur(); const f = $('.enc__opt', el); if (f) f.focus({ preventScroll: true }); }
     });
   });
   /* Carrusel de la superdestacada 1 (super=1): flechas, puntos y teclado; sin autoplay */
