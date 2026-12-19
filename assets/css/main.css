@@ -2153,3 +2153,8 @@ html:not([data-etiqueta="caja"]) .aside .sectag--t,
 .dock__b{font-size:12px}
 .lcar__item small{font-size:12px}
 .cap__credit{font-size:12px}
+
+/* v2.8-qa · foto dentro del cuerpo de la nota (desktop): conservaba el margen negativo del "a borde completo" de mobile (linea 454, que pisaba a la 445) y sobresalia 16 px a cada lado de la columna de texto */
+@media (min-width:1024px){
+  .art__body figure{margin-inline:0}
+}
