@@ -2049,3 +2049,11 @@ html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--
 /* v2.8 · linea gris fina separadora despues del modulo de videos (web y mobile) */
 .vid{padding-bottom:24px;border-bottom:1px solid var(--rule-hair)}
 @media (max-width:767px){.vpost{margin-top:24px}}
+
+/* v2.8-m · pie mobile: solo el logo de Diputados Bonaerenses (a color) en lugar del texto "Foro de Medios..." (se oculta, no se borra); solo con el pie corto de mobile */
+.ftr__logo-m{display:none}
+@media (max-width:767px){
+  html[data-zocalo_m="corto"] .ftr__short .ftr__foro{display:none}
+  html[data-zocalo_m="corto"] .ftr__short .ftr__logo-m{display:block;width:170px;flex:0 0 auto;line-height:0}
+  .ftr__logo-m img{width:100%;height:auto}
+}
