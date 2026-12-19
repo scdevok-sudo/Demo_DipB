@@ -1975,3 +1975,15 @@ main:has(#legs) .ad-end,main:has(#legs) .sec-side{display:none!important}
 @media (max-width:767px){html[data-orden="nuevo"] main.home .fig>.sectag{display:none}}
 /* v2.8-m · videos: la paginacion de puntos va debajo del titulo */
 @media (max-width:767px){.vid__head{flex-direction:column;align-items:flex-start;gap:10px}}
+
+/* ============ v2.8-m · etapa 3: notas y secciones en mobile ============ */
+@media (max-width:767px){
+  .share__list{max-width:176px;margin-inline:auto;flex-wrap:wrap;justify-content:center;row-gap:10px}   /* 2 filas centradas de 3 botones */
+  .ul-item{align-items:center}
+  .ul-item .ul-th{width:88px;height:88px}
+  .ul-item{grid-template-columns:minmax(0,1fr) 88px}
+  /* notas vinculadas (perfil): foto arriba 3:2, texto debajo, ~20 px entre items */
+  .prof-main .srow{min-height:0;padding:20px 0;grid-template-columns:minmax(0,1fr)}
+  .prof-main .srow .thumb{grid-column:1;grid-row:1;aspect-ratio:3/2;width:100%;margin:0 0 12px}
+  .prof-main .srow .srow__txt{grid-row:2}
+}
