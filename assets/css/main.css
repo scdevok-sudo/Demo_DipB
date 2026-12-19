@@ -731,7 +731,7 @@ html[data-peso="900"]{--titulo-peso:900}
 @media (min-width:1024px){.aside .adz--one .adz__slots,.prof-side .adz--one .adz__slots{grid-template-columns:minmax(0,1fr)}}
 
 /* ============ v2.3 etapa E · MOBILE (< 768 px) ============ */
-:root{--filete-suave:#e2e2e2}
+:root{--filete-suave:var(--filete)}   /* v2.8-qa: un solo gris de filetes en todo el sitio (antes #e2e2e2 en mobile) */
 .sectag--cmp{display:none}
 @media (max-width:767px){
   /* orden propio de los bloques del home (FLOW_MOBILE en build.mjs): Diputados y Senadores consecutivos */
@@ -1302,7 +1302,7 @@ html[data-lineas="simple"] .srow:first-child{border-top:0}
 .card--lee3 .card__txt{margin:12px 0 0}
 .card--lee3 h3{font-size:20px;line-height:1.17}
 .card--lee3 .meta{display:none}
-.card--lee3+.card--lee3{border-top:1px solid var(--filete-suave,#e2e2e2);margin-top:16px;padding-top:16px}
+.card--lee3+.card--lee3{border-top:1px solid var(--filete-suave,var(--filete));margin-top:16px;padding-top:16px}
 @media (min-width:768px){
   .lee3__grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--gap) * 2)}
   .card--lee3{position:relative}
