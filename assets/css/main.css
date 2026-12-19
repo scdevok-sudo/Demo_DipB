@@ -1833,3 +1833,12 @@ html[data-ultimas_lateral="on"] .sec-layout:not(:has(>.ul-col)){grid-template-co
 @media (min-width:1200px){.leg{flex-basis:calc((100% - 4 * 32px) / 5)}}
 
 @media (min-width:600px) and (max-width:639px){.filters{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto}}
+
+/* v2.8 · perfil de diputado/senador: sin la miga "Home › Diputados › Nombre" (se oculta, no se borra) */
+main:has(.prof__facts) .crumbs{display:none}
+/* v2.8 · perfil de diputado/senador: sin el banner lateral (se oculta, no se borra); el contenido usa todo el ancho. El banner de abajo, antes del pie, se mantiene */
+.prof-side{display:none!important}
+.sec-layout:has(>.prof-side){grid-template-columns:minmax(0,1fr)!important}
+/* v2.8 · perfil de diputado/senador: sin el aviso "Dato de muestra" (oculto, no borrado) y la seccion centrada en el contenido (desktop) */
+.notice--muestra{display:none}
+@media (min-width:1024px){.prof-layout{grid-template-columns:minmax(0,1fr)!important}.prof-main{margin-inline:auto}}
