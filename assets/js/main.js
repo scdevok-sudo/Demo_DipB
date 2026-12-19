@@ -102,17 +102,17 @@
   });
 
   /* Listado de legisladores: buscador por nombre (sin acentos ni mayúsculas) + filtro por bloque + contador */
-  const fb = $('#f-bloque'), fn = $('#f-nombre'), grid = $('#legs');
+  const fb = $('#f-bloque'), fs = $('#f-seccion'), fn = $('#f-nombre'), grid = $('#legs');
   if (grid) {
     const cards = $$('.leg', grid), cnt = $('#f-count'), empty = $('#legs-empty');
     const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
     const apply = () => {
       const q = norm(fn.value); let v = 0;
-      cards.forEach(c => { const ok = (!fb.value || c.dataset.bloque === fb.value) && (!q || c.dataset.nombre.includes(q)); c.hidden = !ok; v += ok; });
+      cards.forEach(c => { const ok = (!fb.value || c.dataset.bloque === fb.value) && (!fs || !fs.value || c.dataset.seccion === fs.value) && (!q || c.dataset.nombre.includes(q)); c.hidden = !ok; v += ok; });
       cnt.textContent = `${v} ${v === 1 ? 'resultado' : 'resultados'}`; if (empty) empty.hidden = v > 0;
     };
-    fb.addEventListener('change', apply); fn.addEventListener('input', apply);
-    $('#f-reset').addEventListener('click', () => { fb.value = fn.value = ''; apply(); });
+    fb.addEventListener('change', apply); fs && fs.addEventListener('change', apply); fn.addEventListener('input', apply);
+    $('#f-reset').addEventListener('click', () => { fb.value = fn.value = ''; if (fs) fs.value = ''; apply(); });
     apply();
   }
 

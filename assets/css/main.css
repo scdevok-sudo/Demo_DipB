@@ -1827,7 +1827,9 @@ html[data-ultimas_lateral="on"] .sec-layout:not(:has(>.ul-col)){grid-template-co
   .leg[hidden]{display:none}
   .leg .avatar{max-width:150px;margin:0 auto 14px;font-size:44px}
   .leg .avatar img{object-fit:cover;object-position:center 25%}
-  .filters{grid-template-columns:minmax(0,360px) minmax(0,260px) auto;justify-content:start;column-gap:16px}
+  .filters{grid-template-columns:minmax(0,360px) minmax(0,260px) minmax(0,240px) auto;justify-content:start;column-gap:16px}
 }
 @media (min-width:900px){.leg{flex-basis:calc((100% - 3 * 32px) / 4)}}
 @media (min-width:1200px){.leg{flex-basis:calc((100% - 4 * 32px) / 5)}}
+
+@media (min-width:600px) and (max-width:639px){.filters{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto}}
