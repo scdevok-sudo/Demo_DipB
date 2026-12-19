@@ -1841,4 +1841,4 @@ main:has(.prof__facts) .crumbs{display:none}
 .sec-layout:has(>.prof-side){grid-template-columns:minmax(0,1fr)!important}
 /* v2.8 · perfil de diputado/senador: sin el aviso "Dato de muestra" (oculto, no borrado) y la seccion centrada en el contenido (desktop) */
 .notice--muestra{display:none}
-@media (min-width:1024px){.prof-layout{grid-template-columns:minmax(0,1fr)!important}.prof-main{margin-inline:auto}}
+@media (min-width:1024px){.prof-layout{grid-template-columns:minmax(0,1fr)!important}.prof-main{max-width:860px;margin-inline:auto}}
