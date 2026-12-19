@@ -2196,3 +2196,9 @@ html[data-header_web="blanco"] .hdr__main{border-bottom-color:transparent;backgr
   html[data-header_web="blanco"][data-nav_web="texto"] .hdr__main{background-image:none}   /* el filete de abajo de la franja del logo se sumaba al de arriba del menu (2 px) */
   html[data-header_web="blanco"][data-nav_web="texto"] .nav{border-block-color:transparent;background-image:var(--ln),var(--ln);background-repeat:no-repeat;background-origin:border-box;background-size:var(--cw) 1px,var(--cw) 1px;background-position:50% 0,50% 100%}
 }
+
+/* v2.8-qa · mobile: tarjetas compactas (texto + miniatura al costado) con el bloque de texto centrado en vertical respecto de la miniatura */
+@media (max-width:767px){
+  .ud__side .card--ud,.g3 .card--g3,.strip__col .card--med{align-items:center}
+  .ud__side .card--ud>.fig,.g3 .card--g3>.fig,.strip__col .card--med>.fig{align-self:center}
+}
