@@ -2023,3 +2023,13 @@ html[data-legis="blanco"] .legband{background:none;border-block:1px solid var(--
   html[data-tapa3="on"][data-orden="nuevo"] .ud--a .ud__side{border-top:1px solid var(--rule-hair);padding-top:0}
   html[data-tapa3="on"][data-orden="nuevo"] .ud--a .ud__side .card--ud{padding:14px 0}
 }
+
+/* v2.8-m · nota de solo texto del bloque 2+1+2 con estilo editorial en mobile (?nota_texto=editorial|centrada). Desktop: la bajada no se muestra y todo sigue igual. La firma "Por <autor>" solo sale si SHOW_AUTOR=true (hoy esta apagado en todo el sitio) */
+.bn__dek{display:none}
+@media (max-width:767px){
+  html[data-nota_texto="editorial"] .bnband .stext{text-align:left;border-top:1px solid var(--rule-hair);border-bottom:1px solid var(--rule-hair);padding:20px 0;margin:var(--s3) 0}
+  html[data-nota_texto="editorial"] .bnband .stext .cintillo{margin:0 0 6px;font:600 14px/1.2 var(--font-title);color:var(--brand-blue)}
+  html[data-nota_texto="editorial"] .bnband .stext h2{margin:0 0 10px;max-width:none;font:700 28px/1.2 var(--font-title);text-wrap:pretty}
+  html[data-nota_texto="editorial"] .bnband .bn__dek{display:-webkit-box!important;margin:0;font:400 16px/1.5 var(--font-ui);color:var(--ink-2);-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+  html[data-nota_texto="editorial"] .bnband .stext .autor{display:block;margin-top:10px;font:400 13px var(--font-ui);color:var(--muted)}
+}
